@@ -36,6 +36,7 @@ main{padding:12px 0 60px}
 #intro{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:5vw 4vw;background-color:#000;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),radial-gradient(2px 2px at 170px 120px,#bcd8ff,transparent);background-size:200px 160px;transition:opacity .4s}
 #intro::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 45px 60px,#fff,transparent),radial-gradient(2px 2px at 125px 105px,#fff,transparent),radial-gradient(1px 1px at 10px 120px,#ffe9a8,transparent);background-size:160px 190px;animation:twinkle 2.5s steps(1) infinite}
 #intro.leaving{opacity:0;pointer-events:none}
+#intro.gone{display:none}
 .intro-box{position:relative;margin:auto;width:100%;max-width:760px;text-align:center}
 .welcome{font:italic 900 clamp(2.4rem,10vw,4.6rem)/1 Impact,"Arial Black",sans-serif;background:linear-gradient(#fff,#9aa0aa 55%,#dfe3ea);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #333);margin-bottom:14px}
 .rainbow{height:5px;background:linear-gradient(90deg,#f00,#f80,#ff0,#0f0,#0ff,#00f,#f0f,#f00);margin:10px auto}
@@ -107,6 +108,10 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .note{color:#000}
 .retro #retroFoot{width:max-content;max-width:calc(100% - 24px);margin:18px auto 30px;background:#ccf;border:2px solid #999;padding:3px 8px;font-size:15px;color:#000;text-align:center}
 .retro #close{color:#fff}
+#modernFoot{text-align:center;padding:0 4vw 48px}
+#modernFoot a,#menu a.intro-link{color:var(--muted);font-size:.9rem}
+.retro #modernFoot{display:none}
+.retro #retroFoot a{color:#0000ee}
 
 /* ===== Mobile modern look (hamburger header, full-bleed hero, one big card per row) ===== */
 .menu-btn,.viewall,#menu{display:none}
@@ -140,7 +145,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 }
 @media (prefers-reduced-motion:reduce){#menu{transition:none!important}}
 </style>
-<script>document.documentElement.classList.add("retro");</script>
+<script>(function(){var l="retro";try{l=localStorage.getItem("look")||"retro"}catch(e){}if(l!=="modern")document.documentElement.classList.add("retro")})();</script>
 </head>
 <body>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
@@ -179,7 +184,8 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 </div>
 <aside class="side retro-only" id="sideR"><div class="sidebox">more random picks…</div><div class="g" id="gridR"></div></aside>
 </div>
-<div class="retro-only" id="retroFoot">Turr-ronnooooh Tube. Videos hosted on YouTube.</div>
+<div class="retro-only" id="retroFoot">Turr-ronnooooh Tube. Videos hosted on YouTube. <a href="#" class="intro-link">Back to the intro page</a></div>
+<div id="modernFoot"><a href="#" class="intro-link">&larr; Back to the intro page</a></div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="player">
@@ -205,7 +211,7 @@ const SITE_NAME = "Turr-ronnooooh Tube";
 const INTRO_TEXT =  "Videos I like,";
 const INTRO_TEXT2 = "about Turr-RON-nooooh";
 const INTRO_BUTTON = "<<< CLICK HERE TO ENTER >>>";
-const INTRO_ONCE = false;
+const INTRO_ONCE = true;
 const SITE_TAGLINE = "";
 const HERO_TEXT = "";
 // Banner video. FEATURED_ID pins one video (the part after youtu.be/ or v=).
@@ -500,29 +506,46 @@ function playEnterFile() {
 }
 
 const intro = document.getElementById("intro");
+const enter = document.getElementById("enter");
 function closeIntro() {
   intro.classList.add("leaving");
   document.body.style.overflow = "";
-  setTimeout(() => intro.remove(), 800);
+  setTimeout(() => { if (intro.classList.contains("leaving")) intro.classList.add("gone"); }, 450);
 }
+function showIntro() {
+  if (typeof setMenu === "function") setMenu(false);
+  intro.classList.remove("gone");
+  void intro.offsetWidth;
+  intro.classList.remove("leaving");
+  intro.scrollTop = 0;
+  document.body.style.overflow = "hidden";
+  enter.focus();
+}
+document.getElementById("introTitle").textContent = SITE_NAME;
+document.getElementById("introText").textContent = INTRO_TEXT;
+document.getElementById("introText2").textContent = INTRO_TEXT2;
+enter.textContent = INTRO_BUTTON;
+enter.onclick = () => {
+  playEnterFile();
+  try { if (INTRO_ONCE) localStorage.setItem("introSeen", "1"); } catch (e) {}
+  closeIntro();
+};
 let seen = false;
 try { seen = INTRO_ONCE && localStorage.getItem("introSeen") === "1"; } catch (e) {}
 if (seen) {
-  intro.remove();
+  intro.classList.add("gone");
 } else {
-  document.getElementById("introTitle").textContent = SITE_NAME;
-  document.getElementById("introText").textContent = INTRO_TEXT;
-  document.getElementById("introText2").textContent = INTRO_TEXT2;
-  const enter = document.getElementById("enter");
-  enter.textContent = INTRO_BUTTON;
   document.body.style.overflow = "hidden";
   enter.focus();
-  enter.onclick = () => {
-    playEnterFile();
-    try { if (INTRO_ONCE) localStorage.setItem("introSeen", "1"); } catch (e) {}
-    closeIntro();
-  };
 }
+const menuIntro = document.createElement("a");
+menuIntro.href = "#";
+menuIntro.className = "intro-link";
+menuIntro.textContent = "Back to the intro page";
+document.getElementById("menu").appendChild(menuIntro);
+document.querySelectorAll(".intro-link").forEach(a => {
+  a.addEventListener("click", e => { e.preventDefault(); showIntro(); });
+});
 /* ---- Retro look: side thumbnails + look switcher ---- */
 document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
   const idx = CATEGORIES.findIndex(c => c.name.replace(/^Channel:\s*/, "").toLowerCase() === a.dataset.cat.toLowerCase());
@@ -563,7 +586,8 @@ Promise.allSettled(jobs).then(results => {
   });
 });
 function toggleLook() {
-  document.documentElement.classList.toggle("retro");
+  const retro = document.documentElement.classList.toggle("retro");
+  try { localStorage.setItem("look", retro ? "retro" : "modern"); } catch (e) {}
 }
 document.getElementById("lookToggle").onclick = toggleLook;
 const menuBtn = document.getElementById("menuBtn");
