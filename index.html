@@ -199,6 +199,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
    The banner comes from the first category that loads. */
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
 const PAGE_SIZE = 12; // videos shown per category before "Show more"
+const PAGE_SIZE_MOBILE = 6; // same, on small screens (700px wide or less)
 const SITE_NAME = "Turr-ronnooooh Tube";
 // Intro screen. INTRO_ONCE = true shows it only on a visitor's first visit.
 const INTRO_TEXT =  "Videos I like,";
@@ -348,9 +349,10 @@ function addCards(track, videos, row, rank) {
   });
   if (videos.length) setHero(videos[0], rank);
 
-  let shown = PAGE_SIZE;
+  const PS = window.matchMedia("(max-width:700px)").matches ? PAGE_SIZE_MOBILE : PAGE_SIZE;
+  let shown = PS;
   cards.forEach((c, i) => { c.hidden = i >= shown; });
-  if (cards.length > PAGE_SIZE) {
+  if (cards.length > PS) {
     const btn = document.createElement("button");
     btn.className = "more";
     const update = () => {
@@ -360,7 +362,7 @@ function addCards(track, videos, row, rank) {
     };
     btn.onclick = () => {
       enterSound();
-      shown += PAGE_SIZE;
+      shown += PS;
       cards.forEach((c, i) => { c.hidden = i >= shown; });
       update();
     };
