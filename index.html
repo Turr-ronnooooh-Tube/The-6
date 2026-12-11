@@ -53,7 +53,56 @@ main{padding:12px 0 60px}
 .player iframe{width:100%;height:100%;border:0;border-radius:8px}
 #close{position:absolute;top:-44px;right:0;background:none;border:0;color:var(--text);font-size:2rem;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.thumb{transition:none}}
+
+/* ===== Look switcher (retro is the default; modern = the original dark look) ===== */
+header{flex-wrap:wrap;gap:8px}
+.look-btn{margin-left:auto;background:none;border:1px solid var(--muted);color:var(--muted);border-radius:6px;padding:6px 12px;font-size:.8rem;cursor:pointer}
+.look-btn:hover{color:var(--accent);border-color:var(--accent)}
+.retro-only{display:none}
+#page,#center{display:block}
+html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sans-serif;--bg:#000;--surface:#fff;--text:#000;--muted:#222;--accent:#0000ee}
+.retro .retro-only{display:block}
+.retro body{background:radial-gradient(circle,#1c1c1c 0 2px,transparent 3px) 0 0/32px 32px,#000;font-size:18px}
+.retro #lookToggle{display:none}
+.retro header{display:block;position:static;width:calc(100% - 24px);max-width:680px;margin:20px auto 0;padding:0;border:3px ridge #aaa;background:none;text-align:center}
+.retro header>div{background:#d00;color:#fff;padding:8px}
+.retro .logo,.retro .retro-tag{display:block;color:#fff;font:bold 25px/1.25 Arial,Helvetica,sans-serif;letter-spacing:0}
+.retro .tagline{display:none}
+.retro #retroNav{background:#ffc;padding:4px 8px;font-size:20px;line-height:1.3;color:#000}
+.retro #retroNav a,.retro #retroNav button{color:#0000ee;text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.retro #page{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:18px;align-items:start;max-width:1140px;margin:18px auto 0;padding:0 12px}
+@media (max-width:1000px){.retro #page{grid-template-columns:minmax(0,1fr)}.retro .side{display:none}}
+.retro .sidebox{border:2px solid #999;padding:6px;text-align:center;font-weight:bold;font-size:15px;color:#000}
+.retro #sideL .sidebox{background:#fcf}
+.retro #sideR .sidebox{background:#ffc}
+.retro .g{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:#fff;border:2px solid #999;margin-top:2px}
+.retro .g button{aspect-ratio:1;border:0;padding:0;cursor:pointer;background:#ccc}
+.retro .g img{width:100%;height:100%;object-fit:cover;display:block}
+.retro .btn,.retro .more{background:#e0e0e0;color:#000;border:3px solid;border-color:#fff #404040 #404040 #fff;border-radius:0;font-weight:700;filter:none}
+.retro .btn:active,.retro .more:active{border-color:#404040 #fff #fff #404040}
+.retro .more:hover{background:#e0e0e0;color:#000}
+.retro .hero{display:block;min-height:0;padding:18px;border:6px ridge #ccc;background-image:none!important;background-color:#fff}
+.retro .hero::before{content:"";position:static;display:block;width:100%;aspect-ratio:16/9;background:var(--hero-img,none) center/cover no-repeat #888;border:1px solid #666}
+.retro .hero-inner{max-width:none;text-align:center;margin-top:14px}
+.retro .hero-inner::before{content:"Featured video";display:block;font-weight:bold;font-size:20px;color:#000}
+.retro .hero h1{font:400 20px/1.35 Arial,Helvetica,sans-serif;color:#000;margin:0}
+.retro .hero p{display:none}
+.retro .hero .btn{margin-top:12px}
+.retro main{padding:0 0 10px}
+.retro .row{background:#fff;border:6px ridge #ccc;padding:18px;margin-top:18px}
+.retro .row h2{background:#d00;color:#fff;font:bold 22px Arial,Helvetica,sans-serif;text-align:center;margin:0 0 14px;padding:8px;border:3px ridge #aaa}
+.retro .track{padding:0 0 4px;gap:18px 12px}
+.retro .card{text-align:center}
+.retro .thumb{border-radius:0;border:1px solid #666}
+.retro .card:hover .thumb,.retro .card:focus-visible .thumb{transform:none;outline:2px solid #0000ee}
+.retro .card:focus-visible{border-radius:0}
+.retro .card span{color:#0000ee;text-decoration:underline;font-size:15px;margin-top:6px}
+.retro .card:hover span{color:#551a8b}
+.retro .note{color:#000}
+.retro #retroFoot{width:max-content;max-width:calc(100% - 24px);margin:18px auto 30px;background:#ccf;border:2px solid #999;padding:3px 8px;font-size:15px;color:#000;text-align:center}
+.retro #close{color:#fff}
 </style>
+<script>try{if(localStorage.getItem("look")!=="modern")document.documentElement.classList.add("retro");}catch(e){document.documentElement.classList.add("retro");}</script>
 </head>
 <body>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
@@ -68,8 +117,11 @@ main{padding:12px 0 60px}
   </div>
 </div>
 
-<header><div><div class="logo" id="siteName"></div><div class="tagline" id="tagline"></div></div></header>
+<header><div><div class="logo" id="siteName"></div><div class="tagline" id="tagline"></div><div class="retro-tag retro-only" id="retroTag"></div></div><nav class="retro-only" id="retroNav"><button id="lookToggle2" type="button">Switch to modern look</button></nav><button class="look-btn" id="lookToggle" type="button">Switch to retro look</button></header>
 
+<div id="page">
+<aside class="side retro-only" id="sideL"><div class="sidebox" id="sideLText"></div><div class="g" id="gridL"></div></aside>
+<div id="center">
 <section class="hero" id="hero">
   <div class="hero-inner">
     <h1 id="heroTitle"></h1>
@@ -79,6 +131,10 @@ main{padding:12px 0 60px}
 </section>
 
 <main id="rows"></main>
+</div>
+<aside class="side retro-only" id="sideR"><div class="sidebox">Random picks</div><div class="g" id="gridR"></div></aside>
+</div>
+<div class="retro-only" id="retroFoot">Turr-ronnooooh Tube. Videos hosted on YouTube.</div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Video player">
   <div class="player">
@@ -113,10 +169,9 @@ const FEATURED_ID = "EAPdQxsWyfo";
 const FEATURED_TITLE = "Ontario's Troubled Harbour - Ancient Battles, Bootlegging & Extreme Pollution";
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
-  { name: "Local Picks", playlist: "PLb7-0GUqG0bU", order: "random" },
+  { name: "Local", playlist: "PLb7-0GUqG0bU", order: "random" },
   { name: "Channel: Justin Behan", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest" },
   { name: "Channel: Glasbo", channel: "@glasbo" },
-  { name: "Channel: Praeteritum", channel: "@praeteritum1" },
   { name: "Channel: GameFruitPulp", channel: "@gamefruitpulp" },
   { name: "Channel: Retrontario", channel: "@retrontario" },
   { name: "Channel: NotSmoothSteve", channel: "@notsmoothsteve" },
@@ -151,6 +206,7 @@ let heroRank = Infinity;
 function showHero(v) {
   document.getElementById("heroTitle").textContent = FEATURED_TITLE || v.title;
   document.getElementById("hero").style.backgroundImage = "url(" + thumbUrl(v.id) + ")";
+  document.getElementById("hero").style.setProperty("--hero-img", "url(" + thumbUrl(v.id) + ")");
   document.getElementById("heroPlay").onclick = () => play(v.id);
 }
 function setHero(v, rank) {
@@ -285,6 +341,13 @@ CATEGORIES.forEach((cat, rank) => {
   track.appendChild(note);
   row.append(h, track);
   rows.appendChild(row);
+  row.id = "cat" + rank;
+  const navLink = document.createElement("a");
+  navLink.href = "#cat" + rank;
+  navLink.textContent = cat.name.replace(/^Channel:\s*/, "");
+  const navBtn = document.getElementById("lookToggle2");
+  navBtn.parentNode.insertBefore(navLink, navBtn);
+  navBtn.parentNode.insertBefore(document.createTextNode(" | "), navBtn);
 
   if (cat.all) { allCat = { track, row, note, rank }; return; }
   const p = loadCategory(cat);
@@ -394,6 +457,43 @@ if (seen) {
     closeIntro();
   };
 }
+/* ---- Retro look: side thumbnails + look switcher ---- */
+document.getElementById("retroTag").textContent = INTRO_TEXT;
+document.getElementById("sideLText").textContent = INTRO_TEXT;
+Promise.allSettled(jobs).then(results => {
+  const pool = [];
+  const seenIds = new Set();
+  results.forEach(r => {
+    if (r.status !== "fulfilled") return;
+    r.value.forEach(v => { if (!seenIds.has(v.id)) { seenIds.add(v.id); pool.push(v); } });
+  });
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  [["gridL", 0], ["gridR", 6]].forEach(([id, start]) => {
+    const grid = document.getElementById(id);
+    pool.slice(start, start + 6).forEach(v => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.setAttribute("aria-label", v.title);
+      const img = document.createElement("img");
+      img.alt = "";
+      img.loading = "lazy";
+      img.src = thumbUrl(v.id);
+      img.onerror = () => img.remove();
+      b.appendChild(img);
+      b.onclick = () => play(v.id);
+      grid.appendChild(b);
+    });
+  });
+});
+function toggleLook() {
+  const retro = document.documentElement.classList.toggle("retro");
+  try { localStorage.setItem("look", retro ? "retro" : "modern"); } catch (e) {}
+}
+document.getElementById("lookToggle").onclick = toggleLook;
+document.getElementById("lookToggle2").onclick = toggleLook;
 </script>
 </body>
 </html>
