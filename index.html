@@ -70,6 +70,10 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .tagline{display:none}
 .retro #retroNav{background:#ffc;padding:4px 8px;font-size:20px;line-height:1.3;color:#000}
 .retro #retroNav a,.retro #retroNav button{color:#0000ee;text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
+.retro #retroNav button{color:#000;font-weight:bold}
+.retro .retro-blurb{text-align:left;font-size:20px;line-height:1.35;color:#000}
+.retro .retro-blurb p{margin:18px 0 0;color:#000}
+.retro .retro-blurb a{color:#0000ee;text-decoration:underline}
 .retro #page{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:18px;align-items:start;max-width:1140px;margin:18px auto 0;padding:0 12px}
 @media (max-width:1000px){.retro #page{grid-template-columns:minmax(0,1fr)}.retro .side{display:none}}
 .retro .sidebox{border:2px solid #999;padding:6px;text-align:center;font-weight:bold;font-size:15px;color:#000}
@@ -86,7 +90,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .hero-inner{max-width:none;text-align:center;margin-top:14px}
 .retro .hero-inner::before{content:"Featured video";display:block;font-weight:bold;font-size:20px;color:#000}
 .retro .hero h1{font:400 20px/1.35 Arial,Helvetica,sans-serif;color:#000;margin:0}
-.retro .hero p{display:none}
+.retro .hero-inner p{display:none}
 .retro .hero .btn{margin-top:12px}
 .retro main{padding:0 0 10px}
 .retro .row{background:#fff;border:6px ridge #ccc;padding:18px;margin-top:18px}
@@ -127,6 +131,10 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <h1 id="heroTitle"></h1>
     <p id="heroText"></p>
     <button class="btn" id="heroPlay">Play now</button>
+  </div>
+  <div class="retro-only retro-blurb" id="retroBlurb">
+    <p>Browse the <a data-cat="Local" href="#">Local</a> playlist, shuffled every visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve</a>, <a data-cat="Glasbo" href="#">Glasbo</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp</a>, <a data-cat="Retrontario" href="#">Retrontario</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Justin Behan" href="#">Justin Behan</a>.</p>
+    <p>Everything is also in one list: <a data-cat="All videos" href="#">All Videos</a>.</p>
   </div>
 </section>
 
@@ -458,6 +466,10 @@ if (seen) {
   };
 }
 /* ---- Retro look: side thumbnails + look switcher ---- */
+document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
+  const idx = CATEGORIES.findIndex(c => c.name.replace(/^Channel:\s*/, "").toLowerCase() === a.dataset.cat.toLowerCase());
+  if (idx >= 0) a.href = "#cat" + idx; else a.removeAttribute("href");
+});
 document.getElementById("retroTag").textContent = INTRO_TEXT;
 document.getElementById("sideLText").textContent = INTRO_TEXT;
 Promise.allSettled(jobs).then(results => {
