@@ -75,6 +75,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .retro-blurb p:first-child{margin-top:0}
 .retro .retro-blurb p{margin:18px 0 0;color:#000}
 .retro .retro-blurb a{color:#0000ee;text-decoration:underline}
+.retro .retro-blurb button{color:#000;font:inherit;font-weight:bold;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer}
 .retro #page{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:18px;align-items:start;max-width:1140px;margin:18px auto 0;padding:0 12px}
 @media (max-width:1000px){.retro #page{grid-template-columns:minmax(0,1fr)}.retro .side{display:none}}
 .retro .sidebox{border:2px solid #999;padding:6px;text-align:center;font-weight:bold;font-size:15px;color:#000}
@@ -107,7 +108,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro #retroFoot{width:max-content;max-width:calc(100% - 24px);margin:18px auto 30px;background:#ccf;border:2px solid #999;padding:3px 8px;font-size:15px;color:#000;text-align:center}
 .retro #close{color:#fff}
 </style>
-<script>try{if(localStorage.getItem("look")!=="modern")document.documentElement.classList.add("retro");}catch(e){document.documentElement.classList.add("retro");}</script>
+<script>document.documentElement.classList.add("retro");</script>
 </head>
 <body>
 <div id="intro" role="dialog" aria-modal="true" aria-label="Welcome">
@@ -136,6 +137,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
   <div class="retro-only retro-blurb" id="retroBlurb">
     <p>Browse the <a data-cat="Local" href="#">Local</a> playlist, shuffled every visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Retrontario" href="#">Retrontario</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Justin Behan" href="#">Justin Behan- T.O. Skate Culture</a>.</p>
     <p>Everything is also in one list: <a data-cat="All videos" href="#">All Videos</a>.</p>
+    <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist layout. It’s nice.</p>
   </div>
 </section>
 
@@ -471,7 +473,12 @@ document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
   const idx = CATEGORIES.findIndex(c => c.name.replace(/^Channel:\s*/, "").toLowerCase() === a.dataset.cat.toLowerCase());
   if (idx >= 0) a.href = "#cat" + idx; else a.removeAttribute("href");
 });
-document.getElementById("retroTag").textContent = INTRO_TEXT;
+const retroTag = document.getElementById("retroTag");
+retroTag.textContent = INTRO_TEXT;
+if (INTRO_TEXT2) {
+  retroTag.appendChild(document.createElement("br"));
+  retroTag.appendChild(document.createTextNode(INTRO_TEXT2));
+}
 Promise.allSettled(jobs).then(results => {
   const pool = [];
   const seenIds = new Set();
@@ -501,11 +508,11 @@ Promise.allSettled(jobs).then(results => {
   });
 });
 function toggleLook() {
-  const retro = document.documentElement.classList.toggle("retro");
-  try { localStorage.setItem("look", retro ? "retro" : "modern"); } catch (e) {}
+  document.documentElement.classList.toggle("retro");
 }
 document.getElementById("lookToggle").onclick = toggleLook;
 document.getElementById("lookToggle2").onclick = toggleLook;
+document.getElementById("lookToggle3").onclick = toggleLook;
 </script>
 </body>
 </html>
