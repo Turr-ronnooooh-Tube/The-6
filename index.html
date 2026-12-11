@@ -107,6 +107,38 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .note{color:#000}
 .retro #retroFoot{width:max-content;max-width:calc(100% - 24px);margin:18px auto 30px;background:#ccf;border:2px solid #999;padding:3px 8px;font-size:15px;color:#000;text-align:center}
 .retro #close{color:#fff}
+
+/* ===== Mobile modern look (hamburger header, full-bleed hero, one big card per row) ===== */
+.menu-btn,.viewall,#menu{display:none}
+.row-head{display:contents}
+@media (max-width:700px){
+  html:not(.retro){--bg:#0a0a10;--surface:#16161f}
+  html:not(.retro) header{flex-wrap:nowrap;gap:14px;padding:14px 4vw;background:#000;border-bottom:0}
+  html:not(.retro) header>div{min-width:0}
+  html:not(.retro) .logo{font-size:1.3rem;white-space:nowrap}
+  html:not(.retro) .look-btn{flex:none;color:var(--text);border-color:#8a8a92;font-family:var(--font-head);font-size:.8rem;padding:8px 10px;white-space:nowrap}
+  html:not(.retro) .menu-btn{display:block;flex:none;background:none;border:0;padding:4px;color:var(--text);cursor:pointer}
+  html:not(.retro) .menu-btn svg{display:block;width:26px;height:26px}
+  html:not(.retro) #menu{position:fixed;z-index:4;top:0;left:0;bottom:0;width:80vw;max-width:320px;padding:76px 20px 24px;background:#000;border-right:1px solid var(--surface);overflow:auto;transform:translateX(-100%);transition:transform .2s;display:flex;flex-direction:column}
+  html:not(.retro) #menu.open{transform:none}
+  html:not(.retro) #menu a{color:var(--text);text-decoration:none;font-family:var(--font-head);font-size:1.1rem;padding:12px 0;border-bottom:1px solid var(--surface)}
+  html:not(.retro) #menu a:active{color:var(--accent)}
+  html:not(.retro) header{position:sticky}
+  html:not(.retro) .hero{min-height:320px;padding:0 5vw 28px;background-position:center top}
+  html:not(.retro) .hero::before{background:linear-gradient(to bottom,rgba(10,10,16,.15) 0%,rgba(10,10,16,.55) 45%,var(--bg) 100%)}
+  html:not(.retro) .hero-inner{max-width:none}
+  html:not(.retro) .hero h1{font-size:1.85rem;line-height:1.2;margin-bottom:18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  html:not(.retro) .hero .btn{font-family:var(--font-head);font-size:1.3rem;padding:14px 28px;border-radius:4px}
+  html:not(.retro) .row{margin-top:36px}
+  html:not(.retro) .row-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 5vw 16px}
+  html:not(.retro) .row h2{margin:0;font-size:2.4rem;line-height:1.1}
+  html:not(.retro) .viewall{display:block;background:none;border:0;color:var(--text);font-family:var(--font-head);font-weight:700;font-size:1rem;letter-spacing:.5px;text-transform:uppercase;cursor:pointer;padding:4px 0}
+  html:not(.retro) .viewall[hidden]{display:none}
+  html:not(.retro) .track{grid-template-columns:1fr;gap:26px;padding:0 5vw 8px}
+  html:not(.retro) .thumb{border-radius:12px}
+  html:not(.retro) .card span{font-size:1rem;color:var(--text)}
+}
+@media (prefers-reduced-motion:reduce){#menu{transition:none!important}}
 </style>
 <script>document.documentElement.classList.add("retro");</script>
 </head>
@@ -123,7 +155,9 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
   </div>
 </div>
 
-<header><div><div class="logo" id="siteName"></div><div class="tagline" id="tagline"></div><div class="retro-tag retro-only" id="retroTag"></div></div><nav class="retro-only" id="retroNav"><button id="lookToggle2" type="button">Switch to modern look</button></nav><button class="look-btn" id="lookToggle" type="button">Switch to retro look</button></header>
+<header><button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h12"/></svg></button><div><div class="logo" id="siteName"></div><div class="tagline" id="tagline"></div><div class="retro-tag retro-only" id="retroTag"></div></div><nav class="retro-only" id="retroNav"><button id="lookToggle2" type="button">Switch to modern look</button></nav><button class="look-btn" id="lookToggle" type="button">Switch to retro look</button></header>
+
+<nav id="menu" aria-label="Categories"></nav>
 
 <div id="page">
 <aside class="side retro-only" id="sideL"><div class="sidebox">Random picks</div><div class="g" id="gridL"></div></aside>
@@ -332,6 +366,14 @@ function addCards(track, videos, row, rank) {
     };
     update();
     row.appendChild(btn);
+    const va = row.querySelector(".viewall");
+    va.hidden = false;
+    va.onclick = () => {
+      shown = cards.length;
+      cards.forEach(c => { c.hidden = false; });
+      update();
+      va.hidden = true;
+    };
   }
 }
 
@@ -350,7 +392,15 @@ CATEGORIES.forEach((cat, rank) => {
   note.className = "note";
   note.textContent = "Loading…";
   track.appendChild(note);
-  row.append(h, track);
+  const head = document.createElement("div");
+  head.className = "row-head";
+  const va = document.createElement("button");
+  va.className = "viewall";
+  va.type = "button";
+  va.textContent = "View all \u2192";
+  va.hidden = true;
+  head.append(h, va);
+  row.append(head, track);
   rows.appendChild(row);
   row.id = "cat" + rank;
   const navLink = document.createElement("a");
@@ -359,6 +409,9 @@ CATEGORIES.forEach((cat, rank) => {
   const navBtn = document.getElementById("lookToggle2");
   navBtn.parentNode.insertBefore(navLink, navBtn);
   navBtn.parentNode.insertBefore(document.createTextNode(" | "), navBtn);
+  const mLink = navLink.cloneNode(true);
+  mLink.onclick = () => setMenu(false);
+  document.getElementById("menu").appendChild(mLink);
 
   if (cat.all) { allCat = { track, row, note, rank }; return; }
   const p = loadCategory(cat);
@@ -511,6 +564,16 @@ function toggleLook() {
   document.documentElement.classList.toggle("retro");
 }
 document.getElementById("lookToggle").onclick = toggleLook;
+const menuBtn = document.getElementById("menuBtn");
+const menu = document.getElementById("menu");
+function setMenu(open) {
+  menu.classList.toggle("open", open);
+  menuBtn.setAttribute("aria-expanded", open);
+}
+menuBtn.onclick = () => setMenu(!menu.classList.contains("open"));
+document.addEventListener("click", e => {
+  if (!menu.contains(e.target) && !menuBtn.contains(e.target)) setMenu(false);
+});
 document.getElementById("lookToggle2").onclick = toggleLook;
 document.getElementById("lookToggle3").onclick = toggleLook;
 </script>
