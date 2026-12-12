@@ -33,9 +33,9 @@ main{padding:12px 0 60px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card span{display:block;margin-top:8px;font-size:.9rem;color:var(--muted)}
   .note{color:var(--muted);padding:8px 0}
-#intro{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:5vw 4vw;background-color:#000;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),radial-gradient(2px 2px at 170px 120px,#bcd8ff,transparent);background-size:200px 160px;transition:opacity .4s}
+#intro{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:5vw 4vw;background-color:#000;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),radial-gradient(2px 2px at 170px 120px,#bcd8ff,transparent);background-size:200px 160px}
 #intro::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 45px 60px,#fff,transparent),radial-gradient(2px 2px at 125px 105px,#fff,transparent),radial-gradient(1px 1px at 10px 120px,#ffe9a8,transparent);background-size:160px 190px;animation:twinkle 2.5s steps(1) infinite}
-#intro.leaving{opacity:0;pointer-events:none}
+#intro.leaving{opacity:0;pointer-events:none;transition:opacity var(--intro-fade,9500ms) ease-in-out}
 #intro.gone{display:none}
 .intro-box{position:relative;margin:auto;width:100%;max-width:760px;text-align:center}
 .welcome{font:italic 900 clamp(2.4rem,10vw,4.6rem)/1 Impact,"Arial Black",sans-serif;background:linear-gradient(#fff,#9aa0aa 55%,#dfe3ea);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(3px 3px 0 #333);margin-bottom:14px}
@@ -212,6 +212,8 @@ const INTRO_TEXT =  "Videos I like,";
 const INTRO_TEXT2 = "about Turr-RON-nooooh";
 const INTRO_BUTTON = "<<< CLICK HERE TO ENTER >>>";
 const INTRO_ONCE = true;
+// How long the intro takes to fade into the site after Enter is clicked (match your intro sound's length).
+const INTRO_FADE_MS = 9500;
 const SITE_TAGLINE = "";
 const HERO_TEXT = "";
 // Banner video. FEATURED_ID pins one video (the part after youtu.be/ or v=).
@@ -507,12 +509,16 @@ function playEnterFile() {
 
 const intro = document.getElementById("intro");
 const enter = document.getElementById("enter");
+let introTimer = null;
 function closeIntro() {
+  intro.style.setProperty("--intro-fade", INTRO_FADE_MS + "ms");
   intro.classList.add("leaving");
   document.body.style.overflow = "";
-  setTimeout(() => { if (intro.classList.contains("leaving")) intro.classList.add("gone"); }, 450);
+  clearTimeout(introTimer);
+  introTimer = setTimeout(() => { if (intro.classList.contains("leaving")) intro.classList.add("gone"); }, INTRO_FADE_MS + 100);
 }
 function showIntro() {
+  clearTimeout(introTimer);
   if (typeof setMenu === "function") setMenu(false);
   intro.classList.remove("gone");
   void intro.offsetWidth;
