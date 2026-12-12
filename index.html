@@ -257,7 +257,8 @@ const CATEGORIES = [
   { name: "JUSTIN BEHAN- T.O. Skate Culture", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel & Culture" },
   { name: "Glasbo- Local Travel & History", channel: "@glasbo", section: "Travel & Culture" },
   { name: "Old Toronto Series", channel: "@oldtorontoseries", section: "Nostalgia" },
-  { name: "Retrontario", channel: "@retrontario", section: "Nostalgia" }
+  { name: "Retrontario", channel: "@retrontario", section: "Nostalgia" },
+  { name: "All Videos (A-Zzzzz)", all: true, order: "title", section: "All Videos (A-Zzzzz)" }
 ];
 /* ========= END EDIT SECTION ========= */
 
@@ -415,7 +416,7 @@ function addCards(track, videos, row, rank) {
 
 const rows = document.getElementById("rows");
 const jobs = [];
-let allCat = null;
+const allCats = [];
 
 let lastSection = null;
 let curSec = null;
@@ -468,7 +469,7 @@ CATEGORIES.forEach((cat, rank) => {
   mLink.onclick = () => setMenu(false);
   document.getElementById("menu").appendChild(mLink);
 
-  if (cat.all) { allCat = { track, row, note, rank }; return; }
+  if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order }); return; }
   const p = loadCategory(cat);
   jobs.push(p);
   p.then(videos => { note.remove(); addCards(track, videos, row, rank); })
@@ -484,7 +485,7 @@ if (FEATURED_ID) {
   }
 }
 
-if (allCat) {
+if (allCats.length) {
   Promise.allSettled(jobs).then(results => {
     const seen = new Set();
     const merged = [];
@@ -492,10 +493,14 @@ if (allCat) {
       if (r.status !== "fulfilled") return;
       r.value.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } });
     });
-    merged.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    if (!merged.length) { allCat.note.textContent = "No videos could be loaded."; return; }
-    allCat.note.remove();
-    addCards(allCat.track, merged, allCat.row, allCat.rank);
+    allCats.forEach(ac => {
+      if (!merged.length) { ac.note.textContent = "No videos could be loaded."; return; }
+      const list = merged.slice();
+      if (ac.order === "title") list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
+      else list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+      ac.note.remove();
+      addCards(ac.track, list, ac.row, ac.rank);
+    });
   });
 }
 
