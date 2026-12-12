@@ -20,6 +20,8 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:1
 .btn{border:0;border-radius:6px;padding:12px 26px;font-size:1rem;font-weight:700;cursor:pointer;background:var(--accent);color:#fff}
 .btn:hover{filter:brightness(1.1)}
 main{padding:12px 0 60px}
+.section-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text);background:var(--surface);border-left:6px solid var(--accent);padding:14px 4vw;margin:56px 0 0}
+.section-title + .row{margin-top:24px}
 .row{margin-top:28px}
 .row h2{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--accent);margin:0 4vw 14px}
 .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 14px;padding:0 4vw 8px}
@@ -97,6 +99,8 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro .hero .btn{margin-top:12px}
 .retro main{padding:0 0 10px}
 .retro .row{background:#fff;border:6px ridge #ccc;padding:18px;margin-top:18px}
+.retro .section-title{background:#ffc;color:#000;border:6px ridge #ccc;font:bold 24px/1.3 Arial,Helvetica,sans-serif;letter-spacing:0;text-transform:none;text-align:center;padding:10px;margin:28px 0 0}
+.retro .section-title + .row{margin-top:18px}
 .retro .row h2{background:#d00;color:#fff;font:bold 22px Arial,Helvetica,sans-serif;text-align:center;margin:0 0 14px;padding:8px;border:3px ridge #aaa}
 .retro .track{padding:0 0 4px;gap:18px 12px}
 .retro .card{text-align:center}
@@ -134,6 +138,9 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
   html:not(.retro) .hero-inner{max-width:none}
   html:not(.retro) .hero h1{font-size:1.85rem;line-height:1.2;margin-bottom:18px;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   html:not(.retro) .hero .btn{font-family:var(--font-head);font-size:1.3rem;padding:14px 28px;border-radius:4px}
+  html:not(.retro) .section-title{font-size:1.05rem;padding:14px 5vw;margin-top:48px}
+  html:not(.retro) .section-title + .row{margin-top:24px}
+  html:not(.retro) .menu-section{margin-top:22px;padding-bottom:6px;border-bottom:2px solid var(--accent);color:var(--accent);font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
   html:not(.retro) .row{margin-top:36px}
   html:not(.retro) .row-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 5vw 16px}
   html:not(.retro) .row h2{margin:0;font-size:2.4rem;line-height:1.1}
@@ -174,8 +181,8 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse the <a data-cat="Local" href="#">Local</a> playlist, shuffled every time you visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Retrontario" href="#">Retrontario</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>.</p>
-    <p>Everything is also in one list: <a data-cat="All videos" href="#">All Videos</a>.</p>
+    <p>Browse <a data-cat="My Local Playlist" href="#">My Local Playlist</a>, shuffled every time you visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Want the newest uploads first? Try <a data-cat="Local & Recent" href="#">Local & Recent</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
 </section>
@@ -202,9 +209,10 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
      channel:  "@handle"       (loads every upload from that channel)
      videos:   [{ id, title }] (a manual list)
      all:      true            (mixes every other category, newest first)
+     section:  "Heading"       (optional: shows a shared heading above this category)
    The banner comes from the first category that loads. */
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
-const PAGE_SIZE_LOCAL = 12; // videos shown in the "Local" category before "Show more" (all devices)
+const PAGE_SIZE_LOCAL = 10; // videos shown in the "My Local Playlist" category before "Show more" (all devices)
 const PAGE_SIZE = 6; // videos shown in every other category before "Show more" (all devices)
 const SITE_NAME = "Turr-ronnooooh Tube";
 // Intro screen. INTRO_ONCE = true shows it only on a visitor's first visit.
@@ -223,15 +231,17 @@ const FEATURED_ID = "EAPdQxsWyfo";
 const FEATURED_TITLE = "Ontario's Troubled Harbour - Ancient Battles, Bootlegging & Extreme Pollution";
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
-  { name: "Local", playlist: "PLb7-0GUqG0bU", order: "random" },
-  { name: "JUSTIN BEHAN- T.O. Skate Culture", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest" },
-  { name: "Glasbo- Local Travel & History", channel: "@glasbo" },
-  { name: "GameFruitPulp- Building Toronto in Minecraft", channel: "@gamefruitpulp" },
-  { name: "Retrontario", channel: "@retrontario" },
-  { name: "NotSmoothSteve- Transit & Local History", channel: "@notsmoothsteve" },
-  { name: "Civic Tech Toronto", channel: "@civictechTO" },
-  { name: "Old Toronto Series", channel: "@oldtorontoseries" },
-  { name: "All videos", all: true }
+  // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
+  { name: "Local & Recent", all: true },
+  { name: "My Local Playlist", playlist: "PLb7-0GUqG0bU", order: "random" },
+  { name: "NotSmoothSteve- Transit & Local History", channel: "@notsmoothsteve", section: "Local Transit, History, and Urbanism" },
+  { name: "Praeterium", channel: "@praeterium1", section: "Local Transit, History, and Urbanism" },
+  { name: "Civic Tech Toronto", channel: "@civictechTO", section: "Turronnoh-Tech" },
+  { name: "GameFruitPulp- Building Toronto in Minecraft", channel: "@gamefruitpulp", section: "Turronnoh-Tech" },
+  { name: "JUSTIN BEHAN- T.O. Skate Culture", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel & Culture" },
+  { name: "Glasbo- Local Travel & History", channel: "@glasbo", section: "Travel & Culture" },
+  { name: "Old Toronto Series", channel: "@oldtorontoseries", section: "Nostalgia" },
+  { name: "Retrontario", channel: "@retrontario", section: "Nostalgia" }
 ];
 /* ========= END EDIT SECTION ========= */
 
@@ -357,7 +367,7 @@ function addCards(track, videos, row, rank) {
   });
   if (videos.length) setHero(videos[0], rank);
 
-  const PS = CATEGORIES[rank].name === "Local" ? PAGE_SIZE_LOCAL : PAGE_SIZE;
+  const PS = CATEGORIES[rank].name === "My Local Playlist" ? PAGE_SIZE_LOCAL : PAGE_SIZE;
   let shown = PS;
   cards.forEach((c, i) => { c.hidden = i >= shown; });
   if (cards.length > PS) {
@@ -391,7 +401,20 @@ const rows = document.getElementById("rows");
 const jobs = [];
 let allCat = null;
 
+let lastSection = null;
 CATEGORIES.forEach((cat, rank) => {
+  if (cat.section && cat.section !== lastSection) {
+    const st = document.createElement("h2");
+    st.className = "section-title";
+    st.textContent = cat.section;
+    st.id = "sec" + rank;
+    rows.appendChild(st);
+    const ml = document.createElement("div");
+    ml.className = "menu-section";
+    ml.textContent = cat.section;
+    document.getElementById("menu").appendChild(ml);
+  }
+  lastSection = cat.section || null;
   const row = document.createElement("section");
   row.className = "row";
   const h = document.createElement("h2");
