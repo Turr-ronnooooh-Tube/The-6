@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Turr-ronnooooh Tubeeee</title>
+<title>Thomas’ “Turrronnooooh Tube”</title>
 <style>
 :root{--font-head:"Times New Roman",Times,serif;--font-body:Verdana,Tahoma,Geneva,sans-serif;--bg:#14121f;--surface:#1f1c30;--text:#f3efe8;--muted:#a39fb5;--accent:#e5383b}
 *{box-sizing:border-box;margin:0}
@@ -11,7 +11,9 @@ button{font-family:inherit}
 body{background:var(--bg);color:var(--text);font-family:var(--font-body);line-height:1.4}
 header{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:14px 4vw;background:var(--bg);border-bottom:1px solid var(--surface)}
 .logo{font-family:var(--font-head);font-size:1.6rem;font-weight:700;color:var(--accent);letter-spacing:.5px}
-.tagline{font-size:.85rem;color:var(--muted);margin-top:2px}
+.logo{font-weight:400}
+.name-em{font-weight:700;font-style:italic}
+.tagline{font-size:.85rem;font-style:italic;color:var(--muted);margin-top:2px}
 .hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;padding:0 4vw 48px;background:var(--surface) center/cover no-repeat}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,rgba(20,18,31,.35) 60%,rgba(20,18,31,.7))}
 .hero-inner{position:relative;max-width:560px}
@@ -70,6 +72,8 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .retro header{display:block;position:static;width:calc(100% - 24px);max-width:680px;margin:20px auto 0;padding:0;border:3px ridge #aaa;background:none;text-align:center}
 .retro header>div{background:#d00;color:#fff;padding:8px}
 .retro .logo,.retro .retro-tag{display:block;color:#fff;font:bold 25px/1.25 Arial,Helvetica,sans-serif;letter-spacing:0}
+.retro .logo{font-weight:400}
+.retro .retro-tag{font-style:italic}
 .retro .tagline{display:none}
 .retro #retroNav{background:#ffc;padding:4px 8px;font-size:20px;line-height:1.3;color:#000}
 .retro #retroNav a,.retro #retroNav button{color:#0000ee;text-decoration:underline;background:none;border:0;padding:0;font:inherit;cursor:pointer}
@@ -191,7 +195,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 </div>
 <aside class="side retro-only" id="sideR"><div class="sidebox">more random picks…</div><div class="g" id="gridR"></div></aside>
 </div>
-<div class="retro-only" id="retroFoot">Turr-ronnooooh Tube. Videos hosted on YouTube. <a href="#" class="intro-link">Back to the intro page</a></div>
+<div class="retro-only" id="retroFoot">Thomas’ “<b><i>Turrronnooooh Tube</i></b>”. Videos hosted on YouTube. <a href="#" class="intro-link">Back to the intro page</a></div>
 <div id="modernFoot"><a href="#" class="intro-link">&larr; Back to the intro page</a></div>
 
 <div id="modal" role="dialog" aria-modal="true" aria-label="Video player">
@@ -214,7 +218,18 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
 const PAGE_SIZE_LOCAL = 10; // videos shown in the "My Local Playlist" category before "Show more" (all devices)
 const PAGE_SIZE = 6; // videos shown in every other category before "Show more" (all devices)
-const SITE_NAME = "Turr-ronnooooh Tube";
+const SITE_NAME_LEAD = "Thomas’ “";
+const SITE_NAME_EM = "Turrronnooooh Tube"; // shown bold + italic
+const SITE_NAME_END = "”";
+const SITE_NAME = SITE_NAME_LEAD + SITE_NAME_EM + SITE_NAME_END;
+function renderSiteName(el) {
+  el.textContent = SITE_NAME_LEAD;
+  const em = document.createElement("span");
+  em.className = "name-em";
+  em.textContent = SITE_NAME_EM;
+  el.appendChild(em);
+  el.appendChild(document.createTextNode(SITE_NAME_END));
+}
 // Intro screen. INTRO_ONCE = true shows it only on a visitor's first visit.
 const INTRO_TEXT =  "Videos I like,";
 const INTRO_TEXT2 = "about Turr-RON-nooooh";
@@ -261,8 +276,8 @@ function stop() {
 }
 
 document.title = SITE_NAME;
-document.getElementById("siteName").textContent = SITE_NAME;
-document.getElementById("tagline").textContent = SITE_TAGLINE;
+renderSiteName(document.getElementById("siteName"));
+document.getElementById("tagline").textContent = SITE_TAGLINE ? "“" + SITE_TAGLINE + "”" : "";
 document.getElementById("heroText").textContent = HERO_TEXT;
 document.getElementById("heroTitle").textContent = "Loading…";
 
@@ -550,7 +565,7 @@ function showIntro() {
   document.body.style.overflow = "hidden";
   enter.focus();
 }
-document.getElementById("introTitle").textContent = SITE_NAME;
+renderSiteName(document.getElementById("introTitle"));
 document.getElementById("introText").textContent = INTRO_TEXT;
 document.getElementById("introText2").textContent = INTRO_TEXT2;
 enter.textContent = INTRO_BUTTON;
@@ -581,10 +596,12 @@ document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
   if (idx >= 0) a.href = "#cat" + idx; else a.removeAttribute("href");
 });
 const retroTag = document.getElementById("retroTag");
-retroTag.textContent = INTRO_TEXT;
 if (INTRO_TEXT2) {
+  retroTag.textContent = "“" + INTRO_TEXT;
   retroTag.appendChild(document.createElement("br"));
-  retroTag.appendChild(document.createTextNode(INTRO_TEXT2));
+  retroTag.appendChild(document.createTextNode(INTRO_TEXT2 + "”"));
+} else {
+  retroTag.textContent = "“" + INTRO_TEXT + "”";
 }
 Promise.allSettled(jobs).then(results => {
   const pool = [];
