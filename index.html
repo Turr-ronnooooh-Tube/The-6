@@ -24,6 +24,7 @@ header{position:sticky;top:0;z-index:5;display:flex;align-items:center;padding:1
 main{padding:12px 0 60px}
 .section-title{font-family:var(--font-head);font-size:1.3rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--text);background:var(--surface);border-left:6px solid var(--accent);padding:14px 4vw;margin:56px 0 0}
 .section-title + .row{margin-top:24px}
+html:not(.retro) .section-title{scroll-margin-top:80px}
 .row{margin-top:28px}
 .row h2{font-family:var(--font-head);font-size:1.7rem;font-weight:700;color:var(--accent);margin:0 4vw 14px}
 .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px 14px;padding:0 4vw 8px}
@@ -185,9 +186,8 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse <a data-cat="My Local Playlist" href="#">My Local Playlist</a>, shuffled every time you visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
-    <p>Want the newest uploads first? Try <a data-cat="Local & Recent" href="#">Recent Uploads (below)</a>.</p>
-    <p>Or click here to see <a data-cat="all videos" href="#">all videos</a>.</p>
+    <p>Browse <a data-cat="~ My Personal Playlist (order shuffles every page load)~" href="#">~ My Personal Playlist (order shuffles every page load)~</a>, shuffled every time you visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Want the newest uploads first? Try <a data-cat="Recent Uploads (all channels)" href="#">Recent Uploads (below)</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
 </section>
@@ -248,12 +248,12 @@ const FEATURED_TITLE = "Ontario's Troubled Harbour - Ancient Battles, Bootleggin
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
-  { name: "Recent Uploads", all: true },
-  { name: "My Local Playlist (re-shuffles every page load)", playlist: "PLb7-0GUqG0bU", order: "random" },
-  { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Urbanism, Transit, and History" },
-  { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, History, and Urbanism" },
-  { name: "Civic Tech Toronto", channel: "@civictechTO", section: "Turronnoh-Tech" },
-  { name: "GameFruitPulp- Building Toronto in Minecraft", channel: "@gamefruitpulp", section: "Turronnoh-Tech" },
+  { name: "Recent Uploads (all channels)", all: true, section: "Recent Uploads (all channels)" },
+  { name: "~ My Personal Playlist (order shuffles every page load)~", playlist: "PLb7-0GUqG0bU", order: "random", section: "~ My Personal Playlist (order shuffles every page load)~" },
+  { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
+  { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, Urbanism, and History" },
+  { name: "Civic Tech Toronto", channel: "@civictechTO", section: "Turronnoh Tech" },
+  { name: "GameFruitPulp- Building Toronto in Minecraft", channel: "@gamefruitpulp", section: "Turronnoh Tech" },
   { name: "JUSTIN BEHAN- T.O. Skate Culture", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel & Culture" },
   { name: "Glasbo- Local Travel & History", channel: "@glasbo", section: "Travel & Culture" },
   { name: "Old Toronto Series", channel: "@oldtorontoseries", section: "Nostalgia" },
@@ -278,7 +278,7 @@ function stop() {
 
 document.title = SITE_NAME;
 renderSiteName(document.getElementById("siteName"));
-document.getElementById("tagline").textContent = SITE_TAGLINE ? "“" + SITE_TAGLINE + "”" : "";
+document.getElementById("tagline").textContent = SITE_TAGLINE;
 document.getElementById("heroText").textContent = HERO_TEXT;
 document.getElementById("heroTitle").textContent = "Loading…";
 
@@ -418,19 +418,25 @@ const jobs = [];
 let allCat = null;
 
 let lastSection = null;
+let curSec = null;
+const anchorFor = {}; // category index -> id of the red heading bar its links should jump to
 CATEGORIES.forEach((cat, rank) => {
   if (cat.section && cat.section !== lastSection) {
     const st = document.createElement("h2");
     st.className = "section-title";
     st.textContent = cat.section;
     st.id = "sec" + rank;
+    curSec = st.id;
     rows.appendChild(st);
-    const ml = document.createElement("div");
-    ml.className = "menu-section";
-    ml.textContent = cat.section;
-    document.getElementById("menu").appendChild(ml);
+    if (cat.section !== cat.name) {
+      const ml = document.createElement("div");
+      ml.className = "menu-section";
+      ml.textContent = cat.section;
+      document.getElementById("menu").appendChild(ml);
+    }
   }
   lastSection = cat.section || null;
+  anchorFor[rank] = cat.section ? curSec : "cat" + rank;
   const row = document.createElement("section");
   row.className = "row";
   const h = document.createElement("h2");
@@ -448,12 +454,12 @@ CATEGORIES.forEach((cat, rank) => {
   va.type = "button";
   va.textContent = "View all \u2192";
   va.hidden = true;
-  head.append(h, va);
+  if (cat.section === cat.name) head.append(va); else head.append(h, va); // heading already shown as the red section bar
   row.append(head, track);
   rows.appendChild(row);
   row.id = "cat" + rank;
   const navLink = document.createElement("a");
-  navLink.href = "#cat" + rank;
+  navLink.href = "#" + anchorFor[rank];
   navLink.textContent = cat.name.replace(/^Channel:\s*/, "");
   const navBtn = document.getElementById("lookToggle2");
   navBtn.parentNode.insertBefore(navLink, navBtn);
@@ -594,15 +600,16 @@ document.querySelectorAll(".intro-link").forEach(a => {
 /* ---- Retro look: side thumbnails + look switcher ---- */
 document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
   const idx = CATEGORIES.findIndex(c => c.name.replace(/^Channel:\s*/, "").toLowerCase() === a.dataset.cat.toLowerCase());
-  if (idx >= 0) a.href = "#cat" + idx; else a.removeAttribute("href");
+  // jump to the red section heading above the category, so the heading shows above the thumbnails
+  if (idx >= 0) a.href = "#" + anchorFor[idx]; else a.removeAttribute("href");
 });
 const retroTag = document.getElementById("retroTag");
 if (INTRO_TEXT2) {
-  retroTag.textContent = "“" + INTRO_TEXT;
+  retroTag.textContent = INTRO_TEXT;
   retroTag.appendChild(document.createElement("br"));
-  retroTag.appendChild(document.createTextNode(INTRO_TEXT2 + "”"));
+  retroTag.appendChild(document.createTextNode(INTRO_TEXT2));
 } else {
-  retroTag.textContent = "“" + INTRO_TEXT + "”";
+  retroTag.textContent = INTRO_TEXT;
 }
 Promise.allSettled(jobs).then(results => {
   const pool = [];
