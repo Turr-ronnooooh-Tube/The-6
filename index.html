@@ -592,6 +592,7 @@ Promise.allSettled(jobs).then(results => {
   });
 });
 function toggleLook() {
+  enterSound();
   const retro = document.documentElement.classList.toggle("retro");
   try { localStorage.setItem("look", retro ? "retro" : "modern"); } catch (e) {}
 }
