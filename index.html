@@ -217,8 +217,9 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
      section:  "Heading"       (optional: shows a shared heading above this category)
    The banner comes from the first category that loads. */
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
-const PAGE_SIZE_LOCAL = 10; // videos shown in the "My Local Playlist" category before "Show more" (all devices)
-const PAGE_SIZE = 6; // videos shown in every other category before "Show more" (all devices)
+const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My Personal Playlist" before "Show more" (all devices)
+const PAGE_SIZE = 3; // videos shown in every other category before "Show more" (all devices)
+const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "~ My Personal Playlist (order shuffles every page load)~"];
 const SITE_NAME_LEAD = "Thomas’ “";
 const SITE_NAME_EM = "Turrronnooooh Tube"; // shown bold + italic
 const SITE_NAME_END = "”";
@@ -256,6 +257,7 @@ const CATEGORIES = [
   { name: "Six Layers", channel: "@SixLayers", section: "Local Transit, Urbanism, and History" },
   { name: "JUSTIN BEHAN- T.O. Skate Culture", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel & Culture" },
   { name: "Glasbo- Local Travel & History", channel: "@glasbo", section: "Travel & Culture" },
+  { name: "More Travel & Culture", videoIds: ["VPnfqC380Lo", "WYPnDJCfQPE"], section: "Travel & Culture" },
   { name: "Civic Tech Toronto", channel: "@civictechTO", section: "Turronnoh Tech" },
   { name: "GameFruitPulp- Building Toronto in Minecraft", channel: "@gamefruitpulp", section: "Turronnoh Tech" },
   { name: "Old Toronto Series", channel: "@oldtorontoseries", section: "Nostalgia" },
@@ -353,6 +355,13 @@ function sortVideos(videos, order) {
 
 async function loadCategory(cat) {
   if (cat.videos) return sortVideos(cat.videos, cat.order);
+  if (cat.videoIds) {
+    // Manual list of video IDs; real titles/dates are looked up from YouTube.
+    const data = await api("videos?part=snippet&maxResults=50&id=" + cat.videoIds.map(encodeURIComponent).join(","));
+    const byId = {};
+    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: it.snippet.title, date: it.snippet.publishedAt || "" }; });
+    return sortVideos(cat.videoIds.filter(id => byId[id]).map(id => byId[id]), cat.order);
+  }
   if (cat.playlists) {
     const lists = await Promise.all(cat.playlists.map(loadPlaylist));
     const seen = new Set();
@@ -386,7 +395,7 @@ function addCards(track, videos, row, rank) {
   });
   if (videos.length) setHero(videos[0], rank);
 
-  const PS = CATEGORIES[rank].name === "My Local Playlist" ? PAGE_SIZE_LOCAL : PAGE_SIZE;
+  const PS = FIVE_VIDEO_ROWS.indexOf(CATEGORIES[rank].name) !== -1 ? PAGE_SIZE_LOCAL : PAGE_SIZE;
   let shown = PS;
   cards.forEach((c, i) => { c.hidden = i >= shown; });
   if (cards.length > PS) {
