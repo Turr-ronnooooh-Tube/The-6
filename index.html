@@ -253,10 +253,9 @@ const CATEGORIES = [
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
   { name: "More Travel, Food, & Culture", videoIds: ["VPnfqC380Lo", "WYPnDJCfQPE", "HtGVjq39NQ0", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", "-PxtCIMeRMY", "0LnTJhieU2E"], section: "Travel, Food, & Culture" },
-  { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], section: "Nature" },
+  { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
-  { name: "Ontario Waterfalls — Falling Water, Start to Finish", playlist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "~ My Personal Playlist (order shuffles every page load)~", playlist: "PLb7-0GUqG0bU", order: "random", section: "~ My Personal Playlist (order shuffles every page load)~" },
   { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
   { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
@@ -374,7 +373,13 @@ async function loadCategory(cat) {
     const byId = {};
     cat.videoIds.forEach(x => { if (x.url) byId[x.id] = x; }); // external links
     (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: it.snippet.title, date: it.snippet.publishedAt || "" }; });
-    return sortVideos(cat.videoIds.map(x => byId[x.id || x]).filter(Boolean), cat.order);
+    const list = cat.videoIds.map(x => byId[x.id || x]).filter(Boolean);
+    if (cat.extraPlaylist) {
+      // add a playlist's videos to the same row, skipping repeats
+      const more = await loadPlaylist(cat.extraPlaylist).catch(() => []);
+      more.forEach(v => { if (!list.some(a => a.id === v.id)) list.push(v); });
+    }
+    return sortVideos(list, cat.order);
   }
   if (cat.playlists) {
     const lists = await Promise.all(cat.playlists.map(loadPlaylist));
