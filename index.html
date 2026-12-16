@@ -256,7 +256,7 @@ const CATEGORIES = [
   { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
-  { name: "~ My Personal Playlist (order shuffles every page load)~", playlist: "PLb7-0GUqG0bU", order: "random", section: "~ My Personal Playlist (order shuffles every page load)~" },
+  { name: "~ My Personal Playlist (order shuffles every page load)~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist (order shuffles every page load)~" },
   { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
   { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
   { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, Urbanism, and History" },
@@ -447,6 +447,7 @@ function addCards(track, videos, row, rank) {
 const rows = document.getElementById("rows");
 const jobs = [];
 const allCats = [];
+const repeatCats = []; // rows that hide videos already shown in another row
 
 let lastSection = null;
 let curSec = null;
@@ -502,8 +503,22 @@ CATEGORIES.forEach((cat, rank) => {
   if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order }); return; }
   const p = loadCategory(cat);
   jobs.push(p);
+  if (cat.skipRepeats) { repeatCats.push({ p, track, row, note, rank }); return; }
   p.then(videos => { note.remove(); addCards(track, videos, row, rank); })
    .catch(err => { note.textContent = err.message; });
+});
+
+// fill these rows last, once every other row is known
+const otherJobs = jobs.filter(j => !repeatCats.some(r => r.p === j));
+repeatCats.forEach(({ p, track, row, note, rank }) => {
+  Promise.all([p, Promise.allSettled(otherJobs)]).then(([videos, others]) => {
+    const elsewhere = new Set();
+    others.forEach(r => { if (r.status === "fulfilled") r.value.forEach(v => elsewhere.add(v.id)); });
+    const list = videos.filter(v => !elsewhere.has(v.id));
+    if (!list.length) { note.textContent = "These videos are all in other rows."; return; }
+    note.remove();
+    addCards(track, list, row, rank);
+  }).catch(err => { note.textContent = err.message; });
 });
 
 if (FEATURED_ID) {
