@@ -573,12 +573,41 @@ const LAYS_SEGMENTS = [
   ["2:06:51", "Rainbow Trout (eggs sourced from Washington state)", "Cold Water Fisheries", "Manitoulin Island / Lake Huron area, Ontario"],
   ["2:08:17", "Packaged Ice", "Arctic Glacier", "Mississauga, Ontario"]
 ];
+const MAPLE_ID = "GbFxy3sT18M"; // Cheetos Puffs, Maple Leaf cookies, garlic naan, Baileys bonbons
+const MAPLE_SEGMENTS = [
+  ["0:32", "Cheetos Puffs", "", "Cambridge, Ontario"],
+  ["5:03", "Maple Leaf Cookies", "Commercial Bakeries", "Toronto, Ontario"],
+  ["11:18", "Garlic Naan", "Crispy Foods Inc.", "Mississauga, Ontario"],
+  ["16:37", "Baileys Chocolate Liqueur Bonbons", "Purdys", ""]
+];
+const EP13_ID = "Ra1TTR_CzB8"; // Season 1 Episode 13 (long compilation)
+const EP13_SEGMENTS = [
+  ["0:32", "Hydroponic Tomatoes", "Pure Flavour Greenhouse", ""],
+  ["6:51", "Muffins", "Tradition Fine Foods", ""],
+  ["15:05", "Breath Savers Candy", "", ""],
+  ["16:26", "Gnocchi", "Regina Noodle", ""],
+  ["22:33", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
+  ["33:43", "In-Flight Meals", "Gate Gourmet", ""],
+  ["34:49", "SunChips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["39:16", "Carrot Cake", "Sweets from the Earth", ""],
+  ["56:48", "Apple Slices / Apple Pies", "", ""],
+  ["59:53", "Peameal Bacon", "TMF Limited", ""],
+  ["1:08:10", "Granola Bars", "Quaker", ""],
+  ["1:21:29", "Blue Cheese", "", ""],
+  ["1:23:29", "Rice Cakes", "Coyo", "Quebec"],
+  ["1:28:30", "Frozen Pizza", "Molinaro’s", ""],
+  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "Ontario"],
+  ["2:14:32", "Pizzelles", "", ""],
+  ["2:29:11", "Super Caramel Crunch Cake", "L’OCA / Loraca Creative Cakes", "Richmond Hill, Ontario"]
+];
 function segmentsFor(v) {
   if (v.id === BAKLAVA_ID) return BAKLAVA_SEGMENTS;
   if (v.id === SNACK_ID) return SNACK_SEGMENTS;
   if (v.id === MIX_ID) return MIX_SEGMENTS;
   if (v.id === SIXLETS_ID) return SIXLETS_SEGMENTS;
   if (v.id === LAYS_ID) return LAYS_SEGMENTS;
+  if (v.id === MAPLE_ID) return MAPLE_SEGMENTS;
+  if (v.id === EP13_ID) return EP13_SEGMENTS;
   if (v.id === CHEESECAKE_ID) return CHEESECAKE_SEGMENTS;
   if (v.id === BANANA_ID) return BANANA_SEGMENTS;
   if (v.id === SECRETS_ID) return SEGMENTS;
@@ -594,7 +623,7 @@ function withSegments(card, v, segments) {
   const list = document.createElement("ul");
   segments.forEach(([time, what, who, where]) => {
     const li = document.createElement("li");
-    if (where.endsWith(", Ontario")) li.style.fontWeight = "bold";
+    if (where === "Ontario" || where.endsWith(", Ontario")) li.style.fontWeight = "bold";
     const jump = document.createElement("button");
     jump.type = "button";
     jump.textContent = time;
