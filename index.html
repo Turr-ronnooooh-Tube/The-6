@@ -329,7 +329,7 @@ const CATEGORIES = [
       extLink("Rockwool factory and training centre field trip", "OAA", "https://oaa.on.ca/whats-on/coned-opportunities/conedopportunities/TSA-Field-Trip-Rockwool-Factory-and-Training-Centre"),
       extLink("Toronto manufacturing tours and venues", "Destination Toronto", "https://www.destinationtoronto.com/meetings/blog/post/toronto-tours-venues-manufacturing-business-event/"),
     ] },
-  { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
+  { name: "Local Nature...", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
   { name: "~ My Personal Playlist ~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist ~" },
@@ -697,6 +697,29 @@ function segmentsFor(v) {
   if (v.id === SECRETS_ID) return SEGMENTS;
   return v.id === COOKIE_ID ? COOKIE_SEGMENTS : null;
 }
+// Ontario cities, underlined wherever they appear in a location that is in Ontario.
+// "Greater Toronto Area" is underlined every time it appears, in Ontario or not.
+const GTA = "Greater Toronto Area";
+const ONTARIO_CITIES = [
+  "Richmond Hill", "North York", "St. Marys", "Toronto", "Mississauga", "Scarborough", "Oakville",
+  "Etobicoke", "Markdale", "Hamilton", "Cambridge", "Woodbridge", "Ancaster", "Rexdale", "Concord",
+  "Vaughan", "Ruthven", "Kingsville", "London", "Guelph", "Brampton", "Aurora", "Clarksburg"
+];
+const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_CITIES).join("|") + ")", "g");
+const GTA_RE = new RegExp(GTA, "g");
+function whereNode(where, inOntario = where.includes("Ontario")) {
+  const frag = document.createDocumentFragment();
+  let last = 0;
+  for (const m of where.matchAll(inOntario ? ONTARIO_CITY_RE : GTA_RE)) {
+    frag.append(where.slice(last, m.index));
+    const u = document.createElement("u");
+    u.textContent = m[0];
+    frag.append(u);
+    last = m.index + m[0].length;
+  }
+  frag.append(where.slice(last));
+  return frag;
+}
 function withSegments(card, v, segments) {
   const wrap = document.createElement("div");
   wrap.className = "seg-wrap";
@@ -731,11 +754,12 @@ function withSegments(card, v, segments) {
   segments.forEach(([time, what, who, where, note]) => {
     const li = document.createElement("li");
     if (where && where.includes("Ontario")) li.style.fontWeight = "bold";
-    const text = " " + what + (who ? " – " + who : "") + (where ? " (" + where + ")" : "");
-    li.append(stamp(time), text);
+    li.append(stamp(time), " " + what + (who ? " – " + who : ""));
+    if (where) li.append(" (", whereNode(where), ")");
     if (note) {
       li.append(" — ");
-      note.split(/(\d{1,2}:\d{2}(?::\d{2})?)/).forEach((part, i) => li.append(i % 2 ? stamp(part) : part));
+      const noteInOntario = note.includes("Ontario");
+      note.split(/(\d{1,2}:\d{2}(?::\d{2})?)/).forEach((part, i) => li.append(i % 2 ? stamp(part) : whereNode(part, noteInOntario)));
     }
     list.appendChild(li);
   });
