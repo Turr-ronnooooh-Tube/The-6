@@ -254,6 +254,18 @@ function extLink(title, site, url) {
     '<text x="160" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#a39fb5">opens in a new tab</text></svg>';
   return { id: url, url: url, title: title, thumb: "data:image/svg+xml," + encodeURIComponent(svg) };
 }
+// Custom card titles by YouTube ID. A city in (brackets) is where that factory is.
+const TITLES = {
+  "4eItxcunb1g": "Season 1 Episode 1",
+  "gsH4xpRxF1c": "Season 1 compilation",
+  "TFI6_8b9SWQ": "Banana bread and more",
+  "T3X0mDne8to": "Chapman’s Ice Cream and more (Markdale)",
+  "Yw0I-msWWWM": "Factory favorites compilation",
+  "Ra1TTR_CzB8": "Season 1 Episode 13",
+  "GbFxy3sT18M": "Maple Cookies (Season 2 Episode 31)",
+  "WNn1XlhdxOU": "How Kimchi Is Made at Canada’s First Kimchi Plant (Mississauga)",
+  "tqczebC9YiA": "How Lays Chips and Gulab Jamun Are Made (Brampton/Cambridge)"
+};
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
@@ -283,6 +295,14 @@ const CATEGORIES = [
       extLink("Rockwool factory and training centre field trip", "OAA", "https://oaa.on.ca/whats-on/coned-opportunities/conedopportunities/TSA-Field-Trip-Rockwool-Factory-and-Training-Centre"),
       extLink("Toronto manufacturing tours and venues", "Destination Toronto", "https://www.destinationtoronto.com/meetings/blog/post/toronto-tours-venues-manufacturing-business-event/"),
       // Food factory videos
+      "4eItxcunb1g",
+      "gsH4xpRxF1c",
+      "T3X0mDne8to",
+      "Yw0I-msWWWM",
+      "Ra1TTR_CzB8",
+      "GbFxy3sT18M",
+      "WNn1XlhdxOU",
+      "tqczebC9YiA",
       "rlmnTZPKYwc",
       "dgQxywk1-cw",
       "cKM8LcT-X1Q",
@@ -414,7 +434,7 @@ async function loadCategory(cat) {
     const data = await api("videos?part=snippet&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
     const byId = {};
     cat.videoIds.forEach(x => { if (x.url) byId[x.id] = x; }); // external links
-    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: it.snippet.title, date: it.snippet.publishedAt || "" }; });
+    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "" }; });
     const list = cat.videoIds.map(x => byId[x.id || x]).filter(Boolean);
     if (cat.extraPlaylist) {
       // add a playlist's videos to the same row, skipping repeats
