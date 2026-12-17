@@ -484,114 +484,114 @@ async function loadCategory(cat) {
 // Segment list shown under a video, matched on its YouTube ID: [time, segment, company, city]
 const SECRETS_ID = "LKbYpMm9lxQ"; // Secrets of Your FAVORITE FOODS!
 const SEGMENTS = [
-  ["01:15", "Red Vines", "American Licorice Company", "Union City, California"],
-  ["07:05", "Sriracha Mayonnaise", "Neil Brothers", "Toronto, Ontario"],
-  ["12:20", "Boreka (Spinach Feta Hand Pies)", "Creation Foods", "Woodbridge, Ontario"],
-  ["17:38", "Lacy Cookies", "Dessert Z’us", "Arcata, California"],
-  ["23:16", "Cherry Lovers", "Gimbal’s", "San Francisco, California"],
-  ["28:53", "Elbow Pasta", "Primo", "North York, Ontario"],
-  ["34:31", "Cranberry Flan Cheesecake Crostata", "Tout Sweet", "Toronto, Ontario"],
-  ["39:41", "Chucker", "Sara Sweet Mart", "Toronto, Ontario"]
+  ["01:15", "Red Vines", "American Licorice Company", "in Union City, California"],
+  ["07:05", "Sriracha Mayonnaise", "Neil Brothers", "in Toronto, Ontario"],
+  ["12:20", "Boreka (Spinach Feta Hand Pies)", "Creation Foods", "in Woodbridge, Ontario"],
+  ["17:38", "Lacy Cookies", "Dessert Z’us", "in Arcata, California"],
+  ["23:16", "Cherry Lovers", "Gimbal’s", "in San Francisco, California"],
+  ["28:53", "Elbow Pasta", "Primo", "in North York, Ontario"],
+  ["34:31", "Cranberry Flan Cheesecake Crostata", "Tout Sweet", "in Toronto, Ontario"],
+  ["39:41", "Chucker", "Sara Sweet Mart", "in Toronto, Ontario"]
 ];
 const BANANA_ID = "TFI6_8b9SWQ"; // Banana bread and more
 const BANANA_SEGMENTS = [
-  ["0:00", "Freeze Pops", "Kisko Products", "Woodbridge, Ontario"],
-  ["6:55", "Grated Parmesan Cheese", "Salerno Dairy", "Hamilton, Ontario"],
-  ["11:44", "Banana Chocolate Chip Bars", "Treasure Mills", "Aurora, Ontario"],
-  ["16:56", "Calabrese Bread Crisps", "MiMi Foods", "Concord (Vaughan), Ontario"],
-  ["22:14", "Activia Yogurt", "Danone Canada", "Boucherville, Quebec"],
-  ["28:12", "So Smart Trail Mix", "NaturSource", "Dorval, Quebec"],
+  ["0:00", "Freeze Pops", "Kisko Products", "in Woodbridge, Ontario"],
+  ["6:55", "Grated Parmesan Cheese", "Salerno Dairy", "in Hamilton, Ontario"],
+  ["11:44", "Banana Chocolate Chip Bars", "Treasure Mills", "in Aurora, Ontario"],
+  ["16:56", "Calabrese Bread Crisps", "MiMi Foods", "in Concord (Vaughan), Ontario"],
+  ["22:14", "Activia Yogurt", "Danone Canada", "in Boucherville, Quebec"],
+  ["28:12", "So Smart Trail Mix", "NaturSource", "in Dorval, Quebec"],
   ["34:03", "Organic Baby Cookies", "Sweet Pea Baby Foods", "Canada, city/province unconfirmed"],
-  ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "Mississauga, Ontario"]
+  ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "in Mississauga, Ontario"]
 ];
 const COOKIE_ID = "k3JcOg5Vocc"; // chocolate chip cookies video
 const COOKIE_SEGMENTS = [
-  ["00:50", "Chocolate Chip Cookies", "Simply Foods", "Toronto, Ontario"],
-  ["07:08", "Baba Ganoush", "Sunflower Kitchen", "Scarborough (Toronto), Ontario"],
-  ["12:03", "Apple Strudel", "Creation Foods", "Woodbridge, Ontario"],
-  ["17:52", "Homestyle Ranch Dressing", "Litehouse Foods", "Idaho, USA"]
+  ["00:50", "Chocolate Chip Cookies", "Simply Foods", "in Toronto, Ontario"],
+  ["07:08", "Baba Ganoush", "Sunflower Kitchen", "in Scarborough (Toronto), Ontario"],
+  ["12:03", "Apple Strudel", "Creation Foods", "in Woodbridge, Ontario"],
+  ["17:52", "Homestyle Ranch Dressing", "Litehouse Foods", "in Idaho, USA"]
 ];
 const CHEESECAKE_ID = "WyjHsW1_LJg"; // cheesecake, animal crackers, sweet potato snacks, soy
 const CHEESECAKE_SEGMENTS = [
-  ["0:00", "Cheesecake", "Carol’s Cheesecake Company", "Toronto, Ontario"],
+  ["0:00", "Cheesecake", "Carol’s Cheesecake Company", "in Toronto, Ontario"],
   ["7:45", "Animal Crackers", "Northeastern U.S. facility", "brand founded in Lake Forest, Illinois"],
-  ["12:47", "Sweet Potato Snacks", "Boulder Canyon facility", "Bluffton, Indiana"],
-  ["17:07", "Soybean History", "Ying Ying Soy Foods", "Mississauga, Ontario"]
+  ["12:47", "Sweet Potato Snacks", "Boulder Canyon facility", "in Bluffton, Indiana"],
+  ["17:07", "Soybean History", "Ying Ying Soy Foods", "in Mississauga, Ontario"]
 ];
 const BAKLAVA_ID = "NeE_yGCqKNU"; // long compilation
 const BAKLAVA_SEGMENTS = [
-  ["00:00:00", "Baklava: A Royal Turkish Pastry Tradition", "RS Bakery", "Toronto, Ontario", ""],
-  ["00:15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "Necco", "Revere, Massachusetts", ""],
+  ["00:00:00", "Baklava: A Royal Turkish Pastry Tradition", "RS Bakery", "in Toronto, Ontario", ""],
+  ["00:15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "Necco", "in Revere, Massachusetts", ""],
   ["00:30:57", "Pop Chips: Popped Not Fried Snacks", "Popchips", "Exact filming plant for this clip not confirmed in available sources", "brand owned by Our Home; acquired Utz facilities in Lincolnton, North Carolina, Lititz, Pennsylvania, and Las Vegas, Nevada"],
   ["00:46:20", "Halloween Treats: Bloody Skulls and Chocolate Witches", "", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
   ["01:02:25", "Halloween Marshmallow Pops and Spooky Candies", "", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
-  ["01:18:28", "Ovation Sticks: Minty Chocolate After Dinner Treats", "Niagara Chocolates", "Buffalo, New York", ""],
-  ["01:33:08", "Clark Bars: Classic American Peanut Butter Candy", "formerly Necco at time of filming; later produced by Boyer Candy Company", "Revere, Massachusetts / Altoona, Pennsylvania", "Revere at time of filming; Altoona is current production"],
+  ["01:18:28", "Ovation Sticks: Minty Chocolate After Dinner Treats", "Niagara Chocolates", "in Buffalo, New York", ""],
+  ["01:33:08", "Clark Bars: Classic American Peanut Butter Candy", "formerly Necco at time of filming; later produced by Boyer Candy Company", "in Revere, Massachusetts / Altoona, Pennsylvania", "Revere at time of filming; Altoona is current production"],
   ["01:48:07", "Potato Chip Chocolate Bars and Fizzy Drink Tablets", "Fizzies", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
   ["02:03:06", "Berry Candies and Crab Rangoon Appetizers", "", "Jelly Belly (raspberries & blackberries) associated with Fairfield, California and North Chicago, Illinois (specific plant for clip unconfirmed); crab Rangoon filming location not confirmed in available sources", ""],
   ["02:18:09", "Granola Clusters and Breath Freshening Peppermints", "", "Amusements peppermints filmed in Denver, Colorado; Love Grown Foods (granola clusters) founded/based in Denver, Colorado (specific plant for clip unconfirmed)", ""]
 ];
 const SNACK_ID = "cKM8LcT-X1Q"; // Planters Peanuts, Betty Lou's, Nak Foods, Club House
 const SNACK_SEGMENTS = [
-  ["01:44", "Planters Peanuts plant", "", "Toronto, Ontario"],
-  ["06:50", "Chocolate Meets Vegetables", "Betty Lou’s", "McMinnville, Oregon"],
-  ["09:20", "Dark Chocolate Enrobing Process Explained", "", "McMinnville, Oregon"],
-  ["10:32", "Mass Production of Healthy Snack Bars", "", "McMinnville, Oregon"],
-  ["12:03", "Surrey BC Appetizer Plant Operations (breaded stuffed jalapeños)", "Nak Foods", "Surrey, British Columbia"],
-  ["14:33", "Panko Breadcrumb Coating Techniques", "", "Surrey, British Columbia"],
-  ["15:00", "Frying and Freezing Jalapeño Poppers", "", "Surrey, British Columbia"],
-  ["17:25", "Montreal Steak Spice Factory Insights", "Club House / McCormick Canada", "London, Ontario"]
+  ["01:44", "Planters Peanuts plant", "", "in Toronto, Ontario"],
+  ["06:50", "Chocolate Meets Vegetables", "Betty Lou’s", "in McMinnville, Oregon"],
+  ["09:20", "Dark Chocolate Enrobing Process Explained", "", "in McMinnville, Oregon"],
+  ["10:32", "Mass Production of Healthy Snack Bars", "", "in McMinnville, Oregon"],
+  ["12:03", "Surrey BC Appetizer Plant Operations (breaded stuffed jalapeños)", "Nak Foods", "in Surrey, British Columbia"],
+  ["14:33", "Panko Breadcrumb Coating Techniques", "", "in Surrey, British Columbia"],
+  ["15:00", "Frying and Freezing Jalapeño Poppers", "", "in Surrey, British Columbia"],
+  ["17:25", "Montreal Steak Spice Factory Insights", "Club House / McCormick Canada", "in London, Ontario"]
 ];
 const MIX_ID = "dgQxywk1-cw"; // Jawbreakers, Tim Hortons coffee, empanadas, cocktail sauce, baklava, feta
 const MIX_SEGMENTS = [
-  ["0:00", "Jawbreakers Start With Dexrose Coating", "Oak Leaf / SweetWorks", "Toronto, Ontario"],
-  ["4:59", "SweetWorks Canada’s Colorful Finish", "", "Toronto, Ontario"],
-  ["6:17", "Tim Hortons Coffee Begins Its Journey", "Maidstone Coffee", "Ancaster, Ontario"],
-  ["9:11", "Roasting Process & Flavor Development", "", "Ancaster, Ontario"],
-  ["12:20", "Tim Hortons Coffee Packing Process", "", "Ancaster, Ontario"],
-  ["13:26", "Empanada Filling With Global Roots", "Asian Deli", "Rexdale (Toronto), Ontario"],
-  ["16:00", "Mass Production of Veggie Empanadas", "", "Rexdale (Toronto), Ontario"],
-  ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "Brampton, Ontario"],
-  ["24:06", "Lebanese Baklava With Royal Layers", "RS Bakery", "Toronto, Ontario"],
-  ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "St. Marys, Ontario"]
+  ["0:00", "Jawbreakers Start With Dexrose Coating", "Oak Leaf / SweetWorks", "in Toronto, Ontario"],
+  ["4:59", "SweetWorks Canada’s Colorful Finish", "", "in Toronto, Ontario"],
+  ["6:17", "Tim Hortons Coffee Begins Its Journey", "Maidstone Coffee", "in Ancaster, Ontario"],
+  ["9:11", "Roasting Process & Flavor Development", "", "in Ancaster, Ontario"],
+  ["12:20", "Tim Hortons Coffee Packing Process", "", "in Ancaster, Ontario"],
+  ["13:26", "Empanada Filling With Global Roots", "Asian Deli", "in Rexdale (Toronto), Ontario"],
+  ["16:00", "Mass Production of Veggie Empanadas", "", "in Rexdale (Toronto), Ontario"],
+  ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "in Brampton, Ontario"],
+  ["24:06", "Lebanese Baklava With Royal Layers", "RS Bakery", "in Toronto, Ontario"],
+  ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "in St. Marys, Ontario"]
 ];
 const SIXLETS_ID = "rlmnTZPKYwc"; // Sixlets, American Farmer popcorn, Zarky's cabbage rolls, TGI Fridays potato skins
 const SIXLETS_SEGMENTS = [
-  ["1:09", "Retro Candy Origins and Sixlets Story", "SweetWorks / Oak Leaf", "Toronto, Ontario"],
-  ["2:15", "Inside Sixlets Candy Production Begins", "", "Toronto, Ontario"],
-  ["4:00", "Chocolate Panning Process Uncovered", "", "Toronto, Ontario"],
-  ["6:00", "Sixlets Packaging and Factory to Table", "", "Toronto, Ontario"],
+  ["1:09", "Retro Candy Origins and Sixlets Story", "SweetWorks / Oak Leaf", "in Toronto, Ontario"],
+  ["2:15", "Inside Sixlets Candy Production Begins", "", "in Toronto, Ontario"],
+  ["4:00", "Chocolate Panning Process Uncovered", "", "in Toronto, Ontario"],
+  ["6:00", "Sixlets Packaging and Factory to Table", "", "in Toronto, Ontario"],
   ["7:32", "Sweet and Salty Popcorn Gets Popped", "American Farmer Popcorn", "Pennsylvania facility"],
   ["9:00", "Factory Documentary Style Corn Bagging", "", "Pennsylvania facility"],
-  ["11:10", "Cabbage Rolls Start With Ontario Produce", "Zarky’s Fine Foods", "Hamilton, Ontario"],
-  ["12:30", "Meat, Rice, and Filling Fabrication", "", "Hamilton, Ontario"],
-  ["15:00", "Baked Rolls and Sauce Assembly Line", "", "Hamilton, Ontario"],
-  ["17:15", "TGI Fridays Potato Skins in Big Production", "Inventure Foods", "Bluffton, Indiana"]
+  ["11:10", "Cabbage Rolls Start With Ontario Produce", "Zarky’s Fine Foods", "in Hamilton, Ontario"],
+  ["12:30", "Meat, Rice, and Filling Fabrication", "", "in Hamilton, Ontario"],
+  ["15:00", "Baked Rolls and Sauce Assembly Line", "", "in Hamilton, Ontario"],
+  ["17:15", "TGI Fridays Potato Skins in Big Production", "Inventure Foods", "in Bluffton, Indiana"]
 ];
 const LAYS_ID = "tqczebC9YiA"; // Lay's chips and Gulab Jamun (long compilation)
 const LAYS_SEGMENTS = [
-  ["1:13", "Lay’s Potato Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["1:13", "Lay’s Potato Chips", "PepsiCo Foods Canada", "in Cambridge, Ontario"],
   ["6:52", "Gulab Jamun", "Brar’s Sweets", "Canada, city not stated"],
   ["1:11:46", "Almond Biscotti", "Mom’s Best", ""],
   ["1:17:28", "Tofu", "Soul Cuisine", "Canada, city not stated"],
   ["1:23:14", "Roasted Nuts / Cashews", "Planters", "Canada, city not stated"],
   ["1:28:27", "Mango Smoothies", "Lassonde", ""],
   ["1:33:39", "Bocconcini Cheese", "Tre Stelle", "Canada, city not stated"],
-  ["1:38:21", "Vegan Brownies", "Sweets from the Earth", "Toronto, Ontario"],
-  ["1:45:05", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
-  ["1:50:46", "Airline Meals", "Gate Gourmet", "Toronto, Ontario"],
+  ["1:38:21", "Vegan Brownies", "Sweets from the Earth", "in Toronto, Ontario"],
+  ["1:45:05", "Bagels", "Stonemill Bakehouse", "near Toronto, Ontario"],
+  ["1:50:46", "Airline Meals", "Gate Gourmet", "in Toronto, Ontario"],
   ["1:55:35", "Butter Toasted Pecans / Pralines", "David Roberts", ""],
-  ["1:57:40", "Sun Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["1:57:40", "Sun Chips", "PepsiCo Foods Canada", "in Cambridge, Ontario"],
   ["2:00:53", "Harira Soup", "Sunflower Kitchens", ""],
   ["2:01:43", "Vegan Carrot Cake", "Sweets from the Earth", ""],
-  ["2:06:51", "Rainbow Trout (eggs sourced from Washington state)", "Cold Water Fisheries", "Manitoulin Island / Lake Huron area, Ontario"],
-  ["2:08:17", "Packaged Ice", "Arctic Glacier", "Mississauga, Ontario"]
+  ["2:06:51", "Rainbow Trout (eggs sourced from Washington state)", "Cold Water Fisheries", "in Manitoulin Island / Lake Huron area, Ontario"],
+  ["2:08:17", "Packaged Ice", "Arctic Glacier", "in Mississauga, Ontario"]
 ];
 const MAPLE_ID = "GbFxy3sT18M"; // Cheetos Puffs, Maple Leaf cookies, garlic naan, Baileys bonbons
 const MAPLE_SEGMENTS = [
-  ["0:32", "Cheetos Puffs", "", "Cambridge, Ontario"],
-  ["5:03", "Maple Leaf Cookies", "Commercial Bakeries", "Toronto, Ontario"],
-  ["11:18", "Garlic Naan", "Crispy Foods Inc.", "Mississauga, Ontario"],
+  ["0:32", "Cheetos Puffs", "", "in Cambridge, Ontario"],
+  ["5:03", "Maple Leaf Cookies", "Commercial Bakeries", "in Toronto, Ontario"],
+  ["11:18", "Garlic Naan", "Crispy Foods Inc.", "in Mississauga, Ontario"],
   ["16:37", "Baileys Chocolate Liqueur Bonbons", "Purdys", ""]
 ];
 const EP13_ID = "Ra1TTR_CzB8"; // Season 1 Episode 13 (long compilation)
@@ -600,85 +600,85 @@ const EP13_SEGMENTS = [
   ["6:51", "Muffins", "Tradition Fine Foods", ""],
   ["15:05", "Breath Savers Candy", "", ""],
   ["16:26", "Gnocchi", "Regina Noodle", ""],
-  ["22:33", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
+  ["22:33", "Bagels", "Stonemill Bakehouse", "near Toronto, Ontario"],
   ["33:43", "In-Flight Meals", "Gate Gourmet", ""],
-  ["34:49", "SunChips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["34:49", "SunChips", "PepsiCo Foods Canada", "in Cambridge, Ontario"],
   ["39:16", "Carrot Cake", "Sweets from the Earth", ""],
   ["56:48", "Apple Slices / Apple Pies", "", ""],
   ["59:53", "Peameal Bacon", "TMF Limited", ""],
   ["1:08:10", "Granola Bars", "Quaker", ""],
   ["1:21:29", "Blue Cheese", "", ""],
-  ["1:23:29", "Rice Cakes", "Coyo", "Quebec"],
+  ["1:23:29", "Rice Cakes", "Coyo", "in Quebec"],
   ["1:28:30", "Frozen Pizza", "Molinaro’s", ""],
-  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "Ontario"],
+  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "in Ontario"],
   ["2:14:32", "Pizzelles", "", ""],
-  ["2:29:11", "Super Caramel Crunch Cake", "L’OCA / Loraca Creative Cakes", "Richmond Hill, Ontario"]
+  ["2:29:11", "Super Caramel Crunch Cake", "L’OCA / Loraca Creative Cakes", "in Richmond Hill, Ontario"]
 ];
 const FAVES_ID = "Yw0I-msWWWM"; // Factory favorites compilation
 const FAVES_SEGMENTS = [
-  ["00:00:30", "Spanakopita", "", "City not known / not confirmed", "ingredients include Canadian cheeses 00:02:51"],
-  ["00:06:33", "Ginger Snaps", "ShaSha Bread Company", "Toronto (Etobicoke), Ontario, Canada", "20 Plastics Ave. (sources grain from a local farm 00:07:26)"],
-  ["00:10:58", "Tartufo", "Sicilian Ice Cream", "Concord (Vaughan), Ontario, Canada", "349 Four Valley Drive (family relocated to Canada in 1959 00:11:13)"],
-  ["00:17:40", "Apple Juice Boxes", "Lassonde", "Rougemont, Quebec, Canada", "headquarters and main plant (14 production facilities across Canada and the United States; Manhattan referenced in transcript 00:20:39)"],
-  ["00:22:28", "Smoked Atlantic Salmon", "Central Epicure", "Toronto, Ontario, Canada", "501 Garyray Drive (salmon arrives from Chile 00:23:28)"],
-  ["00:29:55", "Yogurt / Crush Cups", "Danone Canada", "Boucherville, Quebec, Canada", "100 Lauzon Street (referenced as Canada’s largest yogurt producer 00:29:55)"],
-  ["00:34:20", "Ravioli", "Queen’s Pasta", "Toronto (Etobicoke), Ontario, Canada", "66 Newcastle St. (butternut squash sourced from local Ontario growers 00:35:15)"],
-  ["00:39:10", "Garden Salad", "Pride Pak Canada Ltd.", "Mississauga, Ontario, Canada", "6768 Financial Drive"],
-  ["00:44:32", "Rainbow Trout", "Cold Water Fisheries", "Specific city not confirmed in retrieved records", "facility is on Manitou Island along Lake Huron 00:46:47 (eggs brought in from Washington state 00:45:12; overnight shipments to Montreal, Toronto, New York, Boston, Detroit, and Chicago 00:50:05)"],
+  ["00:00:30", "Spanakopita", "", "City not known / not confirmed", "ingredients include Canadian cheeses"],
+  ["00:06:33", "Ginger Snaps", "ShaSha Bread Company", "in Etobicoke (Toronto), Ontario", "20 Plastics Ave. (They also \"source grain from a local farm\")"],
+  ["00:10:58", "Tartufo", "Sicilian Ice Cream", "in Concord (Vaughan), Ontario", "349 Four Valley Drive (family relocated to Canada in 1959)"],
+  ["00:17:40", "Apple Juice Boxes", "Lassonde", "in Rougemont, Quebec", "headquarters and main plant (14 production facilities across Canada and the United States)"],
+  ["00:22:28", "Smoked Atlantic Salmon", "Central Epicure", "in Toronto, Ontario", "501 Garyray Drive (salmon arrives from Chile)"],
+  ["00:29:55", "Yogurt / Crush Cups", "Danone Canada", "in Boucherville, Quebec", "100 Lauzon Street (referenced as Canada’s largest yogurt producer)"],
+  ["00:34:20", "Ravioli", "Queen’s Pasta", "in Etobicoke (Toronto), Ontario", "66 Newcastle St. (butternut squash sourced from local Ontario growers)"],
+  ["00:39:10", "Garden Salad", "Pride Pak Canada Ltd.", "in Mississauga, Ontario", "6768 Financial Drive"],
+  ["00:44:32", "Rainbow Trout", "Cold Water Fisheries", "Specific city not confirmed in retrieved records", "facility is on Manitou Island along Lake Huron (eggs brought in from Washington state; overnight shipments to Montreal, Toronto, New York, Boston, Detroit, and Chicago)"],
   ["00:50:53", "Roasted Cashews", "Planters", "City not known / not confirmed", ""],
-  ["00:55:09", "Apple Slices / Apple Pies", "Vegfresh Inc.", "Toronto (North York), Ontario, Canada", "1290 Ormont Drive (ships apples across Canada 00:55:23)"],
-  ["00:59:53", "Peameal Bacon", "TMF Limited", "City not known / not confirmed in retrieved records", "noted in transcript as a Canadian product 01:01:24 with the largest slicer in Canada 01:04:07"],
-  ["01:06:33", "Organic Milk", "Organic Meadow", "Guelph, Ontario, Canada", "335 Laird Road, Unit 1 (dairy located less than 10 miles from the featured farm 01:08:45)"],
-  ["01:11:52", "Chickpeas", "Unico", "Concord (Vaughan), Ontario, Canada", "8000 Keele Street (chickpeas sourced from Western Canada 01:12:28)"],
-  ["01:17:14", "Samosas", "Samosa and Sweets Factory", "Toronto (Etobicoke), Ontario, Canada", "1850 Albion Rd., Unit 6 (opened in Canada 01:17:22)"],
-  ["01:23:10", "Chocolate Mini Eclairs", "King’s Pastry", "Mississauga, Ontario, Canada", "5880 Falbourne St. (noted as operating one of two sets of tunnel ovens in North America 01:24:42)"],
-  ["01:28:33", "Freezies", "Kisko", "Greater Toronto Area (Woodbridge, Ontario, in commercial records)", "transcript states plant is just outside Toronto 01:29:04"],
-  ["01:35:13", "Grated Parmesan", "Salerno Dairy", "Hamilton, Ontario, Canada", "20 Morley Street (produces Canadian Parmesan 01:35:41)"],
-  ["01:39:46", "Banana Chocolate Chip Bars", "Treasure Mills", "Aurora, Ontario, Canada", "90 Engelhard Dr. (ships across North America 01:44:07)"],
-  ["01:44:58", "Rosemary Roasted Garlic Crisps", "Mimi Mei Inc.", "City not known / not confirmed in retrieved records", "ships across North America 01:49:14"]
+  ["00:55:09", "Apple Slices / Apple Pies", "Vegfresh Inc.", "in North York (Toronto), Ontario", "1290 Ormont Drive (ships apples across Canada)"],
+  ["00:59:53", "Peameal Bacon", "TMF Limited", "City not known / not confirmed in retrieved records", "noted in transcript as a Canadian product with the largest slicer in Canada"],
+  ["01:06:33", "Organic Milk", "Organic Meadow", "in Guelph, Ontario", "335 Laird Road, Unit 1 (dairy located less than 10 miles from the featured farm)"],
+  ["01:11:52", "Chickpeas", "Unico", "in Concord (Vaughan), Ontario", "8000 Keele Street (chickpeas sourced from Western Canada)"],
+  ["01:17:14", "Samosas", "Samosa and Sweets Factory", "in Etobicoke (Toronto), Ontario", "1850 Albion Rd., Unit 6"],
+  ["01:23:10", "Chocolate Mini Eclairs", "King’s Pastry", "in Mississauga, Ontario", "5880 Falbourne St. (noted as operating one of two sets of tunnel ovens in North America)"],
+  ["01:28:33", "Freezies", "Kisko", "Greater Toronto Area (Woodbridge, Ontario, in commercial records)", "transcript states plant is just outside Toronto"],
+  ["01:35:13", "Grated Parmesan", "Salerno Dairy", "in Hamilton, Ontario", "20 Morley Street"],
+  ["01:39:46", "Banana Chocolate Chip Bars", "Treasure Mills", "in Aurora, Ontario", "90 Engelhard Dr. (ships across North America)"],
+  ["01:44:58", "Rosemary Roasted Garlic Crisps", "Mimi Mei Inc.", "City not known / not confirmed in retrieved records", "ships across North America"]
 ];
 const CHAPMANS_ID = "T3X0mDne8to"; // Chapman’s Ice Cream and more
 const CHAPMANS_SEGMENTS = [
-  ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["05:08", "Mass Production Secrets of Toffee Wrapping", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["07:39", "Making Nut-Free Sunflower Kitchen Pesto", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
-  ["09:47", "Pesto Without Pine Nuts Explained", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
-  ["12:15", "Inside Java Works Coffee Roasters", "Java Works", "Mississauga, Ontario", ""],
-  ["16:53", "How Java Works Roasts 10K Pounds Daily", "Java Works", "Mississauga, Ontario", ""],
-  ["17:25", "Chapman’s Ice Cream Factory Goes Galactic", "Chapman’s", "Markdale, Ontario", ""],
-  ["22:52", "Chocolate-Dipped Ball Top Cone Process", "Chapman’s", "Markdale, Ontario", ""],
+  ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["05:08", "Mass Production Secrets of Toffee Wrapping", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Making Nut-Free Sunflower Kitchen Pesto", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
+  ["09:47", "Pesto Without Pine Nuts Explained", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Inside Java Works Coffee Roasters", "Java Works", "in Mississauga, Ontario", ""],
+  ["16:53", "How Java Works Roasts 10K Pounds Daily", "Java Works", "in Mississauga, Ontario", ""],
+  ["17:25", "Chapman’s Ice Cream Factory Goes Galactic", "Chapman’s", "in Markdale, Ontario", ""],
+  ["22:52", "Chocolate-Dipped Ball Top Cone Process", "Chapman’s", "in Markdale, Ontario", ""],
   ["29:55", "Pop Shop’s Soda Comeback Story", "The Pop Shoppe", "Ontario / Canada", "specific bottling plant for clip not confirmed in transcript"],
-  ["34:10", "From Grain to Spaghetti at Primo Factory", "Primo", "Toronto (North York), Ontario", ""],
-  ["39:13", "Double Bubble Gum Production", "Tootsie Roll Industries / Concord Confections", "Chicago, Illinois / Greater Toronto Area, Ontario", "specific plant for clip not confirmed in transcript"]
+  ["34:10", "From Grain to Spaghetti at Primo Factory", "Primo", "in North York (Toronto), Ontario", ""],
+  ["39:13", "Double Bubble Gum Production", "Tootsie Roll Industries / Concord Confections", "in Chicago, Illinois / Greater Toronto Area, Ontario", "specific plant for clip not confirmed in transcript"]
 ];
 const SEASON1_ID = "gsH4xpRxF1c"; // Season 1 compilation
 const SEASON1_SEGMENTS = [
-  ["00:45", "Canada’s Sweetest Toffee Tradition", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["07:39", "Pesto Reinvented at Sunflower Kitchen", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
-  ["12:15", "Coffee Secrets from a Family Dynasty", "Java Works", "Mississauga, Ontario", ""],
-  ["17:17", "Inside the Rocket Lolly Megafactory", "Chapman’s", "Markdale, Ontario", ""],
-  ["22:52", "The Ice Cream Cone’s Hidden Engineering", "Chapman’s", "Markdale, Ontario", ""],
+  ["00:45", "Canada’s Sweetest Toffee Tradition", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Pesto Reinvented at Sunflower Kitchen", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Coffee Secrets from a Family Dynasty", "Java Works", "in Mississauga, Ontario", ""],
+  ["17:17", "Inside the Rocket Lolly Megafactory", "Chapman’s", "in Markdale, Ontario", ""],
+  ["22:52", "The Ice Cream Cone’s Hidden Engineering", "Chapman’s", "in Markdale, Ontario", ""],
   ["29:56", "Pop Shop Soda’s Colorful Comeback", "The Pop Shoppe", "Ontario / Canada", "specific bottling plant for clip not confirmed in transcript"],
   ["51:03", "The Art of Mass Producing Perogies", "Supreme Pierogi", "Specific plant location for clip not confirmed in transcript or search results", ""],
   ["57:03", "Shasha Bread’s Organic Ginger Cookies", "Shasha Bread Company", "Specific plant location for clip not confirmed in transcript or search results", ""],
   ["1:34:05", "Razles: From Candy to Chewing Gum", "Tootsie Roll Industries", "Specific plant location for clip not confirmed in transcript or search results", ""],
-  ["1:45:45", "Brioche / Cinnamon Raisin Brioche", "", "Quebec, Canada", ""],
+  ["1:45:45", "Brioche / Cinnamon Raisin Brioche", "", "in Quebec", ""],
   ["1:51:25", "Spanakopita", "Fish Chef / M&M", "Specific plant location not confirmed in transcript", ""],
   ["2:01:21", "Tartufo", "Sicilian Ice Cream", "Canada", "specific city not confirmed in transcript"],
   ["2:08:01", "Apple Juice Boxes Built for Billions", "Lassonde", "Headquartered in Rougemont, Quebec; Canadian plants include Toronto and Clarksburg, Ontario, plus Quebec and Western Canadian facilities", "specific plant for clip not confirmed in transcript"]
 ];
 const EP1_ID = "4eItxcunb1g"; // Season 1 Episode 1
 const EP1_SEGMENTS = [
-  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["01:39", "Big Production of Butter Toffee", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["07:39", "Sunflower Kitchens Pesto Process", "", "Scarborough (Toronto), Ontario", ""],
-  ["08:41", "Making Pesto Without Pine Nuts", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
-  ["12:15", "Food Factory TV: Coffee Roasting", "Java Works", "Mississauga, Ontario", ""],
-  ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "Markdale, Ontario", ""],
-  ["22:47", "Organic Meadow Milk From Farm to Fridge", "", "Guelph / Wellington County, Ontario", ""],
-  ["28:18", "Chickpea Mass Production at Unico", "", "Ruthven / Kingsville / Concord, Ontario", "specific plant in clip not confirmed in transcript"],
-  ["33:22", "Samosa Factory Without Onions or Garlic", "Samosa and Sweets Factory", "Toronto (Etobicoke), Ontario", ""],
-  ["39:18", "Factory Documentary: Mini Éclairs Production", "King’s Pastry", "Mississauga, Ontario", ""]
+  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["01:39", "Big Production of Butter Toffee", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Sunflower Kitchens Pesto Process", "", "in Scarborough (Toronto), Ontario", ""],
+  ["08:41", "Making Pesto Without Pine Nuts", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Food Factory TV: Coffee Roasting", "Java Works", "in Mississauga, Ontario", ""],
+  ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "in Markdale, Ontario", ""],
+  ["22:47", "Organic Meadow Milk From Farm to Fridge", "", "in Guelph / Wellington County, Ontario", ""],
+  ["28:18", "Chickpea Mass Production at Unico", "", "in Ruthven / Kingsville / Concord, Ontario", "specific plant in clip not confirmed in transcript"],
+  ["33:22", "Samosa Factory Without Onions or Garlic", "Samosa and Sweets Factory", "in Etobicoke (Toronto), Ontario", ""],
+  ["39:18", "Factory Documentary: Mini Éclairs Production", "King’s Pastry", "in Mississauga, Ontario", ""]
 ];
 function segmentsFor(v) {
   if (v.id === EP1_ID) return EP1_SEGMENTS;
@@ -705,7 +705,9 @@ const ONTARIO_CITIES = [
   "Etobicoke", "Markdale", "Hamilton", "Cambridge", "Woodbridge", "Ancaster", "Rexdale", "Concord",
   "Vaughan", "Ruthven", "Kingsville", "London", "Guelph", "Brampton", "Aurora", "Clarksburg"
 ];
-const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_CITIES).join("|") + ")", "g");
+const CITY_ALT = ONTARIO_CITIES.join("|");
+const ONTARIO_PHRASES = ["(?:" + CITY_ALT + ") \\((?:" + CITY_ALT + ")\\)"]; // "Etobicoke (Toronto)" underlined as one phrase
+const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_PHRASES, ONTARIO_CITIES).join("|") + ")", "g");
 const GTA_RE = new RegExp(GTA, "g");
 function whereNode(where, inOntario = where.includes("Ontario")) {
   const frag = document.createDocumentFragment();
@@ -755,7 +757,10 @@ function withSegments(card, v, segments) {
     const li = document.createElement("li");
     if (where && where.includes("Ontario")) li.style.fontWeight = "bold";
     li.append(stamp(time), " " + what + (who ? " – " + who : ""));
-    if (where) li.append(" (", whereNode(where), ")");
+    if (where) {
+      if (/^(in|near) /.test(where)) li.append(" ", whereNode(where)); // "Company in Place, Ontario"
+      else li.append(" (", whereNode(where), ")");
+    }
     if (note) {
       li.append(" — ");
       const noteInOntario = note.includes("Ontario");
