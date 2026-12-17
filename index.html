@@ -162,7 +162,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 .segs summary{cursor:pointer;font-weight:700}
 .segs ul{list-style:none;padding:0}
 .segs li{padding:8px 0;border-bottom:1px solid #8886}
-.segs button{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
+.segs a{color:var(--accent);text-decoration:underline;cursor:pointer}
 </style>
 <script>(function(){var l="retro";try{l=localStorage.getItem("look")||"retro"}catch(e){}if(l!=="modern")document.documentElement.classList.add("retro")})();</script>
 </head>
@@ -193,7 +193,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse <a data-cat="~ My Personal Playlist ~" href="#">~ My Personal Playlist ~</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Browse <a data-cat="~ My Personal Playlist (order shuffles every page load)~" href="#">~ My Personal Playlist (order shuffles every page load)~</a>, shuffled every time you visit. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
     <p>Want the newest uploads first? Try <a data-cat="Recent Uploads (all channels)" href="#">Recent Uploads (below)</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
@@ -226,7 +226,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
 const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My Personal Playlist" before "Show more" (all devices)
 const PAGE_SIZE = 3; // videos shown in every other category before "Show more" (all devices)
-const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "~ My Personal Playlist ~"];
+const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "~ My Personal Playlist (order shuffles every page load)~"];
 const SITE_NAME_LEAD = "Thomas’ “";
 const SITE_NAME_EM = "Turrronnooooh Tube"; // shown bold + italic
 const SITE_NAME_END = "”";
@@ -273,26 +273,22 @@ const TITLES = {
   "WNn1XlhdxOU": "How Kimchi Is Made at Canada’s First Kimchi Plant (Mississauga)",
   "tqczebC9YiA": "How Lays Chips and Gulab Jamun Are Made (Brampton/Cambridge)"
 };
-// Text added to the end of the real YouTube title (keeps the original title, just appends).
-const TITLE_SUFFIX = {
-  "kuKDDDwfvd4": " (Toronto)",
-  "SqkT9lUOYDE": " – Etobicoke/Toronto (c.1930-2019)"
-};
 const CATEGORIES = [
-  // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". NOTE: every row now shuffles on page load; to use `order` on a row, also add keepOrder: true.
+  // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
   { name: "Recent Uploads (all channels)", all: true, section: "Recent Uploads (all channels)" },
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
-  { name: "More Travel, Food, & Culture", videoIds: ["VPnfqC380Lo", "WYPnDJCfQPE", "HtGVjq39NQ0", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", "-PxtCIMeRMY", "0LnTJhieU2E", extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php")], section: "Travel, Food, & Culture" },
+  { name: "More Travel, Food, & Culture", videoIds: ["VPnfqC380Lo", "WYPnDJCfQPE", "HtGVjq39NQ0", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", "-PxtCIMeRMY", "0LnTJhieU2E"], section: "Travel, Food, & Culture" },
   { name: "Local Behind the Scenes", section: "Travel, Food, & Culture", videoIds: [
       // Behind-the-scenes videos
       "ooe3ZwLPBmg",
       extLink("Toronto boxing club, tattoo artists, and more", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
       extLink("The Green Line videos", "The Green Line", "https://thegreenline.to/videos/"),
-      extLink("Toy donation warehouse (Toronto)", "CTV News", "https://www.ctvnews.ca/toronto/video/2026/12/09/behind-the-scenes-at-the-wish-warehouse/"),
-      extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php"),
-      extLink("Behind the scenes at Shopify HQ (Toronto)", "Zipify", "https://zipify.com/ezra-firestone-behind-scenes-shopify-hq-toronto/"),
+      extLink("Behind the scenes at the Wish Warehouse", "CTV News", "https://www.ctvnews.ca/toronto/video/2026/12/09/behind-the-scenes-at-the-wish-warehouse/"),
+      extLink("CBC video", "CBC", "https://www.cbc.ca/player/play/video/9.7210114"),
+      extLink("Toronto theatre video coverage", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php"),
+      extLink("Behind the scenes at Shopify HQ Toronto", "Zipify", "https://zipify.com/ezra-firestone-behind-scenes-shopify-hq-toronto/"),
       // Factory and tour sources
       "kuKDDDwfvd4",
       extLink("Lush Cosmetics in Toronto", "blogTO", "https://www.blogto.com/videos/lush-cosmetics-toronto-canada/"),
@@ -326,7 +322,7 @@ const CATEGORIES = [
   { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
-  { name: "~ My Personal Playlist ~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist ~" },
+  { name: "~ My Personal Playlist (order shuffles every page load)~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist (order shuffles every page load)~" },
   { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
   { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
   { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, Urbanism, and History" },
@@ -342,10 +338,6 @@ const CATEGORIES = [
   { name: "All Videos (A-Zzzzz)", all: true, order: "title", section: "All Videos (A-Zzzzz)" }
 ];
 /* ========= END EDIT SECTION ========= */
-
-// Videos shorter than SHORT_MAX_SECS, and vertical videos, always go last in their own row
-// (after the row is shuffled / sorted).
-const SHORT_MAX_SECS = 180; // 3 minutes
 
 const API = "https://www.googleapis.com/youtube/v3/";
 const thumbUrl = id => "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
@@ -440,17 +432,13 @@ function sortVideos(videos, order) {
 }
 
 async function loadCategory(cat) {
-  // Every row shuffles on each page load. "Recent Uploads" and "All Videos (A-Zzzzz)" are
-  // built separately (all: true) so they keep their own order. Add keepOrder: true to a
-  // category to opt it out and use its own `order` setting instead.
-  const order = cat.keepOrder ? cat.order : "random";
-  if (cat.videos) return sortVideos(cat.videos, order);
+  if (cat.videos) return sortVideos(cat.videos, cat.order);
   if (cat.videoIds) {
     // Manual list of video IDs; real titles/dates are looked up from YouTube.
     const data = await api("videos?part=snippet,status&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
     const byId = {};
     cat.videoIds.forEach(x => { if (x.url) byId[x.id] = x; }); // external links
-    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: (TITLES[it.id] || it.snippet.title) + (TITLE_SUFFIX[it.id] || ""), date: it.snippet.publishedAt || "", orig: it.snippet.title };
+    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "", orig: it.snippet.title };
       // Massive Makers (and any video with embedding turned off) opens on YouTube in a new tab.
       if (/massive\s*makers/i.test(it.snippet.channelTitle) || (it.status && it.status.embeddable === false)) {
         byId[it.id].url = "https://www.youtube.com/watch?v=" + it.id;
@@ -462,17 +450,17 @@ async function loadCategory(cat) {
       const more = await loadPlaylist(cat.extraPlaylist).catch(() => []);
       more.forEach(v => { if (!list.some(a => a.id === v.id)) list.push(v); });
     }
-    return sortVideos(list, order);
+    return sortVideos(list, cat.order);
   }
   if (cat.playlists) {
     const lists = await Promise.all(cat.playlists.map(loadPlaylist));
     const seen = new Set();
     const merged = [];
     lists.forEach(l => l.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } }));
-    return sortVideos(merged, order);
+    return sortVideos(merged, cat.order);
   }
   const id = cat.playlist || await uploadsPlaylist(cat.channel);
-  return sortVideos(await loadPlaylist(id), order);
+  return sortVideos(await loadPlaylist(id), cat.order);
 }
 
 // Segment list shown under a video, matched on its YouTube ID: [time, segment, company, city]
@@ -514,108 +502,43 @@ const CHEESECAKE_SEGMENTS = [
 ];
 const BAKLAVA_ID = "NeE_yGCqKNU"; // long compilation
 const BAKLAVA_SEGMENTS = [
-  ["00:54", "Baklava", "RS Bakery", "Toronto, Ontario"],
-  ["15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "", ""],
-  ["30:57", "Pop Chips: Popped Not Fried Snacks", "", ""],
-  ["46:20", "Halloween Treats: Bloody Skulls and Chocolate Witches", "", ""],
-  ["1:02:25", "Halloween Marshmallow Pops and Spooky Candies", "", ""],
-  ["1:18:28", "Ovation Sticks: Minty Chocolate After Dinner Treats", "", ""],
-  ["1:33:08", "Clark Bars: Classic American Peanut Butter Candy", "", ""],
-  ["1:48:07", "Potato Chip Chocolate Bars and Fizzy Drink Tablets", "", ""],
-  ["2:03:06", "Berry Candies and Crab Rangoon Appetizers", "", ""],
-  ["2:18:09", "Granola Clusters and Breath Freshening Peppermints", "", ""]
+  ["00:00:00", "Baklava: A Royal Turkish Pastry Tradition", "RS Bakery", "Toronto, Ontario", ""],
+  ["00:15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "Necco", "Revere, Massachusetts", ""],
+  ["00:30:57", "Pop Chips: Popped Not Fried Snacks", "Popchips", "Exact filming plant for this clip not confirmed in available sources", "brand owned by Our Home; acquired Utz facilities in Lincolnton, North Carolina, Lititz, Pennsylvania, and Las Vegas, Nevada"],
+  ["00:46:20", "Halloween Treats: Bloody Skulls and Chocolate Witches", "", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
+  ["01:02:25", "Halloween Marshmallow Pops and Spooky Candies", "", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
+  ["01:18:28", "Ovation Sticks: Minty Chocolate After Dinner Treats", "Niagara Chocolates", "Buffalo, New York", ""],
+  ["01:33:08", "Clark Bars: Classic American Peanut Butter Candy", "formerly Necco at time of filming; later produced by Boyer Candy Company", "Revere, Massachusetts / Altoona, Pennsylvania", "Revere at time of filming; Altoona is current production"],
+  ["01:48:07", "Potato Chip Chocolate Bars and Fizzy Drink Tablets", "Fizzies", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
+  ["02:03:06", "Berry Candies and Crab Rangoon Appetizers", "", "Jelly Belly (raspberries & blackberries) associated with Fairfield, California and North Chicago, Illinois (specific plant for clip unconfirmed); crab Rangoon filming location not confirmed in available sources", ""],
+  ["02:18:09", "Granola Clusters and Breath Freshening Peppermints", "", "Amusements peppermints filmed in Denver, Colorado; Love Grown Foods (granola clusters) founded/based in Denver, Colorado (specific plant for clip unconfirmed)", ""]
 ];
-const SNACK_ID = "cKM8LcT-X1Q"; // Planters Peanuts, Betty Lou's, Nak Foods, Club House
-const SNACK_SEGMENTS = [
-  ["01:44", "Planters Peanuts plant", "", "Toronto, Ontario"],
-  ["06:50", "Chocolate Meets Vegetables", "Betty Lou’s", "McMinnville, Oregon"],
-  ["09:20", "Dark Chocolate Enrobing Process Explained", "", "McMinnville, Oregon"],
-  ["10:32", "Mass Production of Healthy Snack Bars", "", "McMinnville, Oregon"],
-  ["12:03", "Surrey BC Appetizer Plant Operations (breaded stuffed jalapeños)", "Nak Foods", "Surrey, British Columbia"],
-  ["14:33", "Panko Breadcrumb Coating Techniques", "", "Surrey, British Columbia"],
-  ["15:00", "Frying and Freezing Jalapeño Poppers", "", "Surrey, British Columbia"],
-  ["17:25", "Montreal Steak Spice Factory Insights", "Club House / McCormick Canada", "London, Ontario"]
-];
-const MIX_ID = "dgQxywk1-cw"; // Jawbreakers, Tim Hortons coffee, empanadas, cocktail sauce, baklava, feta
-const MIX_SEGMENTS = [
-  ["0:00", "Jawbreakers Start With Dexrose Coating", "Oak Leaf / SweetWorks", "Toronto, Ontario"],
-  ["4:59", "SweetWorks Canada’s Colorful Finish", "", "Toronto, Ontario"],
-  ["6:17", "Tim Hortons Coffee Begins Its Journey", "Maidstone Coffee", "Ancaster, Ontario"],
-  ["9:11", "Roasting Process & Flavor Development", "", "Ancaster, Ontario"],
-  ["12:20", "Tim Hortons Coffee Packing Process", "", "Ancaster, Ontario"],
-  ["13:26", "Empanada Filling With Global Roots", "Asian Deli", "Rexdale (Toronto), Ontario"],
-  ["16:00", "Mass Production of Veggie Empanadas", "", "Rexdale (Toronto), Ontario"],
-  ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "Brampton, Ontario"],
-  ["24:06", "Lebanese Baklava With Royal Layers", "RS Bakery", "Toronto, Ontario"],
-  ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "St. Marys, Ontario"]
-];
-const SIXLETS_ID = "rlmnTZPKYwc"; // Sixlets, American Farmer popcorn, Zarky's cabbage rolls, TGI Fridays potato skins
-const SIXLETS_SEGMENTS = [
-  ["1:09", "Retro Candy Origins and Sixlets Story", "SweetWorks / Oak Leaf", "Toronto, Ontario"],
-  ["2:15", "Inside Sixlets Candy Production Begins", "", "Toronto, Ontario"],
-  ["4:00", "Chocolate Panning Process Uncovered", "", "Toronto, Ontario"],
-  ["6:00", "Sixlets Packaging and Factory to Table", "", "Toronto, Ontario"],
-  ["7:32", "Sweet and Salty Popcorn Gets Popped", "American Farmer Popcorn", "Pennsylvania facility"],
-  ["9:00", "Factory Documentary Style Corn Bagging", "", "Pennsylvania facility"],
-  ["11:10", "Cabbage Rolls Start With Ontario Produce", "Zarky’s Fine Foods", "Hamilton, Ontario"],
-  ["12:30", "Meat, Rice, and Filling Fabrication", "", "Hamilton, Ontario"],
-  ["15:00", "Baked Rolls and Sauce Assembly Line", "", "Hamilton, Ontario"],
-  ["17:15", "TGI Fridays Potato Skins in Big Production", "Inventure Foods", "Bluffton, Indiana"]
-];
-const LAYS_ID = "tqczebC9YiA"; // Lay's chips and Gulab Jamun (long compilation)
-const LAYS_SEGMENTS = [
-  ["1:13", "Lay’s Potato Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
-  ["6:52", "Gulab Jamun", "Brar’s Sweets", "Canada, city not stated"],
-  ["1:11:46", "Almond Biscotti", "Mom’s Best", ""],
-  ["1:17:28", "Tofu", "Soul Cuisine", "Canada, city not stated"],
-  ["1:23:14", "Roasted Nuts / Cashews", "Planters", "Canada, city not stated"],
-  ["1:28:27", "Mango Smoothies", "Lassonde", ""],
-  ["1:33:39", "Bocconcini Cheese", "Tre Stelle", "Canada, city not stated"],
-  ["1:38:21", "Vegan Brownies", "Sweets from the Earth", "Toronto, Ontario"],
-  ["1:45:05", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
-  ["1:50:46", "Airline Meals", "Gate Gourmet", "Toronto, Ontario"],
-  ["1:55:35", "Butter Toasted Pecans / Pralines", "David Roberts", ""],
-  ["1:57:40", "Sun Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
-  ["2:00:53", "Harira Soup", "Sunflower Kitchens", ""],
-  ["2:01:43", "Vegan Carrot Cake", "Sweets from the Earth", ""],
-  ["2:06:51", "Rainbow Trout (eggs sourced from Washington state)", "Cold Water Fisheries", "Manitoulin Island / Lake Huron area, Ontario"],
-  ["2:08:17", "Packaged Ice", "Arctic Glacier", "Mississauga, Ontario"]
-];
-const MAPLE_ID = "GbFxy3sT18M"; // Cheetos Puffs, Maple Leaf cookies, garlic naan, Baileys bonbons
-const MAPLE_SEGMENTS = [
-  ["0:32", "Cheetos Puffs", "", "Cambridge, Ontario"],
-  ["5:03", "Maple Leaf Cookies", "Commercial Bakeries", "Toronto, Ontario"],
-  ["11:18", "Garlic Naan", "Crispy Foods Inc.", "Mississauga, Ontario"],
-  ["16:37", "Baileys Chocolate Liqueur Bonbons", "Purdys", ""]
-];
-const EP13_ID = "Ra1TTR_CzB8"; // Season 1 Episode 13 (long compilation)
-const EP13_SEGMENTS = [
-  ["0:32", "Hydroponic Tomatoes", "Pure Flavour Greenhouse", ""],
-  ["6:51", "Muffins", "Tradition Fine Foods", ""],
-  ["15:05", "Breath Savers Candy", "", ""],
-  ["16:26", "Gnocchi", "Regina Noodle", ""],
-  ["22:33", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
-  ["33:43", "In-Flight Meals", "Gate Gourmet", ""],
-  ["34:49", "SunChips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
-  ["39:16", "Carrot Cake", "Sweets from the Earth", ""],
-  ["56:48", "Apple Slices / Apple Pies", "", ""],
-  ["59:53", "Peameal Bacon", "TMF Limited", ""],
-  ["1:08:10", "Granola Bars", "Quaker", ""],
-  ["1:21:29", "Blue Cheese", "", ""],
-  ["1:23:29", "Rice Cakes", "Coyo", "Quebec"],
-  ["1:28:30", "Frozen Pizza", "Molinaro’s", ""],
-  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "Ontario"],
-  ["2:14:32", "Pizzelles", "", ""],
-  ["2:29:11", "Super Caramel Crunch Cake", "L’OCA / Loraca Creative Cakes", "Richmond Hill, Ontario"]
+const FAVES_ID = "Yw0I-msWWWM"; // Factory favorites compilation
+const FAVES_SEGMENTS = [
+  ["00:00:30", "Spanakopita", "", "City not known / not confirmed", "ingredients include Canadian cheeses 00:02:51"],
+  ["00:06:33", "Ginger Snaps", "ShaSha Bread Company", "Toronto (Etobicoke), Ontario, Canada", "20 Plastics Ave. (sources grain from a local farm 00:07:26)"],
+  ["00:10:58", "Tartufo", "Sicilian Ice Cream", "Concord (Vaughan), Ontario, Canada", "349 Four Valley Drive (family relocated to Canada in 1959 00:11:13)"],
+  ["00:17:40", "Apple Juice Boxes", "Lassonde", "Rougemont, Quebec, Canada", "headquarters and main plant (14 production facilities across Canada and the United States; Manhattan referenced in transcript 00:20:39)"],
+  ["00:22:28", "Smoked Atlantic Salmon", "Central Epicure", "Toronto, Ontario, Canada", "501 Garyray Drive (salmon arrives from Chile 00:23:28)"],
+  ["00:29:55", "Yogurt / Crush Cups", "Danone Canada", "Boucherville, Quebec, Canada", "100 Lauzon Street (referenced as Canada’s largest yogurt producer 00:29:55)"],
+  ["00:34:20", "Ravioli", "Queen’s Pasta", "Toronto (Etobicoke), Ontario, Canada", "66 Newcastle St. (butternut squash sourced from local Ontario growers 00:35:15)"],
+  ["00:39:10", "Garden Salad", "Pride Pak Canada Ltd.", "Mississauga, Ontario, Canada", "6768 Financial Drive"],
+  ["00:44:32", "Rainbow Trout", "Cold Water Fisheries", "Specific city not confirmed in retrieved records", "facility is on Manitou Island along Lake Huron 00:46:47 (eggs brought in from Washington state 00:45:12; overnight shipments to Montreal, Toronto, New York, Boston, Detroit, and Chicago 00:50:05)"],
+  ["00:50:53", "Roasted Cashews", "Planters", "City not known / not confirmed", ""],
+  ["00:55:09", "Apple Slices / Apple Pies", "Vegfresh Inc.", "Toronto (North York), Ontario, Canada", "1290 Ormont Drive (ships apples across Canada 00:55:23)"],
+  ["00:59:53", "Peameal Bacon", "TMF Limited", "City not known / not confirmed in retrieved records", "noted in transcript as a Canadian product 01:01:24 with the largest slicer in Canada 01:04:07"],
+  ["01:06:33", "Organic Milk", "Organic Meadow", "Guelph, Ontario, Canada", "335 Laird Road, Unit 1 (dairy located less than 10 miles from the featured farm 01:08:45)"],
+  ["01:11:52", "Chickpeas", "Unico", "Concord (Vaughan), Ontario, Canada", "8000 Keele Street (chickpeas sourced from Western Canada 01:12:28)"],
+  ["01:17:14", "Samosas", "Samosa and Sweets Factory", "Toronto (Etobicoke), Ontario, Canada", "1850 Albion Rd., Unit 6 (opened in Canada 01:17:22)"],
+  ["01:23:10", "Chocolate Mini Eclairs", "King’s Pastry", "Mississauga, Ontario, Canada", "5880 Falbourne St. (noted as operating one of two sets of tunnel ovens in North America 01:24:42)"],
+  ["01:28:33", "Freezies", "Kisko", "Greater Toronto Area (Woodbridge, Ontario, in commercial records)", "transcript states plant is just outside Toronto 01:29:04"],
+  ["01:35:13", "Grated Parmesan", "Salerno Dairy", "Hamilton, Ontario, Canada", "20 Morley Street (produces Canadian Parmesan 01:35:41)"],
+  ["01:39:46", "Banana Chocolate Chip Bars", "Treasure Mills", "Aurora, Ontario, Canada", "90 Engelhard Dr. (ships across North America 01:44:07)"],
+  ["01:44:58", "Rosemary Roasted Garlic Crisps", "Mimi Mei Inc.", "City not known / not confirmed in retrieved records", "ships across North America 01:49:14"]
 ];
 function segmentsFor(v) {
+  if (v.id === FAVES_ID) return FAVES_SEGMENTS;
   if (v.id === BAKLAVA_ID) return BAKLAVA_SEGMENTS;
-  if (v.id === SNACK_ID) return SNACK_SEGMENTS;
-  if (v.id === MIX_ID) return MIX_SEGMENTS;
-  if (v.id === SIXLETS_ID) return SIXLETS_SEGMENTS;
-  if (v.id === LAYS_ID) return LAYS_SEGMENTS;
-  if (v.id === MAPLE_ID) return MAPLE_SEGMENTS;
-  if (v.id === EP13_ID) return EP13_SEGMENTS;
   if (v.id === CHEESECAKE_ID) return CHEESECAKE_SEGMENTS;
   if (v.id === BANANA_ID) return BANANA_SEGMENTS;
   if (v.id === SECRETS_ID) return SEGMENTS;
@@ -629,18 +552,40 @@ function withSegments(card, v, segments) {
   const head = document.createElement("summary");
   head.textContent = "What’s in this video (" + segments.length + ")";
   const list = document.createElement("ul");
-  segments.forEach(([time, what, who, where]) => {
+  const secsOf = t => t.split(":").reduce((n, x) => n * 60 + Number(x), 0);
+  // 00:15:16 shows as 15:16 and 01:02:25 as 1:02:25; two-part times show as written
+  const fmt = t => {
+    if (t.split(":").length < 3) return t;
+    const n = secsOf(t), h = Math.floor(n / 3600), m = Math.floor(n % 3600 / 60), sc = n % 60;
+    const two = x => String(x).padStart(2, "0");
+    return h ? h + ":" + two(m) + ":" + two(sc) : two(m) + ":" + two(sc);
+  };
+  // Every timestamp is a link: plays on the page, or opens YouTube at that point
+  const stamp = t => {
+    const secs = secsOf(t);
+    const a = document.createElement("a");
+    a.textContent = fmt(t);
+    a.href = "https://www.youtube.com/watch?v=" + v.id + "&t=" + secs + "s";
+    if (v.url) {
+      a.target = "_blank";
+      a.rel = "noopener";
+    } else {
+      // plays on the page; the link still works if opened in a new tab or copied
+      a.onclick = e => { if (e.metaKey || e.ctrlKey || e.shiftKey) return; e.preventDefault(); play(v.id, secs); };
+    }
+    return a;
+  };
+  segments.forEach(([time, what, who, where, note]) => {
     const li = document.createElement("li");
-    if (where === "Ontario" || where.endsWith(", Ontario")) li.style.fontWeight = "bold";
-    const jump = document.createElement("button");
-    jump.type = "button";
-    jump.textContent = time;
-    const secs = time.split(":").reduce((t, n) => t * 60 + Number(n), 0);
-    jump.onclick = () => {
-      if (v.url) window.open(v.url + "&t=" + secs + "s", "_blank", "noopener");
-      else play(v.id, secs);
-    };
-    li.append(jump, " " + what + (who ? " – " + who : "") + (where ? " (" + where + ")" : ""));
+    if (where && where.includes("Ontario")) li.style.fontWeight = "bold";
+    let text = " " + what;
+    if (who) text += " – " + who + (where ? " (" + where + ")" : "");
+    else if (where) text += " – " + where;
+    li.append(stamp(time), text);
+    if (note) {
+      li.append(" — ");
+      note.split(/(\d{1,2}:\d{2}(?::\d{2})?)/).forEach((part, i) => li.append(i % 2 ? stamp(part) : part));
+    }
     list.appendChild(li);
   });
   box.append(head, list);
@@ -672,7 +617,7 @@ function addCards(track, videos, row, rank) {
   });
   if (videos.length) setHero(videos[0], rank);
 
-  const PS = FIVE_VIDEO_ROWS.indexOf(CATEGORIES[rank].sizeLike || CATEGORIES[rank].name) !== -1 ? PAGE_SIZE_LOCAL : PAGE_SIZE;
+  const PS = FIVE_VIDEO_ROWS.indexOf(CATEGORIES[rank].name) !== -1 ? PAGE_SIZE_LOCAL : PAGE_SIZE;
   let shown = PS;
   cards.forEach((c, i) => { c.hidden = i >= shown; });
   if (cards.length > PS) {
@@ -700,51 +645,6 @@ function addCards(track, videos, row, rank) {
       va.hidden = true;
     };
   }
-}
-
-// ---- Shorts detection: length under 3 minutes, or a vertical video ----
-const VIDEO_INFO = {}; // youtube id -> { secs, vertical }
-let infoChain = Promise.resolve();
-function isoSecs(d) {
-  const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?)?$/.exec(d || "");
-  return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0;
-}
-function tagVideos(list) {
-  const ids = [...new Set(list.map(v => v.id).filter(id => /^[\w-]{11}$/.test(id)))];
-  // one lookup at a time so videos that appear in several rows are only fetched once
-  infoChain = infoChain.then(async () => {
-    const todo = ids.filter(id => !VIDEO_INFO[id]);
-    for (let i = 0; i < todo.length; i += 50) {
-      const chunk = todo.slice(i, i + 50);
-      const found = [];
-      try {
-        const data = await api("videos?part=contentDetails,player&maxWidth=800&maxHeight=800&id=" + chunk.map(encodeURIComponent).join(","));
-        (data.items || []).forEach(it => {
-          const pl = it.player || {};
-          const w = Number(pl.embedWidth), h = Number(pl.embedHeight);
-          found.push({ id: it.id, secs: isoSecs(it.contentDetails && it.contentDetails.duration), vertical: w > 0 && h > w * 1.3 });
-        });
-      } catch (e) { /* if the lookup fails, those videos just stay in their normal rows */ }
-      // safety check: if most of a batch looks vertical the size data isn't what we expect, so ignore it
-      const ignoreVertical = found.length > 4 && found.filter(f => f.vertical).length > found.length * 0.5;
-      found.forEach(f => { VIDEO_INFO[f.id] = { secs: f.secs, vertical: ignoreVertical ? false : f.vertical }; });
-      chunk.forEach(id => { if (!VIDEO_INFO[id]) VIDEO_INFO[id] = { secs: 0, vertical: false }; });
-    }
-  });
-  return infoChain;
-}
-function isShort(v) {
-  const i = VIDEO_INFO[v.id];
-  return !!i && ((i.secs > 0 && i.secs < SHORT_MAX_SECS) || i.vertical);
-}
-// Stable partition: regular videos keep their (shuffled) order, then shorts keep theirs.
-function shortsLast(list) {
-  return list.filter(v => !isShort(v)).concat(list.filter(isShort));
-}
-async function loadCategoryTagged(cat) {
-  const list = await loadCategory(cat);
-  await tagVideos(list);
-  return shortsLast(list);
 }
 
 const rows = document.getElementById("rows");
@@ -804,14 +704,10 @@ CATEGORIES.forEach((cat, rank) => {
   document.getElementById("menu").appendChild(mLink);
 
   if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order }); return; }
-  const p = loadCategoryTagged(cat);
+  const p = loadCategory(cat);
   jobs.push(p);
   if (cat.skipRepeats) { repeatCats.push({ p, track, row, note, rank }); return; }
-  p.then(videos => {
-      if (!videos.length) { note.textContent = "No videos found."; return; }
-      note.remove();
-      addCards(track, videos, row, rank);
-    })
+  p.then(videos => { note.remove(); addCards(track, videos, row, rank); })
    .catch(err => { note.textContent = err.message; });
 });
 
@@ -824,7 +720,7 @@ repeatCats.forEach(({ p, track, row, note, rank }) => {
     const list = videos.filter(v => !elsewhere.has(v.id));
     if (!list.length) { note.textContent = "These videos are all in other rows."; return; }
     note.remove();
-    addCards(track, list, row, rank); // already shorts-last
+    addCards(track, list, row, rank);
   }).catch(err => { note.textContent = err.message; });
 });
 
@@ -847,10 +743,9 @@ if (allCats.length) {
     });
     allCats.forEach(ac => {
       if (!merged.length) { ac.note.textContent = "No videos could be loaded."; return; }
-      let list = merged.slice();
+      const list = merged.slice();
       if (ac.order === "title") list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
       else list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      list = shortsLast(list); // keeps newest-first / A-Z within each group
       ac.note.remove();
       addCards(ac.track, list, ac.row, ac.rank);
     });
