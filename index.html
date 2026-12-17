@@ -276,8 +276,7 @@ const CATEGORIES = [
   { name: "Local Behind the Scenes", section: "Travel, Food, & Culture", videoIds: [
       // Behind-the-scenes videos
       "ooe3ZwLPBmg",
-      extLink("Step inside a tower crane with Louie Goncalves", "IUOE Local 793", "https://iuoelocal793.org/step-inside-a-tower-crane-with-louie-goncalves"),
-      extLink("TdotCommunity videos", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
+      extLink("Toronto boxing club, tattoo artists, and more", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
       extLink("The Green Line videos", "The Green Line", "https://thegreenline.to/videos/"),
       extLink("Behind the scenes at the Wish Warehouse", "CTV News", "https://www.ctvnews.ca/toronto/video/2026/12/09/behind-the-scenes-at-the-wish-warehouse/"),
       extLink("CBC video", "CBC", "https://www.cbc.ca/player/play/video/9.7210114"),
@@ -431,10 +430,15 @@ async function loadCategory(cat) {
   if (cat.videos) return sortVideos(cat.videos, cat.order);
   if (cat.videoIds) {
     // Manual list of video IDs; real titles/dates are looked up from YouTube.
-    const data = await api("videos?part=snippet&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
+    const data = await api("videos?part=snippet,status&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
     const byId = {};
     cat.videoIds.forEach(x => { if (x.url) byId[x.id] = x; }); // external links
-    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "" }; });
+    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "" };
+      // Massive Makers (and any video with embedding turned off) opens on YouTube in a new tab.
+      if (/massive\s*makers/i.test(it.snippet.channelTitle) || (it.status && it.status.embeddable === false)) {
+        byId[it.id].url = "https://www.youtube.com/watch?v=" + it.id;
+      }
+    });
     const list = cat.videoIds.map(x => byId[x.id || x]).filter(Boolean);
     if (cat.extraPlaylist) {
       // add a playlist's videos to the same row, skipping repeats
