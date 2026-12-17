@@ -703,7 +703,7 @@ function withSegments(card, v, segments) {
   const box = document.createElement("details");
   box.className = "segs";
   const head = document.createElement("summary");
-  head.textContent = "What’s in this video (" + segments.length + ")";
+  head.textContent = "Where does this video go? (" + segments.length + ")";
   const list = document.createElement("ul");
   const secsOf = t => t.split(":").reduce((n, x) => n * 60 + Number(x), 0);
   // 00:15:16 shows as 15:16 and 01:02:25 as 1:02:25; two-part times show as written
