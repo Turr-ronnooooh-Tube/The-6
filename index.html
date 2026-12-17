@@ -513,8 +513,68 @@ const BAKLAVA_SEGMENTS = [
   ["2:03:06", "Berry Candies and Crab Rangoon Appetizers", "", ""],
   ["2:18:09", "Granola Clusters and Breath Freshening Peppermints", "", ""]
 ];
+const SNACK_ID = "cKM8LcT-X1Q"; // Planters Peanuts, Betty Lou's, Nak Foods, Club House
+const SNACK_SEGMENTS = [
+  ["01:44", "Planters Peanuts plant", "", "Toronto, Ontario"],
+  ["06:50", "Chocolate Meets Vegetables", "Betty Lou’s", "McMinnville, Oregon"],
+  ["09:20", "Dark Chocolate Enrobing Process Explained", "", "McMinnville, Oregon"],
+  ["10:32", "Mass Production of Healthy Snack Bars", "", "McMinnville, Oregon"],
+  ["12:03", "Surrey BC Appetizer Plant Operations (breaded stuffed jalapeños)", "Nak Foods", "Surrey, British Columbia"],
+  ["14:33", "Panko Breadcrumb Coating Techniques", "", "Surrey, British Columbia"],
+  ["15:00", "Frying and Freezing Jalapeño Poppers", "", "Surrey, British Columbia"],
+  ["17:25", "Montreal Steak Spice Factory Insights", "Club House / McCormick Canada", "London, Ontario"]
+];
+const MIX_ID = "dgQxywk1-cw"; // Jawbreakers, Tim Hortons coffee, empanadas, cocktail sauce, baklava, feta
+const MIX_SEGMENTS = [
+  ["0:00", "Jawbreakers Start With Dexrose Coating", "Oak Leaf / SweetWorks", "Toronto, Ontario"],
+  ["4:59", "SweetWorks Canada’s Colorful Finish", "", "Toronto, Ontario"],
+  ["6:17", "Tim Hortons Coffee Begins Its Journey", "Maidstone Coffee", "Ancaster, Ontario"],
+  ["9:11", "Roasting Process & Flavor Development", "", "Ancaster, Ontario"],
+  ["12:20", "Tim Hortons Coffee Packing Process", "", "Ancaster, Ontario"],
+  ["13:26", "Empanada Filling With Global Roots", "Asian Deli", "Rexdale (Toronto), Ontario"],
+  ["16:00", "Mass Production of Veggie Empanadas", "", "Rexdale (Toronto), Ontario"],
+  ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "Brampton, Ontario"],
+  ["24:06", "Lebanese Baklava With Royal Layers", "RS Bakery", "Toronto, Ontario"],
+  ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "St. Marys, Ontario"]
+];
+const SIXLETS_ID = "rlmnTZPKYwc"; // Sixlets, American Farmer popcorn, Zarky's cabbage rolls, TGI Fridays potato skins
+const SIXLETS_SEGMENTS = [
+  ["1:09", "Retro Candy Origins and Sixlets Story", "SweetWorks / Oak Leaf", "Toronto, Ontario"],
+  ["2:15", "Inside Sixlets Candy Production Begins", "", "Toronto, Ontario"],
+  ["4:00", "Chocolate Panning Process Uncovered", "", "Toronto, Ontario"],
+  ["6:00", "Sixlets Packaging and Factory to Table", "", "Toronto, Ontario"],
+  ["7:32", "Sweet and Salty Popcorn Gets Popped", "American Farmer Popcorn", "Pennsylvania facility"],
+  ["9:00", "Factory Documentary Style Corn Bagging", "", "Pennsylvania facility"],
+  ["11:10", "Cabbage Rolls Start With Ontario Produce", "Zarky’s Fine Foods", "Hamilton, Ontario"],
+  ["12:30", "Meat, Rice, and Filling Fabrication", "", "Hamilton, Ontario"],
+  ["15:00", "Baked Rolls and Sauce Assembly Line", "", "Hamilton, Ontario"],
+  ["17:15", "TGI Fridays Potato Skins in Big Production", "Inventure Foods", "Bluffton, Indiana"]
+];
+const LAYS_ID = "tqczebC9YiA"; // Lay's chips and Gulab Jamun (long compilation)
+const LAYS_SEGMENTS = [
+  ["1:13", "Lay’s Potato Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["6:52", "Gulab Jamun", "Brar’s Sweets", "Canada, city not stated"],
+  ["1:11:46", "Almond Biscotti", "Mom’s Best", ""],
+  ["1:17:28", "Tofu", "Soul Cuisine", "Canada, city not stated"],
+  ["1:23:14", "Roasted Nuts / Cashews", "Planters", "Canada, city not stated"],
+  ["1:28:27", "Mango Smoothies", "Lassonde", ""],
+  ["1:33:39", "Bocconcini Cheese", "Tre Stelle", "Canada, city not stated"],
+  ["1:38:21", "Vegan Brownies", "Sweets from the Earth", "Toronto, Ontario"],
+  ["1:45:05", "Bagels", "Stonemill Bakehouse", "Near Toronto, Ontario"],
+  ["1:50:46", "Airline Meals", "Gate Gourmet", "Toronto, Ontario"],
+  ["1:55:35", "Butter Toasted Pecans / Pralines", "David Roberts", ""],
+  ["1:57:40", "Sun Chips", "PepsiCo Foods Canada", "Cambridge, Ontario"],
+  ["2:00:53", "Harira Soup", "Sunflower Kitchens", ""],
+  ["2:01:43", "Vegan Carrot Cake", "Sweets from the Earth", ""],
+  ["2:06:51", "Rainbow Trout (eggs sourced from Washington state)", "Cold Water Fisheries", "Manitoulin Island / Lake Huron area, Ontario"],
+  ["2:08:17", "Packaged Ice", "Arctic Glacier", "Mississauga, Ontario"]
+];
 function segmentsFor(v) {
   if (v.id === BAKLAVA_ID) return BAKLAVA_SEGMENTS;
+  if (v.id === SNACK_ID) return SNACK_SEGMENTS;
+  if (v.id === MIX_ID) return MIX_SEGMENTS;
+  if (v.id === SIXLETS_ID) return SIXLETS_SEGMENTS;
+  if (v.id === LAYS_ID) return LAYS_SEGMENTS;
   if (v.id === CHEESECAKE_ID) return CHEESECAKE_SEGMENTS;
   if (v.id === BANANA_ID) return BANANA_SEGMENTS;
   if (v.id === SECRETS_ID) return SEGMENTS;
@@ -539,7 +599,7 @@ function withSegments(card, v, segments) {
       if (v.url) window.open(v.url + "&t=" + secs + "s", "_blank", "noopener");
       else play(v.id, secs);
     };
-    li.append(jump, " " + what + (who ? " – " + who + " (" + where + ")" : ""));
+    li.append(jump, " " + what + (who ? " – " + who : "") + (where ? " (" + where + ")" : ""));
     list.appendChild(li);
   });
   box.append(head, list);
