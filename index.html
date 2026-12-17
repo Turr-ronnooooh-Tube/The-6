@@ -246,6 +246,14 @@ const HERO_TEXT = "";
 // Leave FEATURED_ID "" to use the first video that loads.
 const FEATURED_ID = "EAPdQxsWyfo";
 const FEATURED_TITLE = "Ontario's Troubled Harbour - Ancient Battles, Bootlegging & Extreme Pollution";
+// Card for a video or page that isn't on YouTube: opens in a new tab.
+function extLink(title, site, url) {
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180"><rect width="320" height="180" fill="#1f1c30"/>' +
+    '<circle cx="160" cy="70" r="28" fill="#e5383b"/><path d="M152 55l24 15-24 15z" fill="#fff"/>' +
+    '<text x="160" y="134" text-anchor="middle" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#fff">' + site + '</text>' +
+    '<text x="160" y="157" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#a39fb5">opens in a new tab</text></svg>';
+  return { id: url, url: url, title: title, thumb: "data:image/svg+xml," + encodeURIComponent(svg) };
+}
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
@@ -253,6 +261,40 @@ const CATEGORIES = [
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
   { name: "More Travel, Food, & Culture", videoIds: ["VPnfqC380Lo", "WYPnDJCfQPE", "HtGVjq39NQ0", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", "-PxtCIMeRMY", "0LnTJhieU2E"], section: "Travel, Food, & Culture" },
+  { name: "Local Behind the Scenes", section: "Travel, Food, & Culture", videoIds: [
+      // Behind-the-scenes videos
+      "ooe3ZwLPBmg",
+      extLink("Step inside a tower crane with Louie Goncalves", "IUOE Local 793", "https://iuoelocal793.org/step-inside-a-tower-crane-with-louie-goncalves"),
+      extLink("TdotCommunity videos", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
+      extLink("The Green Line videos", "The Green Line", "https://thegreenline.to/videos/"),
+      extLink("Behind the scenes at the Wish Warehouse", "CTV News", "https://www.ctvnews.ca/toronto/video/2026/12/09/behind-the-scenes-at-the-wish-warehouse/"),
+      extLink("CBC video", "CBC", "https://www.cbc.ca/player/play/video/9.7210114"),
+      extLink("Toronto theatre video coverage", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php"),
+      extLink("Behind the scenes at Shopify HQ Toronto", "Zipify", "https://zipify.com/ezra-firestone-behind-scenes-shopify-hq-toronto/"),
+      // Factory and tour sources
+      "kuKDDDwfvd4",
+      extLink("Lush Cosmetics in Toronto", "blogTO", "https://www.blogto.com/videos/lush-cosmetics-toronto-canada/"),
+      extLink("Factory and tour video by @christinejoy.c", "TikTok", "https://www.tiktok.com/@christinejoy.c/video/7664785479627214098"),
+      extLink("LEGO Factory Tour", "LEGOLAND Discovery Centre", "https://www.legolanddiscoverycentre.com/toronto/whats-inside/attractions-overview/lego-factory-tour/"),
+      extLink("Design fabrication shop tours", "Toronto Society of Architects", "https://torontosocietyofarchitects.ca/events/design-fabrication-shop-tours/"),
+      extLink("DesignTO tours: Hollis+Morris", "DesignTO", "https://designto.org/event/designto-tours-hollismorris2026/"),
+      extLink("Valentine’s chocolate VIP brewery tour", "Great Lakes Brewery", "https://www.greatlakesbrewing.com/events/valentines-chocolate-vip-brewery-tour/"),
+      extLink("Toyota (TMMC) plant tour", "TMMC", "https://tmmc.ca/en/plant-tour/"),
+      extLink("Rockwool factory and training centre field trip", "OAA", "https://oaa.on.ca/whats-on/coned-opportunities/conedopportunities/TSA-Field-Trip-Rockwool-Factory-and-Training-Centre"),
+      extLink("Toronto manufacturing tours and venues", "Destination Toronto", "https://www.destinationtoronto.com/meetings/blog/post/toronto-tours-venues-manufacturing-business-event/"),
+      // Food factory videos
+      "rlmnTZPKYwc",
+      "dgQxywk1-cw",
+      "cKM8LcT-X1Q",
+      "NeE_yGCqKNU",
+      "WyjHsW1_LJg",
+      "k3JcOg5Vocc",
+      "TFI6_8b9SWQ",
+      extLink("A peek behind the scenes at Peacock Bakehouse", "Facebook", "https://www.facebook.com/61562795984228/videos/a-little-peek-behind-the-scenes-at-peacock-bakehouse-theres-more-to-our-cookies-t/1462767489249459/"),
+      "SqkT9lUOYDE",
+      "LKbYpMm9lxQ",
+      extLink("Food Factory, series 5", "BBC", "https://player.bbc.com/en/brand/food-factory/food-factory-s5"),
+    ] },
   { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
