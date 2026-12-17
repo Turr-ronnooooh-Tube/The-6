@@ -493,7 +493,29 @@ const COOKIE_SEGMENTS = [
   ["12:03", "Apple Strudel", "Creation Foods", "Woodbridge, Ontario"],
   ["17:52", "Homestyle Ranch Dressing", "Litehouse Foods", "Idaho, USA"]
 ];
+const CHEESECAKE_ID = "WyjHsW1_LJg"; // cheesecake, animal crackers, sweet potato snacks, soy
+const CHEESECAKE_SEGMENTS = [
+  ["0:00", "Cheesecake", "Carol’s Cheesecake Company", "Toronto, Ontario"],
+  ["7:45", "Animal Crackers", "Northeastern U.S. facility", "brand founded in Lake Forest, Illinois"],
+  ["12:47", "Sweet Potato Snacks", "Boulder Canyon facility", "Bluffton, Indiana"],
+  ["17:07", "Soybean History", "Ying Ying Soy Foods", "Mississauga, Ontario"]
+];
+const BAKLAVA_ID = "NeE_yGCqKNU"; // long compilation
+const BAKLAVA_SEGMENTS = [
+  ["00:54", "Baklava", "RS Bakery", "Toronto, Ontario"],
+  ["15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "", ""],
+  ["30:57", "Pop Chips: Popped Not Fried Snacks", "", ""],
+  ["46:20", "Halloween Treats: Bloody Skulls and Chocolate Witches", "", ""],
+  ["1:02:25", "Halloween Marshmallow Pops and Spooky Candies", "", ""],
+  ["1:18:28", "Ovation Sticks: Minty Chocolate After Dinner Treats", "", ""],
+  ["1:33:08", "Clark Bars: Classic American Peanut Butter Candy", "", ""],
+  ["1:48:07", "Potato Chip Chocolate Bars and Fizzy Drink Tablets", "", ""],
+  ["2:03:06", "Berry Candies and Crab Rangoon Appetizers", "", ""],
+  ["2:18:09", "Granola Clusters and Breath Freshening Peppermints", "", ""]
+];
 function segmentsFor(v) {
+  if (v.id === BAKLAVA_ID) return BAKLAVA_SEGMENTS;
+  if (v.id === CHEESECAKE_ID) return CHEESECAKE_SEGMENTS;
   if (v.id === BANANA_ID) return BANANA_SEGMENTS;
   if (v.id === SECRETS_ID) return SEGMENTS;
   return v.id === COOKIE_ID ? COOKIE_SEGMENTS : null;
@@ -517,7 +539,7 @@ function withSegments(card, v, segments) {
       if (v.url) window.open(v.url + "&t=" + secs + "s", "_blank", "noopener");
       else play(v.id, secs);
     };
-    li.append(jump, " " + what + " – " + who + " (" + where + ")");
+    li.append(jump, " " + what + (who ? " – " + who + " (" + where + ")" : ""));
     list.appendChild(li);
   });
   box.append(head, list);
