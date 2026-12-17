@@ -475,16 +475,32 @@ const SEGMENTS = [
   ["34:31", "Cranberry Flan Cheesecake Crostata", "Tout Sweet", "Toronto, Ontario"],
   ["39:41", "Chucker", "Sara Sweet Mart", "Toronto, Ontario"]
 ];
-function withSegments(card, v) {
+const BANANA_ID = "TFI6_8b9SWQ"; // Banana bread and more
+const BANANA_SEGMENTS = [
+  ["0:00", "Freeze Pops", "Kisko Products", "Woodbridge, Ontario"],
+  ["6:55", "Grated Parmesan Cheese", "Salerno Dairy", "Hamilton, Ontario"],
+  ["11:44", "Banana Chocolate Chip Bars", "Treasure Mills", "Aurora, Ontario"],
+  ["16:56", "Calabrese Bread Crisps", "MiMi Foods", "Concord (Vaughan), Ontario"],
+  ["22:14", "Activia Yogurt", "Danone Canada", "Boucherville, Quebec"],
+  ["28:12", "So Smart Trail Mix", "NaturSource", "Dorval, Quebec"],
+  ["34:03", "Organic Baby Cookies", "Sweet Pea Baby Foods", "Canada, city/province unconfirmed"],
+  ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "Mississauga, Ontario"]
+];
+function segmentsFor(v) {
+  if (v.id === BANANA_ID) return BANANA_SEGMENTS;
+  return SEGMENT_MATCH.test(v.orig || v.title) ? SEGMENTS : null;
+}
+function withSegments(card, v, segments) {
   const wrap = document.createElement("div");
   wrap.className = "seg-wrap";
   const box = document.createElement("details");
   box.className = "segs";
   const head = document.createElement("summary");
-  head.textContent = "What’s in this video (" + SEGMENTS.length + ")";
+  head.textContent = "What’s in this video (" + segments.length + ")";
   const list = document.createElement("ul");
-  SEGMENTS.forEach(([time, what, who, where]) => {
+  segments.forEach(([time, what, who, where]) => {
     const li = document.createElement("li");
+    if (where.endsWith(", Ontario")) li.style.fontWeight = "bold";
     const jump = document.createElement("button");
     jump.type = "button";
     jump.textContent = time;
@@ -518,7 +534,8 @@ function addCards(track, videos, row, rank) {
     label.textContent = v.title;
     card.append(thumb, label);
     card.onclick = () => openItem(v);
-    const item = SEGMENT_MATCH.test(v.orig || v.title) ? withSegments(card, v) : card;
+    const segments = segmentsFor(v);
+    const item = segments ? withSegments(card, v, segments) : card;
     track.appendChild(item);
     cards.push(item);
   });
