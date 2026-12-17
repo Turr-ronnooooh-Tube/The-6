@@ -463,8 +463,8 @@ async function loadCategory(cat) {
   return sortVideos(await loadPlaylist(id), cat.order);
 }
 
-// Segment list shown under a video. Matched on the video's title: [time, segment, company, city]
-const SEGMENT_MATCH = /secrets of your favou?rite foods/i;
+// Segment list shown under a video, matched on its YouTube ID: [time, segment, company, city]
+const SECRETS_ID = "LKbYpMm9lxQ"; // Secrets of Your FAVORITE FOODS!
 const SEGMENTS = [
   ["01:15", "Red Vines", "American Licorice Company", "Union City, California"],
   ["07:05", "Sriracha Mayonnaise", "Neil Brothers", "Toronto, Ontario"],
@@ -486,9 +486,17 @@ const BANANA_SEGMENTS = [
   ["34:03", "Organic Baby Cookies", "Sweet Pea Baby Foods", "Canada, city/province unconfirmed"],
   ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "Mississauga, Ontario"]
 ];
+const COOKIE_ID = "k3JcOg5Vocc"; // chocolate chip cookies video
+const COOKIE_SEGMENTS = [
+  ["00:50", "Chocolate Chip Cookies", "Simply Foods", "Toronto, Ontario"],
+  ["07:08", "Baba Ganoush", "Sunflower Kitchen", "Scarborough (Toronto), Ontario"],
+  ["12:03", "Apple Strudel", "Creation Foods", "Woodbridge, Ontario"],
+  ["17:52", "Homestyle Ranch Dressing", "Litehouse Foods", "Idaho, USA"]
+];
 function segmentsFor(v) {
   if (v.id === BANANA_ID) return BANANA_SEGMENTS;
-  return SEGMENT_MATCH.test(v.orig || v.title) ? SEGMENTS : null;
+  if (v.id === SECRETS_ID) return SEGMENTS;
+  return v.id === COOKIE_ID ? COOKIE_SEGMENTS : null;
 }
 function withSegments(card, v, segments) {
   const wrap = document.createElement("div");
