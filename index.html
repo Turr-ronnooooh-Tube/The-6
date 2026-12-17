@@ -343,28 +343,9 @@ const CATEGORIES = [
 ];
 /* ========= END EDIT SECTION ========= */
 
-// Every red heading gets a "Shorts" row as its last row. Videos shorter than SHORT_MAX_SECS,
-// and vertical videos, are moved out of the section's other rows into it automatically.
+// Videos shorter than SHORT_MAX_SECS, and vertical videos, always go last in their own row
+// (after the row is shuffled / sorted).
 const SHORT_MAX_SECS = 180; // 3 minutes
-(function addShortsRows() {
-  const out = [];
-  CATEGORIES.forEach((cat, i) => {
-    out.push(cat);
-    const next = CATEGORIES[i + 1];
-    if (cat.section && (!next || next.section !== cat.section)) {
-      const cats = CATEGORIES.filter(c => c.section === cat.section);
-      const allOnly = cats.every(c => c.all);
-      out.push({
-        name: "Shorts", shorts: true, section: cat.section,
-        // Recent Uploads stays newest-first and All Videos stays A-Z; every other Shorts row shuffles.
-        order: allOnly ? (cats[0].order === "title" ? "title" : "newest") : "random",
-        sizeLike: cats[0].name
-      });
-    }
-  });
-  CATEGORIES.length = 0;
-  out.forEach(c => CATEGORIES.push(c));
-})();
 
 const API = "https://www.googleapis.com/youtube/v3/";
 const thumbUrl = id => "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
@@ -756,17 +737,15 @@ function isShort(v) {
   const i = VIDEO_INFO[v.id];
   return !!i && ((i.secs > 0 && i.secs < SHORT_MAX_SECS) || i.vertical);
 }
+// Stable partition: regular videos keep their (shuffled) order, then shorts keep theirs.
+function shortsLast(list) {
+  return list.filter(v => !isShort(v)).concat(list.filter(isShort));
+}
 async function loadCategoryTagged(cat) {
   const list = await loadCategory(cat);
   await tagVideos(list);
-  return list;
+  return shortsLast(list);
 }
-function defer() {
-  let resolve;
-  const promise = new Promise(r => { resolve = r; });
-  return { promise, resolve };
-}
-const secShortParts = {}; // red heading id -> promises of that section's shorts
 
 const rows = document.getElementById("rows");
 const jobs = [];
@@ -814,7 +793,6 @@ CATEGORIES.forEach((cat, rank) => {
   row.append(head, track);
   rows.appendChild(row);
   row.id = "cat" + rank;
-  if (!cat.shorts) {
   const navLink = document.createElement("a");
   navLink.href = "#" + anchorFor[rank];
   navLink.textContent = cat.name.replace(/^Channel:\s*/, "");
@@ -824,51 +802,30 @@ CATEGORIES.forEach((cat, rank) => {
   const mLink = navLink.cloneNode(true);
   mLink.onclick = () => setMenu(false);
   document.getElementById("menu").appendChild(mLink);
-  }
 
-  if (cat.shorts) {
-    row.style.display = "none"; // stays hidden unless this section actually has shorts
-    Promise.all(secShortParts[curSec] || []).then(parts => {
-      const seen = new Set();
-      const merged = [];
-      parts.forEach(arr => arr.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } }));
-      if (!merged.length) { row.remove(); return; }
-      row.style.display = "";
-      note.remove();
-      addCards(track, sortVideos(merged, cat.order), row, rank);
-    });
-    return;
-  }
-  const shortsDone = defer(); // resolves with this row's shorts, which the Shorts row below collects
-  (secShortParts[curSec] = secShortParts[curSec] || []).push(shortsDone.promise);
-  if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order, shortsDone }); return; }
+  if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order }); return; }
   const p = loadCategoryTagged(cat);
   jobs.push(p);
-  if (cat.skipRepeats) { repeatCats.push({ p, track, row, note, rank, shortsDone }); return; }
+  if (cat.skipRepeats) { repeatCats.push({ p, track, row, note, rank }); return; }
   p.then(videos => {
-      const regular = videos.filter(v => !isShort(v));
-      shortsDone.resolve(videos.filter(isShort));
-      if (!regular.length) { note.textContent = "Everything here is in Shorts below."; return; }
+      if (!videos.length) { note.textContent = "No videos found."; return; }
       note.remove();
-      addCards(track, regular, row, rank);
+      addCards(track, videos, row, rank);
     })
-   .catch(err => { note.textContent = err.message; shortsDone.resolve([]); });
+   .catch(err => { note.textContent = err.message; });
 });
 
 // fill these rows last, once every other row is known
 const otherJobs = jobs.filter(j => !repeatCats.some(r => r.p === j));
-repeatCats.forEach(({ p, track, row, note, rank, shortsDone }) => {
+repeatCats.forEach(({ p, track, row, note, rank }) => {
   Promise.all([p, Promise.allSettled(otherJobs)]).then(([videos, others]) => {
     const elsewhere = new Set();
     others.forEach(r => { if (r.status === "fulfilled") r.value.forEach(v => elsewhere.add(v.id)); });
     const list = videos.filter(v => !elsewhere.has(v.id));
-    shortsDone.resolve(list.filter(isShort));
     if (!list.length) { note.textContent = "These videos are all in other rows."; return; }
-    const regular = list.filter(v => !isShort(v));
-    if (!regular.length) { note.textContent = "Everything here is in Shorts below."; return; }
     note.remove();
-    addCards(track, regular, row, rank);
-  }).catch(err => { note.textContent = err.message; shortsDone.resolve([]); });
+    addCards(track, list, row, rank); // already shorts-last
+  }).catch(err => { note.textContent = err.message; });
 });
 
 if (FEATURED_ID) {
@@ -889,15 +846,13 @@ if (allCats.length) {
       r.value.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } });
     });
     allCats.forEach(ac => {
-      if (!merged.length) { ac.note.textContent = "No videos could be loaded."; ac.shortsDone.resolve([]); return; }
-      const list = merged.slice();
+      if (!merged.length) { ac.note.textContent = "No videos could be loaded."; return; }
+      let list = merged.slice();
       if (ac.order === "title") list.sort((a, b) => (a.title || "").localeCompare(b.title || ""));
       else list.sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-      ac.shortsDone.resolve(list.filter(isShort));
-      const regular = list.filter(v => !isShort(v));
-      if (!regular.length) { ac.note.textContent = "Everything here is in Shorts below."; return; }
+      list = shortsLast(list); // keeps newest-first / A-Z within each group
       ac.note.remove();
-      addCards(ac.track, regular, ac.row, ac.rank);
+      addCards(ac.track, list, ac.row, ac.rank);
     });
   });
 }
