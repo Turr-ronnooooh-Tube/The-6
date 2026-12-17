@@ -631,7 +631,53 @@ const FAVES_SEGMENTS = [
   ["01:39:46", "Banana Chocolate Chip Bars", "Treasure Mills", "Aurora, Ontario, Canada", "90 Engelhard Dr. (ships across North America 01:44:07)"],
   ["01:44:58", "Rosemary Roasted Garlic Crisps", "Mimi Mei Inc.", "City not known / not confirmed in retrieved records", "ships across North America 01:49:14"]
 ];
+const CHAPMANS_ID = "T3X0mDne8to"; // Chapman’s Ice Cream and more
+const CHAPMANS_SEGMENTS = [
+  ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["05:08", "Mass Production Secrets of Toffee Wrapping", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Making Nut-Free Sunflower Kitchen Pesto", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
+  ["09:47", "Pesto Without Pine Nuts Explained", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Inside Java Works Coffee Roasters", "Java Works", "Mississauga, Ontario", ""],
+  ["16:53", "How Java Works Roasts 10K Pounds Daily", "Java Works", "Mississauga, Ontario", ""],
+  ["17:25", "Chapman’s Ice Cream Factory Goes Galactic", "Chapman’s", "Markdale, Ontario", ""],
+  ["22:52", "Chocolate-Dipped Ball Top Cone Process", "Chapman’s", "Markdale, Ontario", ""],
+  ["29:55", "Pop Shop’s Soda Comeback Story", "The Pop Shoppe", "Ontario / Canada", "specific bottling plant for clip not confirmed in transcript"],
+  ["34:10", "From Grain to Spaghetti at Primo Factory", "Primo", "Toronto (North York), Ontario", ""],
+  ["39:13", "Double Bubble Gum Production", "Tootsie Roll Industries / Concord Confections", "Chicago, Illinois / Greater Toronto Area, Ontario", "specific plant for clip not confirmed in transcript"]
+];
+const SEASON1_ID = "gsH4xpRxF1c"; // Season 1 compilation
+const SEASON1_SEGMENTS = [
+  ["00:45", "Canada’s Sweetest Toffee Tradition", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Pesto Reinvented at Sunflower Kitchen", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Coffee Secrets from a Family Dynasty", "Java Works", "Mississauga, Ontario", ""],
+  ["17:17", "Inside the Rocket Lolly Megafactory", "Chapman’s", "Markdale, Ontario", ""],
+  ["22:52", "The Ice Cream Cone’s Hidden Engineering", "Chapman’s", "Markdale, Ontario", ""],
+  ["29:56", "Pop Shop Soda’s Colorful Comeback", "The Pop Shoppe", "Ontario / Canada", "specific bottling plant for clip not confirmed in transcript"],
+  ["51:03", "The Art of Mass Producing Perogies", "Supreme Pierogi", "Specific plant location for clip not confirmed in transcript or search results", ""],
+  ["57:03", "Shasha Bread’s Organic Ginger Cookies", "Shasha Bread Company", "Specific plant location for clip not confirmed in transcript or search results", ""],
+  ["1:34:05", "Razles: From Candy to Chewing Gum", "Tootsie Roll Industries", "Specific plant location for clip not confirmed in transcript or search results", ""],
+  ["1:45:45", "Brioche / Cinnamon Raisin Brioche", "", "Quebec, Canada", ""],
+  ["1:51:25", "Spanakopita", "Fish Chef / M&M", "Specific plant location not confirmed in transcript", ""],
+  ["2:01:21", "Tartufo", "Sicilian Ice Cream", "Canada", "specific city not confirmed in transcript"],
+  ["2:08:01", "Apple Juice Boxes Built for Billions", "Lassonde", "Headquartered in Rougemont, Quebec; Canadian plants include Toronto and Clarksburg, Ontario, plus Quebec and Western Canadian facilities", "specific plant for clip not confirmed in transcript"]
+];
+const EP1_ID = "4eItxcunb1g"; // Season 1 Episode 1
+const EP1_SEGMENTS = [
+  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["01:39", "Big Production of Butter Toffee", "Kerr’s", "Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["07:39", "Sunflower Kitchens Pesto Process", "", "Scarborough (Toronto), Ontario", ""],
+  ["08:41", "Making Pesto Without Pine Nuts", "Sunflower Kitchens", "Scarborough (Toronto), Ontario", ""],
+  ["12:15", "Food Factory TV: Coffee Roasting", "Java Works", "Mississauga, Ontario", ""],
+  ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "Markdale, Ontario", ""],
+  ["22:47", "Organic Meadow Milk From Farm to Fridge", "", "Guelph / Wellington County, Ontario", ""],
+  ["28:18", "Chickpea Mass Production at Unico", "", "Ruthven / Kingsville / Concord, Ontario", "specific plant in clip not confirmed in transcript"],
+  ["33:22", "Samosa Factory Without Onions or Garlic", "Samosa and Sweets Factory", "Toronto (Etobicoke), Ontario", ""],
+  ["39:18", "Factory Documentary: Mini Éclairs Production", "King’s Pastry", "Mississauga, Ontario", ""]
+];
 function segmentsFor(v) {
+  if (v.id === EP1_ID) return EP1_SEGMENTS;
+  if (v.id === SEASON1_ID) return SEASON1_SEGMENTS;
+  if (v.id === CHAPMANS_ID) return CHAPMANS_SEGMENTS;
   if (v.id === FAVES_ID) return FAVES_SEGMENTS;
   if (v.id === BAKLAVA_ID) return BAKLAVA_SEGMENTS;
   if (v.id === SNACK_ID) return SNACK_SEGMENTS;
