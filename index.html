@@ -279,7 +279,7 @@ const TITLE_SUFFIX = {
   "SqkT9lUOYDE": " – Etobicoke/Toronto (c.1930-2019)"
 };
 const CATEGORIES = [
-  // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". Omit to keep playlist order.
+  // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". NOTE: every row now shuffles on page load; to use `order` on a row, also add keepOrder: true.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
   { name: "Recent Uploads (all channels)", all: true, section: "Recent Uploads (all channels)" },
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
@@ -436,7 +436,11 @@ function sortVideos(videos, order) {
 }
 
 async function loadCategory(cat) {
-  if (cat.videos) return sortVideos(cat.videos, cat.order);
+  // Every row shuffles on each page load. "Recent Uploads" and "All Videos (A-Zzzzz)" are
+  // built separately (all: true) so they keep their own order. Add keepOrder: true to a
+  // category to opt it out and use its own `order` setting instead.
+  const order = cat.keepOrder ? cat.order : "random";
+  if (cat.videos) return sortVideos(cat.videos, order);
   if (cat.videoIds) {
     // Manual list of video IDs; real titles/dates are looked up from YouTube.
     const data = await api("videos?part=snippet,status&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
@@ -454,17 +458,17 @@ async function loadCategory(cat) {
       const more = await loadPlaylist(cat.extraPlaylist).catch(() => []);
       more.forEach(v => { if (!list.some(a => a.id === v.id)) list.push(v); });
     }
-    return sortVideos(list, cat.order);
+    return sortVideos(list, order);
   }
   if (cat.playlists) {
     const lists = await Promise.all(cat.playlists.map(loadPlaylist));
     const seen = new Set();
     const merged = [];
     lists.forEach(l => l.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } }));
-    return sortVideos(merged, cat.order);
+    return sortVideos(merged, order);
   }
   const id = cat.playlist || await uploadsPlaylist(cat.channel);
-  return sortVideos(await loadPlaylist(id), cat.order);
+  return sortVideos(await loadPlaylist(id), order);
 }
 
 // Segment list shown under a video, matched on its YouTube ID: [time, segment, company, city]
