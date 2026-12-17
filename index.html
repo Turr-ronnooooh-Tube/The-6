@@ -156,6 +156,13 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
   html:not(.retro) .card span{font-size:1rem;color:var(--text)}
 }
 @media (prefers-reduced-motion:reduce){#menu{transition:none!important}}
+.seg-wrap{min-width:0}
+.seg-wrap .card{width:100%}
+.segs{font-size:.85rem;margin-top:6px;text-align:left}
+.segs summary{cursor:pointer;font-weight:700}
+.segs ul{list-style:none;padding:0}
+.segs li{padding:8px 0;border-bottom:1px solid #8886}
+.segs button{background:none;border:0;padding:0;font:inherit;color:var(--accent);text-decoration:underline;cursor:pointer}
 </style>
 <script>(function(){var l="retro";try{l=localStorage.getItem("look")||"retro"}catch(e){}if(l!=="modern")document.documentElement.classList.add("retro")})();</script>
 </head>
@@ -309,10 +316,8 @@ const CATEGORIES = [
       "WyjHsW1_LJg",
       "k3JcOg5Vocc",
       "TFI6_8b9SWQ",
-      extLink("A peek behind the scenes at Peacock Bakehouse", "Facebook", "https://www.facebook.com/61562795984228/videos/a-little-peek-behind-the-scenes-at-peacock-bakehouse-theres-more-to-our-cookies-t/1462767489249459/"),
       "SqkT9lUOYDE",
       "LKbYpMm9lxQ",
-      extLink("Food Factory, series 5", "BBC", "https://player.bbc.com/en/brand/food-factory/food-factory-s5"),
     ] },
   { name: "Nature", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
@@ -339,9 +344,9 @@ const thumbUrl = id => "https://img.youtube.com/vi/" + id + "/hqdefault.jpg";
 const modal = document.getElementById("modal");
 const frame = document.getElementById("frame");
 
-function play(id) {
+function play(id, start) {
   enterSound();
-  frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0";
+  frame.src = "https://www.youtube.com/embed/" + encodeURIComponent(id) + "?autoplay=1&rel=0" + (start ? "&start=" + start : "");
   modal.classList.add("open");
 }
 function openItem(v) {
@@ -433,7 +438,7 @@ async function loadCategory(cat) {
     const data = await api("videos?part=snippet,status&maxResults=50&id=" + cat.videoIds.filter(x => typeof x === "string").map(encodeURIComponent).join(","));
     const byId = {};
     cat.videoIds.forEach(x => { if (x.url) byId[x.id] = x; }); // external links
-    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "" };
+    (data.items || []).forEach(it => { byId[it.id] = { id: it.id, title: TITLES[it.id] || it.snippet.title, date: it.snippet.publishedAt || "", orig: it.snippet.title };
       // Massive Makers (and any video with embedding turned off) opens on YouTube in a new tab.
       if (/massive\s*makers/i.test(it.snippet.channelTitle) || (it.status && it.status.embeddable === false)) {
         byId[it.id].url = "https://www.youtube.com/watch?v=" + it.id;
@@ -458,6 +463,44 @@ async function loadCategory(cat) {
   return sortVideos(await loadPlaylist(id), cat.order);
 }
 
+// Segment list shown under a video. Matched on the video's title: [time, segment, company, city]
+const SEGMENT_MATCH = /secrets of your favou?rite foods/i;
+const SEGMENTS = [
+  ["01:15", "Red Vines", "American Licorice Company", "Union City, California"],
+  ["07:05", "Sriracha Mayonnaise", "Neil Brothers", "Toronto, Ontario"],
+  ["12:20", "Boreka (Spinach Feta Hand Pies)", "Creation Foods", "Woodbridge, Ontario"],
+  ["17:38", "Lacy Cookies", "Dessert Z’us", "Arcata, California"],
+  ["23:16", "Cherry Lovers", "Gimbal’s", "San Francisco, California"],
+  ["28:53", "Elbow Pasta", "Primo", "North York, Ontario"],
+  ["34:31", "Cranberry Flan Cheesecake Crostata", "Tout Sweet", "Toronto, Ontario"],
+  ["39:41", "Chucker", "Sara Sweet Mart", "Toronto, Ontario"]
+];
+function withSegments(card, v) {
+  const wrap = document.createElement("div");
+  wrap.className = "seg-wrap";
+  const box = document.createElement("details");
+  box.className = "segs";
+  const head = document.createElement("summary");
+  head.textContent = "What’s in this video (" + SEGMENTS.length + ")";
+  const list = document.createElement("ul");
+  SEGMENTS.forEach(([time, what, who, where]) => {
+    const li = document.createElement("li");
+    const jump = document.createElement("button");
+    jump.type = "button";
+    jump.textContent = time;
+    const secs = time.split(":").reduce((t, n) => t * 60 + Number(n), 0);
+    jump.onclick = () => {
+      if (v.url) window.open(v.url + "&t=" + secs + "s", "_blank", "noopener");
+      else play(v.id, secs);
+    };
+    li.append(jump, " " + what + " – " + who + " (" + where + ")");
+    list.appendChild(li);
+  });
+  box.append(head, list);
+  wrap.append(card, box);
+  return wrap;
+}
+
 function addCards(track, videos, row, rank) {
   const cards = [];
   videos.forEach(v => {
@@ -475,8 +518,9 @@ function addCards(track, videos, row, rank) {
     label.textContent = v.title;
     card.append(thumb, label);
     card.onclick = () => openItem(v);
-    track.appendChild(card);
-    cards.push(card);
+    const item = SEGMENT_MATCH.test(v.orig || v.title) ? withSegments(card, v) : card;
+    track.appendChild(item);
+    cards.push(item);
   });
   if (videos.length) setHero(videos[0], rank);
 
