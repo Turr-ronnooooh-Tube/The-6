@@ -331,7 +331,7 @@ const CATEGORIES = [
     ] },
   { name: "Local Nature...", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
-  { name: "Urban Forests & Parks n' Rec", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
+  { name: "Toronto Urban Forests, Parks and Recreation", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
   { name: "~ My Personal Playlist ~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist ~" },
   { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
   { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
@@ -491,7 +491,7 @@ const SEGMENTS = [
   ["23:16", "Cherry Lovers", "Gimbal’s", "in San Francisco, California"],
   ["28:53", "Elbow Pasta", "Primo", "in North York, Ontario"],
   ["34:31", "Cranberry Flan Cheesecake Crostata", "Tout Sweet", "in Toronto, Ontario"],
-  ["39:41", "Chucker", "Sara Sweet Mart", "in Toronto, Ontario"]
+  ["39:41", "Chakri (Indian snacks)", "Surati Sweet Mart", "in Scarborough (Toronto), Ontario"]
 ];
 const BANANA_ID = "TFI6_8b9SWQ"; // Banana bread and more
 const BANANA_SEGMENTS = [
@@ -516,7 +516,7 @@ const CHEESECAKE_SEGMENTS = [
   ["0:00", "Cheesecake", "Carol’s Cheesecake Company", "in Toronto, Ontario"],
   ["7:45", "Animal Crackers", "Northeastern U.S. facility", "brand founded in Lake Forest, Illinois"],
   ["12:47", "Sweet Potato Snacks", "Boulder Canyon facility", "in Bluffton, Indiana"],
-  ["17:07", "Soybean History", "Ying Ying Soy Foods", "in Mississauga, Ontario"]
+  ["19:22", "Spicy Tofu from Factory to Table", "Ying Ying Soy Foods", "in Mississauga, Ontario"]
 ];
 const BAKLAVA_ID = "NeE_yGCqKNU"; // long compilation
 const BAKLAVA_SEGMENTS = [
@@ -545,14 +545,12 @@ const SNACK_SEGMENTS = [
 const MIX_ID = "dgQxywk1-cw"; // Jawbreakers, Tim Hortons coffee, empanadas, cocktail sauce, baklava, feta
 const MIX_SEGMENTS = [
   ["0:00", "Jawbreakers Start With Dexrose Coating", "Oak Leaf / SweetWorks", "in Toronto, Ontario"],
-  ["4:59", "SweetWorks Canada’s Colorful Finish", "", "in Toronto, Ontario"],
   ["6:17", "Tim Hortons Coffee Begins Its Journey", "Maidstone Coffee", "in Ancaster, Ontario"],
   ["9:11", "Roasting Process & Flavor Development", "", "in Ancaster, Ontario"],
   ["12:20", "Tim Hortons Coffee Packing Process", "", "in Ancaster, Ontario"],
-  ["13:26", "Empanada Filling With Global Roots", "Asian Deli", "in Rexdale (Toronto), Ontario"],
-  ["16:00", "Mass Production of Veggie Empanadas", "", "in Rexdale (Toronto), Ontario"],
+  ["12:38", "Empanada Filling With Global Roots", "Asian Delight (Simla/Shimla Foods)", "at 6801 Steeles Ave W, Rexdale, ON"],
   ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "in Brampton, Ontario"],
-  ["24:06", "Lebanese Baklava With Royal Layers", "RS Bakery", "in Toronto, Ontario"],
+  ["24:06", "Kol w Shkor or “Kolshkor” (Lebanese Baklava)", "Arz Bakery Plant", "in Toronto, Ontario"],
   ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "in St. Marys, Ontario"]
 ];
 const SIXLETS_ID = "rlmnTZPKYwc"; // Sixlets, American Farmer popcorn, Zarky's cabbage rolls, TGI Fridays potato skins
@@ -600,7 +598,7 @@ const EP13_SEGMENTS = [
   ["6:51", "Muffins", "Tradition Fine Foods", ""],
   ["15:05", "Breath Savers Candy", "", ""],
   ["16:26", "Gnocchi", "Regina Noodle", ""],
-  ["22:33", "Bagels", "Stonemill Bakehouse", "near Toronto, Ontario"],
+  ["22:33", "Bagels", "Stonemill Bakehouse", "in Scarborough (Toronto), Ontario"],
   ["33:43", "In-Flight Meals", "Gate Gourmet", ""],
   ["34:49", "SunChips", "PepsiCo Foods Canada", "in Cambridge, Ontario"],
   ["39:16", "Carrot Cake", "Sweets from the Earth", ""],
@@ -610,7 +608,7 @@ const EP13_SEGMENTS = [
   ["1:21:29", "Blue Cheese", "", ""],
   ["1:23:29", "Rice Cakes", "Coyo", "in Quebec"],
   ["1:28:30", "Frozen Pizza", "Molinaro’s", ""],
-  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "in Ontario"],
+  ["1:35:23", "Spreadable Butter", "Gay Lea Foods Co-operative", "head office in Etobicoke, facilities in Teeswater, ON and North York"],
   ["2:14:32", "Pizzelles", "", ""],
   ["2:29:11", "Super Caramel Crunch Cake", "L’OCA / Loraca Creative Cakes", "in Richmond Hill, Ontario"]
 ];
@@ -632,7 +630,7 @@ const FAVES_SEGMENTS = [
   ["01:11:52", "Chickpeas", "Unico", "in Concord (Vaughan), Ontario", "8000 Keele Street (chickpeas sourced from Western Canada)"],
   ["01:17:14", "Samosas", "Samosa and Sweets Factory", "in Etobicoke (Toronto), Ontario", "1850 Albion Rd., Unit 6"],
   ["01:23:10", "Chocolate Mini Eclairs", "King’s Pastry", "in Mississauga, Ontario", "5880 Falbourne St. (noted as operating one of two sets of tunnel ovens in North America)"],
-  ["01:28:33", "Freezies", "Kisko", "Greater Toronto Area (Woodbridge, Ontario, in commercial records)", "transcript states plant is just outside Toronto"],
+  ["01:28:33", "Freezies", "Kisko", "in Greater Toronto Area (located \"just outside Toronto\", possibly in Woodbridge?)", ""],
   ["01:35:13", "Grated Parmesan", "Salerno Dairy", "in Hamilton, Ontario", "20 Morley Street"],
   ["01:39:46", "Banana Chocolate Chip Bars", "Treasure Mills", "in Aurora, Ontario", "90 Engelhard Dr. (ships across North America)"],
   ["01:44:58", "Rosemary Roasted Garlic Crisps", "Mimi Mei Inc.", "City not known / not confirmed in retrieved records", "ships across North America"]
@@ -640,7 +638,6 @@ const FAVES_SEGMENTS = [
 const CHAPMANS_ID = "T3X0mDne8to"; // Chapman’s Ice Cream and more
 const CHAPMANS_SEGMENTS = [
   ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["05:08", "Mass Production Secrets of Toffee Wrapping", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
   ["07:39", "Making Nut-Free Sunflower Kitchen Pesto", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["09:47", "Pesto Without Pine Nuts Explained", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["12:15", "Inside Java Works Coffee Roasters", "Java Works", "in Mississauga, Ontario", ""],
@@ -669,14 +666,13 @@ const SEASON1_SEGMENTS = [
 ];
 const EP1_ID = "4eItxcunb1g"; // Season 1 Episode 1
 const EP1_SEGMENTS = [
-  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
-  ["01:39", "Big Production of Butter Toffee", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Etobicoke (Toronto), Ontario", "(relocated in July 2021 to: 2351 Winston Park Drive, Oakville, Ontario)"],
   ["07:39", "Sunflower Kitchens Pesto Process", "", "in Scarborough (Toronto), Ontario", ""],
   ["08:41", "Making Pesto Without Pine Nuts", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
-  ["12:15", "Food Factory TV: Coffee Roasting", "Java Works", "in Mississauga, Ontario", ""],
+  ["12:15", "Coffee roasting", "Java Works", "in Mississauga, Ontario", ""],
   ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "in Markdale, Ontario", ""],
   ["22:47", "Organic Meadow Milk From Farm to Fridge", "", "in Guelph / Wellington County, Ontario", ""],
-  ["28:18", "Chickpea Mass Production at Unico", "", "in Ruthven / Kingsville / Concord, Ontario", "specific plant in clip not confirmed in transcript"],
+  ["28:18", "Chickpea Mass Production at Unico", "", "have plants in Ruthven / Kingsville / Concord, Ontario— not sure which plant is shown in the clip", ""],
   ["33:22", "Samosa Factory Without Onions or Garlic", "Samosa and Sweets Factory", "in Etobicoke (Toronto), Ontario", ""],
   ["39:18", "Factory Documentary: Mini Éclairs Production", "King’s Pastry", "in Mississauga, Ontario", ""]
 ];
@@ -703,13 +699,15 @@ const GTA = "Greater Toronto Area";
 const ONTARIO_CITIES = [
   "Richmond Hill", "North York", "St. Marys", "Toronto", "Mississauga", "Scarborough", "Oakville",
   "Etobicoke", "Markdale", "Hamilton", "Cambridge", "Woodbridge", "Ancaster", "Rexdale", "Concord",
-  "Vaughan", "Ruthven", "Kingsville", "London", "Guelph", "Brampton", "Aurora", "Clarksburg"
+  "Vaughan", "Ruthven", "Kingsville", "London", "Guelph", "Brampton", "Aurora", "Clarksburg", "Teeswater"
 ];
 const CITY_ALT = ONTARIO_CITIES.join("|");
 const ONTARIO_PHRASES = ["(?:" + CITY_ALT + ") \\((?:" + CITY_ALT + ")\\)"]; // "Etobicoke (Toronto)" underlined as one phrase
-const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_PHRASES, ONTARIO_CITIES).join("|") + ")", "g");
+const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_PHRASES, ONTARIO_CITIES, ["ON\\b"]).join("|") + ")", "g");
 const GTA_RE = new RegExp(GTA, "g");
-function whereNode(where, inOntario = where.includes("Ontario")) {
+// A location counts as Ontario if it says Ontario, ON, or Greater Toronto Area.
+const isOntario = t => /Ontario|\bON\b/.test(t) || t.includes(GTA);
+function whereNode(where, inOntario = isOntario(where)) {
   const frag = document.createDocumentFragment();
   let last = 0;
   for (const m of where.matchAll(inOntario ? ONTARIO_CITY_RE : GTA_RE)) {
@@ -755,15 +753,15 @@ function withSegments(card, v, segments) {
   };
   segments.forEach(([time, what, who, where, note]) => {
     const li = document.createElement("li");
-    if (where && where.includes("Ontario")) li.style.fontWeight = "bold";
+    if (where && isOntario(where)) li.style.fontWeight = "bold";
     li.append(stamp(time), " " + what + (who ? " – " + who : ""));
     if (where) {
-      if (/^(in|near) /.test(where)) li.append(" ", whereNode(where)); // "Company in Place, Ontario"
+      if (/^(in|near|at) /.test(where)) li.append(" ", whereNode(where)); // "Company in Place, Ontario"
       else li.append(" (", whereNode(where), ")");
     }
     if (note) {
       li.append(" — ");
-      const noteInOntario = note.includes("Ontario");
+      const noteInOntario = isOntario(note);
       note.split(/(\d{1,2}:\d{2}(?::\d{2})?)/).forEach((part, i) => li.append(i % 2 ? stamp(part) : whereNode(part, noteInOntario)));
     }
     list.appendChild(li);
