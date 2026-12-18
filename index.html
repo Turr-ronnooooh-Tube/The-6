@@ -274,7 +274,8 @@ const TITLES = {
   "tqczebC9YiA": "How Lays Chips and Gulab Jamun Are Made (Brampton/Cambridge)",
   "z60eckX_g9o": "Inside a GIANT Brick Factory - How Clay Bricks Are Made (Brampton, ON)",
   "bMHzSpLILbQ": "Inside the Factory: Press Brake Assembly Line and Laser Hall #Manufacturing (Mississauga, ON)",
-  "e6j-3OqJCs4": "Yorkville Sound Factory Tour (2023) (Pickering, ON)"
+  "e6j-3OqJCs4": "Yorkville Sound Factory Tour (2023) (Pickering, ON)",
+  "wumluVRmxyA": "Inside a Digital Fortress: Touring an Equinix Data Center (Data Centre in Toronto)"
 };
 // Text added to the end of the real YouTube title (keeps the original title, just appends).
 const TITLE_SUFFIX = {
@@ -429,7 +430,7 @@ async function loadPlaylist(playlistId) {
       if (s.title === "Private video" || s.title === "Deleted video") return;
       videos.push({
         id: s.resourceId.videoId,
-        title: s.title,
+        title: (TITLES[s.resourceId.videoId] || s.title) + (TITLE_SUFFIX[s.resourceId.videoId] || ""),
         date: (item.contentDetails && item.contentDetails.videoPublishedAt) || ""
       });
     });
