@@ -147,6 +147,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
   html:not(.retro) .hero .btn{font-family:var(--font-head);font-size:1.3rem;padding:14px 28px;border-radius:4px}
   html:not(.retro) .section-title{font-size:1.05rem;padding:14px 5vw;margin-top:48px}
   html:not(.retro) .section-title + .row{margin-top:24px}
+  html:not(.retro) #menu a.menu-section{color:var(--accent);font-size:.85rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
   html:not(.retro) .menu-section{margin-top:22px;padding-bottom:6px;border-bottom:2px solid var(--accent);color:var(--accent);font-family:var(--font-head);font-size:.8rem;font-weight:700;letter-spacing:2px;text-transform:uppercase}
   html:not(.retro) .row{margin-top:36px}
   html:not(.retro) .row-head{display:flex;align-items:baseline;justify-content:space-between;margin:0 5vw 16px}
@@ -195,7 +196,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse <a data-cat="My &quot;Assorted&quot; Playlist" href="#">My &quot;Assorted&quot; Playlist</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto (most recent)" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp (Building Toronto in Minecraft) (most recent)" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Browse <a data-cat="My &quot;everything else local&quot; playlist" href="#">My &quot;everything else local&quot; playlist</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto (most recent)" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp (Building Toronto in Minecraft) (most recent)" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
     <p>Want the newest uploads first? Try <a data-cat="Recent Uploads (all channels)" href="#">Recent Uploads (below)</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
@@ -226,9 +227,9 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
      section:  "Heading"       (optional: shows a shared heading above this category)
    The banner comes from the first category that loads. */
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
-const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My Assorted Playlist" before "Show more" (all devices)
+const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My everything else local playlist" before "Show more" (all devices)
 const PAGE_SIZE = 3; // videos shown in every other category before "Show more" (all devices)
-const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "My \"Assorted\" Playlist"];
+const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "My \"everything else local\" playlist"];
 const SITE_NAME_LEAD = "Thomas’ “";
 const SITE_NAME_EM = "Turrronnooooh Tube"; // shown bold + italic
 const SITE_NAME_END = "”";
@@ -406,6 +407,7 @@ const CATEGORIES = [
       "Y2Vu8SjjP48",
       "Hl8pmvkxA-w",
       "a4r1vkfOtjA",
+      "ksFzYoeUNOY",
     ] },
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
@@ -436,7 +438,6 @@ const CATEGORIES = [
       "Zkul_stXfPo",
       "MaG7k9QduxI",
     ] },
-  { name: "Immigrant communities and neighbourhoods", section: "Travel, Food, & Culture", videoIds: ["ksFzYoeUNOY"] },
   { name: "Local Nature...", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Toronto Urban Forests, Parks and Recreation", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature", extraVideoIds: [
@@ -452,14 +453,14 @@ const CATEGORIES = [
       "5JoS6iQuiNA",
       "-Xp-a0G9A98",
     ] },
-  { name: "My \"Assorted\" Playlist", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "My \"Assorted\" Playlist" },
-  { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
-  { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
-  { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, Urbanism, and History" },
-  { name: "Six Layers (most recent)", order: "newest", keepOrder: true, channel: "@SixLayers", section: "Local Transit, Urbanism, and History" },
-  { name: "Rail Documenter (most recent)", order: "newest", keepOrder: true, playlist: "PLHgdKCh5T1k4", section: "Local Transit, Urbanism, and History" },
-  { name: "RM Transit (most recent)", order: "newest", keepOrder: true, playlist: "PLMdjo3BfLaj4", section: "Local Transit, Urbanism, and History" },
-  { name: "More History, Transit, and Urbanism", videoIds: ["9c-TQPDGb-I", "zw9DPOxneok", "0LnTJhieU2E", "m_RAHbaKlNs", "f0c9eF-ogXw", "-PxtCIMeRMY", "FJ1UXnwBays", "7EfeFzsq0fA", "sW5bD8VYVRo"], section: "Local Transit, Urbanism, and History" },
+  { name: "My \"everything else local\" playlist", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "My \"everything else local\" playlist" },
+  { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local History, Urbanism, and Transit" },
+  { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local History, Urbanism, and Transit" },
+  { name: "Praeteritum", channel: "@praeteritum1", section: "Local History, Urbanism, and Transit" },
+  { name: "Six Layers (most recent)", order: "newest", keepOrder: true, channel: "@SixLayers", section: "Local History, Urbanism, and Transit" },
+  { name: "Rail Documenter (most recent)", order: "newest", keepOrder: true, playlist: "PLHgdKCh5T1k4", section: "Local History, Urbanism, and Transit" },
+  { name: "RM Transit (most recent)", order: "newest", keepOrder: true, playlist: "PLMdjo3BfLaj4", section: "Local History, Urbanism, and Transit" },
+  { name: "More History, Transit, and Urbanism", videoIds: ["9c-TQPDGb-I", "zw9DPOxneok", "m_RAHbaKlNs", "f0c9eF-ogXw", "FJ1UXnwBays", "7EfeFzsq0fA", "sW5bD8VYVRo"], section: "Local History, Urbanism, and Transit" },
   { name: "Civic Tech Toronto (most recent)", order: "newest", keepOrder: true, channel: "@civictechTO", section: "Turronnoh Tech" },
   { name: "GameFruitPulp (Building Toronto in Minecraft) (most recent)", order: "newest", keepOrder: true, channel: "@gamefruitpulp", section: "Turronnoh Tech" },
   { name: "Old Toronto Series", channel: "@oldtorontoseries", section: "Nostalgia" },
@@ -999,19 +1000,15 @@ let lastSection = null;
 let curSec = null;
 const anchorFor = {}; // category index -> id of the red heading bar its links should jump to
 CATEGORIES.forEach((cat, rank) => {
+  let startsSection = false;
   if (cat.section && cat.section !== lastSection) {
+    startsSection = true;
     const st = document.createElement("h2");
     st.className = "section-title";
     st.textContent = cat.section;
     st.id = "sec" + rank;
     curSec = st.id;
     rows.appendChild(st);
-    if (cat.section !== cat.name) {
-      const ml = document.createElement("div");
-      ml.className = "menu-section";
-      ml.textContent = cat.section;
-      document.getElementById("menu").appendChild(ml);
-    }
   }
   lastSection = cat.section || null;
   anchorFor[rank] = cat.section ? curSec : "cat" + rank;
@@ -1036,15 +1033,19 @@ CATEGORIES.forEach((cat, rank) => {
   row.append(head, track);
   rows.appendChild(row);
   row.id = "cat" + rank;
-  const navLink = document.createElement("a");
-  navLink.href = "#" + anchorFor[rank];
-  navLink.textContent = cat.name.replace(/^Channel:\s*/, "");
-  const navBtn = document.getElementById("lookToggle2");
-  navBtn.parentNode.insertBefore(navLink, navBtn);
-  navBtn.parentNode.insertBefore(document.createTextNode(" | "), navBtn);
-  const mLink = navLink.cloneNode(true);
-  mLink.onclick = () => setMenu(false);
-  document.getElementById("menu").appendChild(mLink);
+  // Top links and the mobile menu list only the major (red bar) headings: one link per section.
+  if (startsSection || !cat.section) {
+    const navLink = document.createElement("a");
+    navLink.href = "#" + anchorFor[rank];
+    navLink.textContent = (cat.section || cat.name).replace(/^Channel:\s*/, "");
+    const navBtn = document.getElementById("lookToggle2");
+    navBtn.parentNode.insertBefore(navLink, navBtn);
+    navBtn.parentNode.insertBefore(document.createTextNode(" | "), navBtn);
+    const mLink = navLink.cloneNode(true);
+    if (cat.section && cat.section !== cat.name) mLink.className = "menu-section"; // grouped headings show in red
+    mLink.onclick = () => setMenu(false);
+    document.getElementById("menu").appendChild(mLink);
+  }
 
   if (cat.all) { allCats.push({ track, row, note, rank, order: cat.order }); return; }
   const p = loadCategoryTagged(cat);
