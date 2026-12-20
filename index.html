@@ -37,6 +37,8 @@ html:not(.retro) .section-title{scroll-margin-top:80px}
 .card:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card span{display:block;margin-top:8px;font-size:.9rem;color:var(--muted)}
+.loc{font-weight:700;color:#000;background:#f3efe8;padding:1px 6px;border-radius:4px;text-decoration:none}
+.retro .loc{background:none;padding:0;border-radius:0}
   .note{color:var(--muted);padding:8px 0}
 #intro{position:fixed;inset:0;z-index:20;display:flex;overflow:auto;padding:5vw 4vw;background-color:#000;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 80px,#fff,transparent),radial-gradient(2px 2px at 150px 20px,#ffe9a8,transparent),radial-gradient(1px 1px at 60px 140px,#fff,transparent),radial-gradient(2px 2px at 170px 120px,#bcd8ff,transparent);background-size:200px 160px}
 #intro::before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 45px 60px,#fff,transparent),radial-gradient(2px 2px at 125px 105px,#fff,transparent),radial-gradient(1px 1px at 10px 120px,#ffe9a8,transparent);background-size:160px 190px;animation:twinkle 2.5s steps(1) infinite}
@@ -294,6 +296,84 @@ const TITLE_SUFFIX = {
   "5JoS6iQuiNA": " (Milton)",
   "-Xp-a0G9A98": " (Milton)"
 };
+// ---- Location prefix on video titles ----
+// Any card title that names a city or area gets it written first, in bold black, followed by a hyphen
+// (e.g. "Scarborough- Making Pesto..."). The title is only changed on screen; sorting still uses the real title.
+// To teach it a new place, add its name to LOCATIONS. "Toronto" is treated as the general fallback: if a title
+// also names a more specific place (Scarborough, Milton...), the specific one is used.
+const LOCATIONS = [
+  // cities and towns
+  "Toronto", "Scarborough", "Etobicoke", "North York", "East York", "York Region", "York", "Mississauga", "Brampton",
+  "Vaughan", "Concord", "Woodbridge", "Thornhill", "Markham", "Unionville", "Richmond Hill", "Aurora", "Newmarket",
+  "King City", "Caledon", "Orangeville", "Pickering", "Ajax", "Whitby", "Oshawa", "Bowmanville", "Uxbridge",
+  "Stouffville", "Oakville", "Burlington", "Hamilton", "Dundas", "Ancaster", "Stoney Creek", "Waterdown", "Milton",
+  "Georgetown", "Halton Hills", "Acton", "Guelph", "Cambridge", "Kitchener", "Waterloo", "Elmira", "St. Jacobs",
+  "Stratford", "Woodstock", "London", "Windsor", "Niagara Falls", "Niagara-on-the-Lake", "St. Catharines",
+  "Welland", "Barrie", "Orillia", "Collingwood", "Markdale", "Kingston", "Ottawa", "Peterborough", "Cobourg",
+  "Belleville", "Sudbury", "Thunder Bay", "Montreal", "Boucherville", "Rougemont", "Clarksburg",
+  // neighbourhoods and areas
+  "Greater Toronto Area", "Toronto Area", "GTA", "Southern Ontario", "South Ontario", "Kensington Market", "Chinatown", "Little Italy", "Little Jamaica", "Little India",
+  "Greektown", "The Danforth", "Danforth", "Yorkville", "Distillery District", "Leslieville", "Riverdale",
+  "The Beaches", "Queen West", "Liberty Village", "Parkdale", "Roncesvalles", "High Park", "The Junction",
+  "Cabbagetown", "The Annex", "Corktown", "Regent Park", "Harbourfront", "Toronto Islands", "Scarborough Bluffs",
+  "Rouge Park", "Rouge Valley", "Don Valley", "Niagara Escarpment", "Niagara", "Muskoka", "Prince Edward County",
+  "Bruce Peninsula", "Waterloo Region", "Mt Nemo", "Mt. Nemo", "Mount Nemo", "Rattlesnake Point", "Turtle Crag",
+  "Tiffany Falls"
+];
+// Names that are also ordinary words or other places: only match them with this exact capitalization.
+const LOCATIONS_EXACT_CASE = ["Aurora", "Concord", "Acton", "York", "London", "Danforth", "Riverdale", "Niagara"];
+function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
+const LOC_RES = LOCATIONS.slice().sort((a, b) => b.length - a.length).map(name => {
+  const body = escRe(name).replace(/ /g, "\\s+");
+  const flags = LOCATIONS_EXACT_CASE.indexOf(name) >= 0 ? "" : "i";
+  return {
+    name: name,
+    re: new RegExp("(^|[^\\w])(" + body + ")(?![\\w])", flags),
+    exact: new RegExp("^" + body + "$", flags)
+  };
+});
+function exactLocation(text) {
+  const p = text.trim().replace(/,\s*(ON|Ontario)$/i, "");
+  const hit = LOC_RES.find(l => l.exact.test(p));
+  return hit ? hit.name : null;
+}
+function splitLocation(title) {
+  // 1) a trailing "(Milton)" or "(Brampton/Cambridge)" is moved to the front
+  const tm = title.match(/\s*\(([^()]+)\)\s*$/);
+  if (tm && title.slice(0, tm.index).trim()) {
+    const names = tm[1].split(/\s*(?:\/|&|\band\b)\s*/).map(exactLocation);
+    if (names.length && names.every(Boolean)) return { loc: names.join("/"), rest: title.slice(0, tm.index) };
+  }
+  // 2) otherwise find the places named in the title
+  const hits = [];
+  LOC_RES.forEach(l => {
+    const re = new RegExp(l.re.source, l.re.flags + "g");
+    let m;
+    while ((m = re.exec(title))) {
+      const start = m.index + m[1].length;
+      if (l.name === "York" && /New\s+$/i.test(title.slice(0, start))) continue;
+      hits.push({ name: l.name, start: start, end: start + m[2].length });
+    }
+  });
+  // ignore a place that is just part of a longer one (York inside North York)
+  const keep = hits.filter(h => !hits.some(o => o !== h && o.start <= h.start && o.end >= h.end && (o.end - o.start) > (h.end - h.start)));
+  const specific = keep.filter(h => h.name !== "Toronto");
+  const pool = specific.length ? specific : keep;
+  if (!pool.length) return { loc: null, rest: title };
+  const best = pool.reduce((a, b) => (b.start < a.start ? b : a));
+  // "Toronto: Subway history" -> drop the repeated place and its separator
+  const rest = title.replace(new RegExp("^\\s*" + escRe(best.name).replace(/ /g, "\\s+") + "\\s*(?::|\\s[-\\u2013\\u2014|])\\s*", "i"), "");
+  return { loc: best.name, rest: rest || title };
+}
+function renderTitle(el, title) {
+  const r = splitLocation(title || "");
+  el.textContent = "";
+  if (!r.loc) { el.textContent = title; return; }
+  const b = document.createElement("b"); // <b>, not <span>: card labels style every nested span
+  b.className = "loc";
+  b.textContent = r.loc + "-";
+  el.append(b, document.createTextNode(" " + r.rest.trim()));
+}
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". NOTE: every row now shuffles on page load; to use `order` on a row, also add keepOrder: true.
   // section: "Heading" groups consecutive categories under one shared heading (put the categories next to each other).
@@ -420,7 +500,7 @@ document.getElementById("heroTitle").textContent = "Loading…";
 
 let heroRank = Infinity;
 function showHero(v) {
-  document.getElementById("heroTitle").textContent = FEATURED_TITLE || v.title;
+  renderTitle(document.getElementById("heroTitle"), FEATURED_TITLE || v.title);
   document.getElementById("hero").style.backgroundImage = "url(" + thumbUrl(v.id) + ")";
   document.getElementById("hero").style.setProperty("--hero-img", "url(" + thumbUrl(v.id) + ")");
   document.getElementById("heroPlay").onclick = () => play(v.id);
@@ -825,7 +905,7 @@ function addCards(track, videos, row, rank) {
     img.onerror = () => img.remove();
     thumb.appendChild(img);
     const label = document.createElement("span");
-    label.textContent = v.title;
+    renderTitle(label, v.title);
     card.append(thumb, label);
     card.onclick = () => openItem(v);
     const segments = segmentsFor(v);
