@@ -196,7 +196,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse <a data-cat="My &quot;everything else local&quot; playlist" href="#">My &quot;everything else local&quot; playlist</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto (most recent)" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp (Building Toronto in Minecraft) (most recent)" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Browse by section below, or jump to a channel or playlist: <span id="rowLinks"></span></p>
     <p>Want the newest uploads first? Try <a data-cat="Recent Uploads (all channels)" href="#">Recent Uploads (below)</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
@@ -1200,6 +1200,25 @@ document.querySelectorAll(".intro-link").forEach(a => {
   a.addEventListener("click", e => { e.preventDefault(); showIntro(); });
 });
 /* ---- Retro look: side thumbnails + look switcher ---- */
+// "Jump to a channel or playlist" list: one link per row, built from CATEGORIES so it always matches the page.
+const ROW_LINK_LABELS = {
+  "NotSmoothSteve": "NotSmoothSteve- Transit & Local History",
+  "GameFruitPulp (Building Toronto in Minecraft) (most recent)": "GameFruitPulp- Building Toronto in Minecraft",
+  "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)": "JUSTIN BEHAN- T.O. Skate Culture",
+  "Glasbo (Local Travel & History)": "Glasbo- Local Travel & History"
+};
+(function () {
+  const box = document.getElementById("rowLinks");
+  CATEGORIES.forEach((cat, idx) => {
+    const a = document.createElement("a");
+    // a row whose name is also its red heading bar jumps to that bar; any other row jumps to the top of its own heading
+    a.href = "#" + (cat.section === cat.name ? anchorFor[idx] : "cat" + idx);
+    a.textContent = ROW_LINK_LABELS[cat.name] || cat.name.replace(/^Channel:\s*/, "").replace(/\s*\(most recent\)$/i, "");
+    if (idx) box.appendChild(document.createTextNode(", "));
+    box.appendChild(a);
+  });
+  box.appendChild(document.createTextNode("."));
+})();
 document.querySelectorAll("#retroBlurb a[data-cat]").forEach(a => {
   const idx = CATEGORIES.findIndex(c => c.name.replace(/^Channel:\s*/, "").toLowerCase() === a.dataset.cat.toLowerCase());
   // jump to the red section heading above the category, so the heading shows above the thumbnails
