@@ -193,7 +193,7 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
     <button class="btn" id="heroPlay">Play now</button>
   </div>
   <div class="retro-only retro-blurb" id="retroBlurb">
-    <p>Browse <a data-cat="~ My Personal Playlist ~" href="#">~ My Personal Playlist ~</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto (most recent)" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp (Building Toronto in Minecraft) (most recent)" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
+    <p>Browse <a data-cat="My &quot;Assorted&quot; Playlist" href="#">My &quot;Assorted&quot; Playlist</a>. Or jump to a channel: <a data-cat="NotSmoothSteve" href="#">NotSmoothSteve- Transit & Local History</a>, <a data-cat="Praeterium" href="#">Praeterium</a>, <a data-cat="Civic Tech Toronto (most recent)" href="#">Civic Tech Toronto</a>, <a data-cat="GameFruitPulp (Building Toronto in Minecraft) (most recent)" href="#">GameFruitPulp- Building Toronto in Minecraft</a>, <a data-cat="Justin Behan" href="#">JUSTIN BEHAN- T.O. Skate Culture</a>, <a data-cat="Glasbo" href="#">Glasbo- Local Travel & History</a>, <a data-cat="Old Toronto Series" href="#">Old Toronto Series</a>, <a data-cat="Retrontario" href="#">Retrontario</a>.</p>
     <p>Want the newest uploads first? Try <a data-cat="Recent Uploads (all channels)" href="#">Recent Uploads (below)</a>.</p>
     <p>You can also <button type="button" id="lookToggle3">switch to modern look</button> for a cleaner, more minimalist look.</p>
   </div>
@@ -224,9 +224,9 @@ html.retro{--font-head:Arial,Helvetica,sans-serif;--font-body:Arial,Helvetica,sa
      section:  "Heading"       (optional: shows a shared heading above this category)
    The banner comes from the first category that loads. */
 const API_KEY = "AIzaSyBF3TQY2Cj0svun3M8KhVWkBRBXa7pVujQ";
-const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My Personal Playlist" before "Show more" (all devices)
+const PAGE_SIZE_LOCAL = 5; // videos shown in "Recent Uploads" and "My Assorted Playlist" before "Show more" (all devices)
 const PAGE_SIZE = 3; // videos shown in every other category before "Show more" (all devices)
-const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "~ My Personal Playlist ~"];
+const FIVE_VIDEO_ROWS = ["Recent Uploads (all channels)", "My \"Assorted\" Playlist"];
 const SITE_NAME_LEAD = "Thomas’ “";
 const SITE_NAME_EM = "Turrronnooooh Tube"; // shown bold + italic
 const SITE_NAME_END = "”";
@@ -275,13 +275,24 @@ const TITLES = {
   "z60eckX_g9o": "Inside a GIANT Brick Factory - How Clay Bricks Are Made (Brampton, ON)",
   "bMHzSpLILbQ": "Inside the Factory: Press Brake Assembly Line and Laser Hall #Manufacturing (Mississauga, ON)",
   "e6j-3OqJCs4": "Yorkville Sound Factory Tour (2023) (Pickering, ON)",
-  "wumluVRmxyA": "Inside a Digital Fortress: Touring an Equinix Data Center (Data Centre in Toronto)"
+  "wumluVRmxyA": "Inside a Digital Fortress: Touring an Equinix Data Center (Data Centre in Toronto)",
+  "QXOguvLi9Fo": "LEXUS RX Factory of Cambridge",
+  "6p_6RGfOkvU": "Hybrid 5.10d / 6b+ / 21, Mt Nemo, Southern Ontario Climbing",
+  "kaekwrfFX6g": "Climb Story (Onsight Miles) 5.11b / 6c, Mt Nemo, Southern Ontario Climbing",
+  "TVarQYBNU-0": "Come And Get It, 5.11a / 6b / 21, Mt Nemo, South Ontario Climbing",
+  "W8jimwjgoUE": "Mean Streak, 5.11c/d / 7a / 23, Mt Nemo, South Ontario Climbing",
+  "O31zYdKl940": "Turtle Crag Overview, Looking for the Bests spots to climb in South Ontario",
+  "H29Pe_suVd4": "Ontario’s Best Hiking & Climbing Trails: Rattlesnake Point Conservation Area (Milton)"
 };
 // Text added to the end of the real YouTube title (keeps the original title, just appends).
 const TITLE_SUFFIX = {
   "kuKDDDwfvd4": " (Toronto)",
   "IFOoJCNAAhQ": " (Woodstock, ON)",
-  "SqkT9lUOYDE": " (located in Etobicoke, Toronto until 2019)"
+  "SqkT9lUOYDE": " (located in Etobicoke, Toronto until 2019)",
+  "MaG7k9QduxI": " (Built at new facility in Mississauga, official first flight from Toronto Pearson Airport to Waterloo)",
+  "jV8uZMOZ0ck": " (Milton)",
+  "5JoS6iQuiNA": " (Milton)",
+  "-Xp-a0G9A98": " (Milton)"
 };
 const CATEGORIES = [
   // order: "newest", "oldest", "title" (A-Z), "reverse" (flip playlist order), "random". NOTE: every row now shuffles on page load; to use `order` on a row, also add keepOrder: true.
@@ -311,11 +322,15 @@ const CATEGORIES = [
       "cKM8LcT-X1Q",
       "k3JcOg5Vocc",
       "rlmnTZPKYwc",
+      "HDHOaly-bZE",
+      "Y2Vu8SjjP48",
+      "Hl8pmvkxA-w",
+      "a4r1vkfOtjA",
     ] },
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
-  { name: "More Local Travel and Culture", videoIds: ["22g4OPbUj90", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php", "broadway.jpg")], section: "Travel, Food, & Culture" },
-  { name: "Local “Behind the Scenes”", section: "Travel, Food, & Culture", videoIds: [
+  { name: "More Local Travel and Culture", videoIds: ["8MF7nSrGm2w", "3qfXVgaRmbQ", "LtNvpL90Mkc", "R2CAPEoFOlw", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php", "broadway.jpg")], section: "Travel, Food, & Culture" },
+  { name: "Local Insider Tours & “Behind the Scenes” videos", section: "Travel, Food, & Culture", videoIds: [
       // Behind-the-scenes videos
       extLink("Toronto boxing club, tattoo artists, and more", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
       extLink("The Green Line videos", "The Green Line", "https://thegreenline.to/videos/"),
@@ -327,7 +342,6 @@ const CATEGORIES = [
       "IFOoJCNAAhQ",
       "j93pFaO7djY",
       extLink("Design fabrication shop tours", "Toronto Society of Architects", "https://torontosocietyofarchitects.ca/events/design-fabrication-shop-tours/"),
-      extLink("Toronto manufacturing tours and venues", "Destination Toronto", "https://www.destinationtoronto.com/meetings/blog/post/toronto-tours-venues-manufacturing-business-event/"),
       "L-9NJdGkzn4",
       "ayD4fq1GbN8",
       "g26WXDyg5S0",
@@ -338,11 +352,27 @@ const CATEGORIES = [
       "bMHzSpLILbQ",
       "e6j-3OqJCs4",
       "wumluVRmxyA",
+      "QXOguvLi9Fo",
+      "Zkul_stXfPo",
+      "MaG7k9QduxI",
     ] },
+  { name: "Immigrant communities and neighbourhoods", section: "Travel, Food, & Culture", videoIds: ["ksFzYoeUNOY"] },
   { name: "Local Nature...", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
-  { name: "Toronto Urban Forests, Parks and Recreation", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature" },
-  { name: "~ My Personal Playlist ~", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "~ My Personal Playlist ~" },
+  { name: "Toronto Urban Forests, Parks and Recreation", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature", extraVideoIds: [
+      "6p_6RGfOkvU",
+      "kaekwrfFX6g",
+      "TVarQYBNU-0",
+      "W8jimwjgoUE",
+      "O31zYdKl940",
+      "H29Pe_suVd4",
+      extLink("Watch these ice climbers scale Hamilton’s Tiffany Falls", "CBC News", "https://www.cbc.ca/news/canada/hamilton/tiffany-falls-ice-climbing-9.7074074"),
+      extLink("Ice climbers scale Tiffany Falls in Hamilton (CBC video player)", "CBC News", "https://www.cbc.ca/player/play/video/9.7078037"),
+      "jV8uZMOZ0ck",
+      "5JoS6iQuiNA",
+      "-Xp-a0G9A98",
+    ] },
+  { name: "My \"Assorted\" Playlist", playlist: "PLb7-0GUqG0bU", order: "random", skipRepeats: true, section: "My \"Assorted\" Playlist" },
   { name: "TorontoUnknown", channel: "@TorontoUnknown", section: "Local Transit, Urbanism, and History" },
   { name: "NotSmoothSteve", channel: "@notsmoothsteve", section: "Local Transit, Urbanism, and History" },
   { name: "Praeteritum", channel: "@praeteritum1", section: "Local Transit, Urbanism, and History" },
@@ -482,6 +512,7 @@ async function loadCategory(cat) {
   }
   if (cat.playlists) {
     const lists = await Promise.all(cat.playlists.map(loadPlaylist));
+    if (cat.extraVideoIds) lists.push(await loadCategory({ videoIds: cat.extraVideoIds }).catch(() => []));
     const seen = new Set();
     const merged = [];
     lists.forEach(l => l.forEach(v => { if (!seen.has(v.id)) { seen.add(v.id); merged.push(v); } }));
@@ -677,8 +708,7 @@ const SEASON1_SEGMENTS = [
 const EP1_ID = "4eItxcunb1g"; // Season 1 Episode 1
 const EP1_SEGMENTS = [
   ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Etobicoke (Toronto), Ontario", "(relocated in July 2021 to: 2351 Winston Park Drive, Oakville, Ontario)"],
-  ["07:39", "Sunflower Kitchens Pesto Process", "", "in Scarborough (Toronto), Ontario", ""],
-  ["08:41", "Making Pesto Without Pine Nuts", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
+  ["07:39", "Sunflower Kitchens Pesto Process: Making Pesto Without Pine Nuts", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["12:15", "Coffee roasting", "Java Works", "in Mississauga, Ontario", ""],
   ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "in Markdale, Ontario", ""],
   ["22:47", "Organic Meadow Milk From Farm to Fridge", "", "in Guelph / Wellington County, Ontario", ""],
