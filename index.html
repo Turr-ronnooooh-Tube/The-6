@@ -642,7 +642,7 @@ const CHEESECAKE_SEGMENTS = [
 ];
 const BAKLAVA_ID = "NeE_yGCqKNU"; // long compilation
 const BAKLAVA_SEGMENTS = [
-  ["00:00:00", "Baklava: A Royal Turkish Pastry Tradition", "RS Bakery", "in Toronto, Ontario", ""],
+  ["00:00:00", "Kol Sh' Kor (Lebanese Baklava)", "Arz Bakery Plant", "in Toronto", ""],
   ["00:15:16", "Candy Buttons: Whimsical Retro Sweet Treats", "Necco", "in Revere, Massachusetts", ""],
   ["00:30:57", "Pop Chips: Popped Not Fried Snacks", "Popchips", "Exact filming plant for this clip not confirmed in available sources", "brand owned by Our Home; acquired Utz facilities in Lincolnton, North Carolina, Lititz, Pennsylvania, and Las Vegas, Nevada"],
   ["00:46:20", "Halloween Treats: Bloody Skulls and Chocolate Witches", "", "Exact filming plant(s) for this clip not confirmed in available sources", ""],
@@ -672,7 +672,7 @@ const MIX_SEGMENTS = [
   ["12:20", "Tim Hortons Coffee Packing Process", "", "in Ancaster, Ontario"],
   ["12:38", "Empanada Filling With Global Roots", "Asian Delight (Simla/Shimla Foods)", "at 6801 Steeles Ave W, Rexdale, ON"],
   ["19:09", "From Horseradish to Cocktail Sauce", "Feature Foods", "in Brampton, Ontario"],
-  ["24:06", "Kol w Shkor or “Kolshkor” (Lebanese Baklava)", "Arz Bakery Plant", "in Toronto, Ontario"],
+  ["24:06", "Kol Sh' Kor (Lebanese Baklava)", "Arz Bakery Plant", "in Toronto"],
   ["38:25", "Feta Cheese Factory to Table Story", "Shepherd Gourmet Dairy", "in St. Marys, Ontario"]
 ];
 const SIXLETS_ID = "rlmnTZPKYwc"; // Sixlets, American Farmer popcorn, Zarky's cabbage rolls, TGI Fridays potato skins
@@ -828,7 +828,10 @@ const ONTARIO_CITY_RE = new RegExp("\\b(?:" + [GTA].concat(ONTARIO_PHRASES, ONTA
 const GTA_RE = new RegExp(GTA, "g");
 // A location counts as Ontario if it says Ontario, ON, or Greater Toronto Area.
 const isOntario = t => /Ontario|\bON\b/.test(t) || t.includes(GTA);
-function whereNode(where, inOntario = isOntario(where)) {
+// A location also counts as Ontario if it names one of the Ontario cities above, even without "Ontario".
+const CITY_NAME_RE = new RegExp("\\b(?:" + CITY_ALT + ")\\b");
+const isOntarioPlace = t => isOntario(t) || CITY_NAME_RE.test(t);
+function whereNode(where, inOntario = isOntarioPlace(where)) {
   const frag = document.createDocumentFragment();
   let last = 0;
   for (const m of where.matchAll(inOntario ? ONTARIO_CITY_RE : GTA_RE)) {
@@ -874,7 +877,7 @@ function withSegments(card, v, segments) {
   };
   segments.forEach(([time, what, who, where, note]) => {
     const li = document.createElement("li");
-    if (where && isOntario(where)) li.style.fontWeight = "bold";
+    if (where && isOntarioPlace(where)) li.style.fontWeight = "bold";
     li.append(stamp(time), " " + what + (who ? " – " + who : ""));
     if (where) {
       if (/^(in|near|at) /.test(where)) li.append(" ", whereNode(where)); // "Company in Place, Ontario"
