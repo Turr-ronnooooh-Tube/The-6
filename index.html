@@ -304,23 +304,23 @@ const TITLE_SUFFIX = {
 // also names a more specific place (Scarborough, Milton...), the specific one is used.
 const LOCATIONS = [
   // cities and towns
-  "Toronto", "Scarborough", "Etobicoke", "North York", "East York", "York Region", "York", "Mississauga", "Brampton",
+  "Scarborough", "Etobicoke", "North York", "East York", "York Region", "Mississauga", "Brampton",
   "Vaughan", "Concord", "Woodbridge", "Thornhill", "Markham", "Unionville", "Richmond Hill", "Aurora", "Newmarket",
   "King City", "Caledon", "Orangeville", "Pickering", "Ajax", "Whitby", "Oshawa", "Bowmanville", "Uxbridge",
-  "Stouffville", "Oakville", "Burlington", "Hamilton", "Dundas", "Ancaster", "Stoney Creek", "Waterdown", "Milton",
+  "Stouffville", "Oakville", "Burlington", "Hamilton", "Ancaster", "Stoney Creek", "Waterdown", "Milton",
   "Georgetown", "Halton Hills", "Acton", "Guelph", "Cambridge", "Kitchener", "Waterloo", "Elmira", "St. Jacobs",
   "Stratford", "Woodstock", "London", "Windsor", "Niagara Falls", "Niagara-on-the-Lake", "St. Catharines",
   "Welland", "Barrie", "Orillia", "Collingwood", "Markdale", "Kingston", "Ottawa", "Peterborough", "Cobourg",
   "Belleville", "Sudbury", "Thunder Bay", "Montreal", "Boucherville", "Rougemont", "Clarksburg",
   // neighbourhoods and areas
-  "Greater Toronto Area", "Toronto Area", "GTA", "Southern Ontario", "South Ontario", "Kensington Market", "Chinatown", "Little Italy", "Little Jamaica", "Little India",
-  "Greektown", "The Danforth", "Danforth", "Yorkville", "Distillery District", "Leslieville", "Riverdale",
-  "The Beaches", "Queen West", "Liberty Village", "Parkdale", "Roncesvalles", "High Park", "The Junction",
-  "Cabbagetown", "The Annex", "Corktown", "Regent Park", "Harbourfront", "Toronto Islands", "Scarborough Bluffs",
+  "GTA", "Southern Ontario", "South Ontario",
   "Rouge Park", "Rouge Valley", "Don Valley", "Niagara Escarpment", "Niagara", "Muskoka", "Prince Edward County",
   "Bruce Peninsula", "Waterloo Region", "Mt Nemo", "Mt. Nemo", "Mount Nemo", "Rattlesnake Point", "Turtle Crag",
   "Tiffany Falls"
 ];
+// Places that show a different prefix than their own name.
+const LOCATION_LABEL = { "Mt Nemo": "Burlington", "Mt. Nemo": "Burlington", "Mount Nemo": "Burlington", "Turtle Crag": "Burlington", "Rattlesnake Point": "Milton" };
+function labelFor(name) { return LOCATION_LABEL[name] || name; }
 // Names that are also ordinary words or other places: only match them with this exact capitalization.
 const LOCATIONS_EXACT_CASE = ["Aurora", "Concord", "Acton", "York", "London", "Danforth", "Riverdale", "Niagara"];
 function escRe(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); }
@@ -343,7 +343,7 @@ function splitLocation(title) {
   const tm = title.match(/\s*\(([^()]+)\)\s*$/);
   if (tm && title.slice(0, tm.index).trim()) {
     const names = tm[1].split(/\s*(?:\/|&|\band\b)\s*/).map(exactLocation);
-    if (names.length && names.every(Boolean)) return { loc: names.join("/"), rest: title.slice(0, tm.index) };
+    if (names.length && names.every(Boolean)) return { loc: names.map(labelFor).filter((n, i, a) => a.indexOf(n) === i).join("/"), rest: title.slice(0, tm.index) };
   }
   // 2) otherwise find the places named in the title
   const hits = [];
@@ -364,7 +364,7 @@ function splitLocation(title) {
   const best = pool.reduce((a, b) => (b.start < a.start ? b : a));
   // "Toronto: Subway history" -> drop the repeated place and its separator
   const rest = title.replace(new RegExp("^\\s*" + escRe(best.name).replace(/ /g, "\\s+") + "\\s*(?::|\\s[-\\u2013\\u2014|])\\s*", "i"), "");
-  return { loc: best.name, rest: rest || title };
+  return { loc: labelFor(best.name), rest: rest || title };
 }
 function renderTitle(el, title) {
   const r = splitLocation(title || "");
