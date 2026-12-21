@@ -624,11 +624,11 @@ const BANANA_SEGMENTS = [
   ["22:14", "Activia Yogurt", "Danone Canada", "in Boucherville, Quebec"],
   ["28:12", "So Smart Trail Mix", "NaturSource", "in Dorval, Quebec"],
   ["34:03", "Organic Baby Cookies", "Sweet Pea Baby Foods", "Canada, city/province unconfirmed"],
-  ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "in Mississauga, Ontario"]
+  ["39:08", "Mushroom Rice Veggie Burgers", "Sol Cuisine", "in Mississauga, Ontario (opened around 2000, closed 2022)"]
 ];
 const COOKIE_ID = "k3JcOg5Vocc"; // chocolate chip cookies video
 const COOKIE_SEGMENTS = [
-  ["00:50", "Chocolate Chip Cookies", "Simply Foods", "in Toronto, Ontario"],
+  ["00:50", "Chocolate Chip Cookies", "Simply Food (Shoppers Drug Mart private label)", "in Toronto, Ontario", "brand phased out around 2014–2015 after Loblaw’s acquisition of Shoppers Drug Mart; made at a commercial co-manufacturer producing over 750,000 cookies a day"],
   ["07:08", "Baba Ganoush", "Sunflower Kitchen", "in Scarborough (Toronto), Ontario"],
   ["12:03", "Apple Strudel", "Creation Foods", "in Woodbridge, Ontario"],
   ["17:52", "Homestyle Ranch Dressing", "Litehouse Foods", "in Idaho, USA"]
@@ -759,7 +759,7 @@ const FAVES_SEGMENTS = [
 ];
 const CHAPMANS_ID = "T3X0mDne8to"; // Chapman’s Ice Cream and more
 const CHAPMANS_SEGMENTS = [
-  ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["00:45", "Canada’s Oldest Toffee Factory Tour", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville in 2021"],
   ["07:39", "Making Nut-Free Sunflower Kitchen Pesto", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["09:47", "Pesto Without Pine Nuts Explained", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["12:15", "Inside Java Works Coffee Roasters", "Java Works", "in Mississauga, Ontario", ""],
@@ -772,7 +772,7 @@ const CHAPMANS_SEGMENTS = [
 ];
 const SEASON1_ID = "gsH4xpRxF1c"; // Season 1 compilation
 const SEASON1_SEGMENTS = [
-  ["00:45", "Canada’s Sweetest Toffee Tradition", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville, Ontario"],
+  ["00:45", "Canada’s Sweetest Toffee Tradition", "Kerr’s", "in Toronto / Etobicoke, Ontario", "relocated to Oakville in 2021"],
   ["07:39", "Pesto Reinvented at Sunflower Kitchen", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["12:15", "Coffee Secrets from a Family Dynasty", "Java Works", "in Mississauga, Ontario", ""],
   ["17:17", "Inside the Rocket Lolly Megafactory", "Chapman’s", "in Markdale, Ontario", ""],
@@ -788,7 +788,7 @@ const SEASON1_SEGMENTS = [
 ];
 const EP1_ID = "4eItxcunb1g"; // Season 1 Episode 1
 const EP1_SEGMENTS = [
-  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Etobicoke (Toronto), Ontario", "(relocated in July 2021 to: 2351 Winston Park Drive, Oakville, Ontario)"],
+  ["00:45", "Canada’s Oldest Toffee Factory", "Kerr’s", "in Etobicoke (Toronto), Ontario", "relocated to Oakville in 2021"],
   ["07:39", "Sunflower Kitchens Pesto Process: Making Pesto Without Pine Nuts", "Sunflower Kitchens", "in Scarborough (Toronto), Ontario", ""],
   ["12:15", "Coffee roasting", "Java Works", "in Mississauga, Ontario", ""],
   ["17:17", "Rocket Lollies and Space Machines", "Chapman’s", "in Markdale, Ontario", ""],
@@ -885,7 +885,7 @@ function withSegments(card, v, segments) {
     }
     if (note) {
       li.append(" — ");
-      const noteInOntario = isOntario(note);
+      const noteInOntario = isOntario(note) || (where && isOntarioPlace(where)); // a note on an Ontario location underlines its cities too
       note.split(/(\d{1,2}:\d{2}(?::\d{2})?)/).forEach((part, i) => li.append(i % 2 ? stamp(part) : whereNode(part, noteInOntario)));
     }
     list.appendChild(li);
