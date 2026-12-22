@@ -295,8 +295,11 @@ const TITLE_SUFFIX = {
   "MaG7k9QduxI": " (Built at new facility in Mississauga, official first flight from Toronto Pearson Airport to Waterloo)",
   "jV8uZMOZ0ck": " (Milton)",
   "5JoS6iQuiNA": " (Milton)",
-  "-Xp-a0G9A98": " (Milton)"
+  "-Xp-a0G9A98": " (Milton)",
+  "fiP8DblGkFI": " (Goderich)"
 };
+// Videos to hide everywhere on the page (YouTube IDs).
+const HIDDEN_IDS = new Set(["TfOTBou0zck"]);
 // ---- Location prefix on video titles ----
 // Any card title that names a city or area gets it written first, in bold black, followed by a hyphen
 // (e.g. "Scarborough- Making Pesto..."). The title is only changed on screen; sorting still uses the real title.
@@ -310,7 +313,7 @@ const LOCATIONS = [
   "Stouffville", "Oakville", "Burlington", "Hamilton", "Ancaster", "Stoney Creek", "Waterdown", "Milton",
   "Georgetown", "Halton Hills", "Acton", "Guelph", "Cambridge", "Kitchener", "Waterloo", "Elmira", "St. Jacobs",
   "Stratford", "Woodstock", "London", "Windsor", "Niagara Falls", "Niagara-on-the-Lake", "St. Catharines",
-  "Welland", "Barrie", "Orillia", "Collingwood", "Markdale", "Kingston", "Ottawa", "Peterborough", "Cobourg",
+  "Welland", "Barrie", "Orillia", "Collingwood", "Markdale", "Goderich", "Kingston", "Ottawa", "Peterborough", "Cobourg",
   "Belleville", "Sudbury", "Thunder Bay", "Montreal", "Boucherville", "Rougemont", "Clarksburg",
   // neighbourhoods and areas
   "GTA", "Southern Ontario", "South Ontario",
@@ -411,7 +414,7 @@ const CATEGORIES = [
     ] },
   { name: "JUSTIN BEHAN (T.O. Skate Culture) (not justin beiber lol)", playlists: ["PLUGVEUc8dsgFwB1V5LcNPwYii4kjqg43R", "PLUGVEUc8dsgE9mAHR6u1DT8cYtgwNlO2R", "PLUGVEUc8dsgEY8TI5VXK6gSnjp1yPzL5j"], order: "newest", section: "Travel, Food, & Culture" },
   { name: "Glasbo (Local Travel & History)", channel: "@glasbo", section: "Travel, Food, & Culture" },
-  { name: "More Local Travel and Culture", videoIds: ["8MF7nSrGm2w", "3qfXVgaRmbQ", "LtNvpL90Mkc", "R2CAPEoFOlw", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php", "broadway.jpg")], section: "Travel, Food, & Culture" },
+  { name: "More Local Travel and Culture videos", videoIds: ["8MF7nSrGm2w", "3qfXVgaRmbQ", "LtNvpL90Mkc", "R2CAPEoFOlw", "FWzsHVavpZU", "v64_xc7kYX0", "SEb4QvJzFVU", "JhG6DJGDqeQ", "d-uXnqiDHIo", "znWQqretNlU", "fPix9OLR4PA", "6mx830pWhO0", extLink("Toronto Broadway Shows (behind the scenes)", "BroadwayWorld", "https://www.broadwayworld.com/toronto/video-coverage.php", "broadway.jpg")], section: "Travel, Food, & Culture" },
   { name: "Local Insider Tours & “Behind the Scenes” videos", section: "Travel, Food, & Culture", videoIds: [
       // Behind-the-scenes videos
       extLink("Toronto boxing club, tattoo artists, and more", "TdotCommunity", "https://tdotcommunity.ca/videos/"),
@@ -423,7 +426,6 @@ const CATEGORIES = [
       "kuKDDDwfvd4",
       "IFOoJCNAAhQ",
       "j93pFaO7djY",
-      extLink("Design fabrication shop tours", "Toronto Society of Architects", "https://torontosocietyofarchitects.ca/events/design-fabrication-shop-tours/"),
       "L-9NJdGkzn4",
       "ayD4fq1GbN8",
       "g26WXDyg5S0",
@@ -438,7 +440,7 @@ const CATEGORIES = [
       "Zkul_stXfPo",
       "MaG7k9QduxI",
     ] },
-  { name: "Local Nature...", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
+  { name: "Local Nature videos", videoIds: ["4Yof2KS7wqw", "VB-fUUqflX4", "abM1RtnWeIo", "CWPyuoZUcUE", "Fy4WH6A-g_g", "33hkElbNgZc", "7mdvEtmo1pM", "BMJJoAtvHiY", "knh8skpSQLs", "IgcrvS8Sp-A", "jteQN-lxzho", "Kus-_Mxs3c0", "IiZFZYqbxCk", "IQbhcX8HC04", "AW-rzXwxM_c", "WftjmoCAM4k", "VSCUKG4AkVU", "YvCjVGlyPns", "rHk7Tvh9kQI", "hwp62yhKTVA", "w6xE0hrM99A", "Lz5PWl3wUxU", "X0Lqo3nxfm0", "okCeu7Duai8", "LWHHScnEJ5Q", "RgMdIHJaZ54", "NtXD1js7MAQ", "khP6xgLAyAk", "Qk38ZdlmCE8", "xdRoDv5THD8"], extraPlaylist: "PLYeRgG-gTlYw", section: "Nature" },
   { name: "Toronto Naturalists", channel: "user:TorontoNaturalists", section: "Nature" },
   { name: "Toronto Urban Forests, Parks and Recreation", playlists: ["PLEMSeDUcvI2g", "PLg8Xw9oMKXtqOTDZTtSRXeqk1zUzatUMW"], section: "Nature", extraVideoIds: [
       "6p_6RGfOkvU",
@@ -989,7 +991,7 @@ function shortsLast(list) {
   return list.filter(v => !isShort(v)).concat(list.filter(isShort));
 }
 async function loadCategoryTagged(cat) {
-  const list = await loadCategory(cat);
+  const list = (await loadCategory(cat)).filter(v => !HIDDEN_IDS.has(v.id));
   await tagVideos(list);
   return shortsLast(list);
 }
